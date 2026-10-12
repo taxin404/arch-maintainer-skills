@@ -17,6 +17,11 @@ A collection of AI agent skills covering diverse topics for enhanced productivit
 
 ## Installation
 
+### Easy Way:
+```shell
+npx skills add https://github.com/taxin-404/aur-skills
+```
+
 Each skill (`aur-guides` and the 8 specialized skills) is its own top-level
 directory in this repo, and needs its own symlink. Most agent tools
 (including Claude Code) only scan the *top level* of the skills directory -
