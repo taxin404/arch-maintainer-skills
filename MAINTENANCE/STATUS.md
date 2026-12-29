@@ -65,6 +65,7 @@ Detailed references:
 - Added explicit approval gates for makepkg --syncdeps (host dependency installation) and installing ShellCheck/namcap audit tools.
 - Verified the Skills CLI command syntax and documented the current Node.js minimum requirement.
 - Documented the Arch `devtools` prerequisite for `pkgctl` and clean-chroot workflows prominently near the top of README.md, before the skills/install instructions.
+- Completed a targeted fact/safety audit of AUR maintenance, pacman operations, AUR helpers, source research, VCS guidance, troubleshooting, quality assurance, and clean-chroot build instructions; corrected the findings listed in the latest worklog entry.
 
 ## Validation status
 
