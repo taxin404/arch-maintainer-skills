@@ -34,7 +34,9 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 ## P2 — Quality improvements
 
-- [ ] Improve validator coverage for Agent Skills metadata and Markdown link forms without pretending to implement all YAML/Markdown.
+- [x] Enforce Agent Skills metadata string types, including rejection of unquoted null/boolean/numeric values and invalid empty metadata mappings.
+  - Evidence: scripts/validate-skills.py and tests/test_validator.py; GitHub Actions passed for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea.
+- [ ] Improve validator coverage for broader Markdown link forms without pretending to implement all YAML/Markdown.
 - [ ] Add test fixtures for path traversal, symlink escapes, reference-style Markdown links, anchors, malformed frontmatter, and metadata types.
 - [ ] Verify installer behavior and CLI syntax against current official Skills CLI documentation.
 - [ ] Review skill boundaries and progressive disclosure to avoid duplicated or conflicting rules.
