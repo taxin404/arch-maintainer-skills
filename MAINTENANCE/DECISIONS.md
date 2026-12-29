@@ -1,0 +1,43 @@
+# Architecture and maintenance decisions
+
+This file records durable project decisions. Add new entries; do not silently rewrite old decisions. If a decision is superseded, add a new entry that links to the previous one and explains why.
+
+## 2026-12-29 — Project scope is full Arch package maintenance
+
+**Decision:** The toolkit covers local PKGBUILDs, AUR packages, official Arch packaging repositories, and custom pacman binary repositories.
+
+**Reason:** An AI agent should be able to maintain a package throughout its lifecycle, not only help with AUR recipes.
+
+**Consequences:** Keep AUR-specific skills for AUR policy and publishing, and add separate guidance for official Arch and custom repository workflows. Never conflate their permissions, publication processes, or rules.
+
+## 2026-12-29 — Provider-neutral by design
+
+**Decision:** Skills and project workflows must not depend on a specific AI company, model, API, memory feature, or orchestration framework.
+
+**Reason:** The user may switch between hosted agents, local agents, and API-based agents as tools and models change.
+
+**Consequences:** Use the open Agent Skills directory format, Markdown, portable scripts, ordinary Git history, and repository-owned state files. Treat optional vendor-specific instructions as adapters, never as the source of truth.
+
+## 2026-12-29 — Git repository is the durable project memory
+
+**Decision:** Project intent, current status, technical decisions, completed work, backlog, and next handoff are kept in version-controlled files under MAINTENANCE/.
+
+**Reason:** Conversation history and model memory do not reliably transfer between providers or sessions.
+
+**Consequences:** Every substantive agent session must update the worklog, status, backlog, and handoff. Secrets must never be recorded.
+
+## 2026-12-29 — Evidence-gated claims
+
+**Decision:** Report research, static review, build, archive audit, functional test, and publication as separate validation levels.
+
+**Reason:** A successful lower-level check does not prove a higher-level property.
+
+**Consequences:** Record exact commands, environment, outcomes, and checks not run. Never invent test results or claim continuous monitoring without an installed and verified mechanism.
+
+## 2026-12-29 — Remote publication requires explicit authorization
+
+**Decision:** No AUR push, official Arch release, custom repository publication, ownership transition, or public issue action is performed without explicit authorization.
+
+**Reason:** These operations alter public/shared resources and may require roles or credentials the agent does not possess.
+
+**Consequences:** Agents can research, prepare, review, and build locally, then stop at the publication gate.
