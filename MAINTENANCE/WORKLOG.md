@@ -2,6 +2,29 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Clarify official promotion roles and finish build example edge cases
+
+**Changes made:**
+- Clarified the official Arch role split: Developers maintain core, Package Maintainers maintain extra and oversee AUR operations; the exact target GitLab project permission still must be verified.
+- Distinguished creating an official package's Git repository with pkgctl repo create from requesting a new general-purpose project in the Arch GitLab namespace, which follows a separate infrastructure request process.
+- Added the AUR-to-official promotion gate: official acceptance is a maintainer decision, not automatic after a successful build or a vote threshold. Require no official duplicate, packaging policy/license compliance, an authorized staff role, and target project permission.
+- Updated the Node.js unscoped npm tarball example to define its upstream npm package variable and alias the source filename consistently, then keep npm's cache under $srcdir with --cache.
+- Fixed the Git VCS source selector example so branch, tag, and commit are mutually exclusive and pinned tag/commit examples prefer deterministic-export checksums where supported.
+- Re-checked current Arch documentation for PKGBUILD VCS handling, Meson, Node.js, Go, Rust, Package Maintainer roles, and staff services.
+
+**Validation:**
+- GitHub Actions run 52466056300 for commit dadb2d05b8430561947ed955ece9829c89bcf9a6 completed successfully. Skill metadata/local links, Python tests, shell syntax and installer behavior all passed.
+- Earlier runs for b99d8be and a815664 also passed, covering Node.js cache isolation and mutually exclusive VCS selector examples.
+- No real package was built, installed, runtime-tested, or published.
+
+**Remaining work:**
+- Full line-by-line audit of all skills and references remains open.
+- Multi-client discovery/loading tests remain open.
+- GitHub repository description/topics still require manual Settings changes.
+- Official package creation/retirement commands need independent permission/side-effect review before any real execution.
+
+**Next action:** Continue the content/security audit and test skill discovery/loading with a second compatible client.
+
 ## 2026-12-29 — Fix VCS selector examples and Node.js cache isolation
 
 **Changes made:**
