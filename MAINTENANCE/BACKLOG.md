@@ -41,6 +41,11 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Evidence: arch-maintainer is the sole full-lifecycle entry point; aur-workflow is subordinate and AUR-scoped; detailed procedures live in specialist references. Decision recorded in MAINTENANCE/DECISIONS.md.
 - [x] Add a collection release/promotion-readiness checklist.
   - Evidence: MAINTENANCE/RELEASE-CHECKLIST.md separates content QA, CI, client compatibility, independent review, PR approval, tagging, and post-release validation.
+- [x] Prepare the public promotion surface: README landing page, SVG hero and social preview, repository health files, CI hardening, GitHub settings, and launch copy.
+  - Evidence: `promotion/launch-ready` branch: README.md, assets/readme/, assets/social-preview.png, SECURITY.md, CODE_OF_CONDUCT.md, .github templates/CODEOWNERS/dependabot, pinned Actions + `dco` job, CHANGELOG v1.0.0, MAINTENANCE/LAUNCH.md; `protect-main` ruleset id `30783876`; Discussions, vulnerability reporting, Dependabot alerts, web sign-off, and topics enabled.
+  - Scope: CI validates metadata, links, tests, installer, and Skills CLI placement; it does not build Arch packages or prove client runtime loading.
+- [ ] Merge the promotion PR, upload `assets/social-preview.png` as the social preview, tag and publish v1.0.0, and post the X launch copy.
+  - Steps: `MAINTENANCE/LAUNCH.md` "Post-merge steps". The social preview upload is a GitHub web-UI step; the API does not expose it.
 
 ## P2 — Future improvements, not promotion blockers
 

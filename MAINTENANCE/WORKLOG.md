@@ -1,3 +1,23 @@
+## 2026-12-29 — Prepare promotion-ready launch surface
+
+**Changes made on `promotion/launch-ready`:**
+- Rewrote `README.md` as a concise landing page: hero, install CTA, 13-skill catalog, safety model, limits, and docs links. Detailed maintenance and contributor material stays in `CONTRIBUTING.md`, `AGENTS.md`, and `MAINTENANCE/`.
+- Added `assets/readme/hero.svg`, `assets/readme/social-preview.svg`, and rendered `assets/social-preview.png` (1280x640).
+- Added `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/CODEOWNERS`, `.github/dependabot.yml`, issue templates, PR template, and `.gitignore`.
+- Pinned Actions to full commit SHAs in `.github/workflows/validate.yml` and added the pull-request-only `dco` job.
+- Added the `v1.0.0` changelog entry and `MAINTENANCE/LAUNCH.md` with single post, thread, alt text, and post-merge release steps.
+- Enabled GitHub Discussions, private vulnerability reporting, Dependabot alerts, and web-commit sign-off; added topics `makepkg`, `pacman`, `arch-linux`; created active `protect-main` ruleset (id `30783876`) requiring PRs and checks `validate` + `dco` (squash only, no "up to date" requirement, no bypass actors).
+
+**Validation and evidence:**
+- `python3 scripts/validate-skills.py`: validated 13 skills and repository-local links across 40 Markdown files.
+- `python3 -m unittest discover -s tests -p 'test_*.py'`: 37 tests OK.
+- `bash tests/test-installer.sh`: passed.
+- `python3 audit_readme.py README.md`: local image and SVG basic checks passed.
+- `hero.svg` rendered at 1200/900/360 px and `social-preview.png` at 1280x640; visually inspected for clipping and legibility.
+- GitHub ruleset, settings, and topic updates confirmed through the GitHub API. Repository CI for the exact branch head is tracked by GitHub; merge, tag, release, social-preview upload, and X post were not performed.
+
+**Next actions:** Open the pull request, confirm CI on the exact head, and complete the owner post-merge steps in `MAINTENANCE/LAUNCH.md`.
+
 ## 2026-12-29 — Add recipe-level Namcap error gate and reconcile PR #2 handoff
 
 **Changes made:**
