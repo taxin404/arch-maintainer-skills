@@ -128,4 +128,5 @@ For AUR helpers, use [aur-helpers](../aur-helpers/SKILL.md). For AUR build failu
 
 - [pacman(8)](https://man.archlinux.org/man/pacman.8)
 - [pacman.conf(5)](https://man.archlinux.org/man/pacman.conf.5)
+- [paccache(8)](https://man.archlinux.org/man/paccache.8)
 - [Arch news](https://archlinux.org/news/)
