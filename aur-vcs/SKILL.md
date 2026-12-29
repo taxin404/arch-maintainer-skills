@@ -20,10 +20,17 @@ Use `provides` and `conflicts` only when the development package is intended to 
 Use URL fragments (not query strings) for Git branch, tag, and commit selection:
 
 ```bash
+# Choose exactly one selector for a moving/development checkout:
 source=("$pkgname::git+https://github.com/example/project.git#branch=main")
-source=("$pkgname::git+https://github.com/example/project.git#tag=v1.2.3")
-source=("$pkgname::git+https://github.com/example/project.git#commit=0123456789abcdef")
 sha256sums=('SKIP')
+
+# Or select a tag:
+# source=("$pkgname::git+https://github.com/example/project.git#tag=v1.2.3")
+# sha256sums=('SKIP')
+
+# Or pin a specific commit:
+# source=("$pkgname::git+https://github.com/example/project.git#commit=0123456789abcdef")
+# sha256sums=('SKIP')
 ```
 
 - A branch selector follows moving development.
