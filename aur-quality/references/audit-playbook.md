@@ -41,6 +41,7 @@ Build as a normal user, preferably in a clean chroot. Before running binary-anal
 ~~~
 bsdtar -tf ./package.pkg.tar.zst
 pacman -Qip ./package.pkg.tar.zst
+# Repeat for each archive if the PKGBUILD produces split packages
 ~~~
 
 Extract only after reviewing the archive listing, into a newly created temporary directory, as an unprivileged user, never over the live root filesystem. bsdtar protects against absolute paths, `..` path components, and symlink traversal by default. Keep those safeguards enabled: never use `-P`/`--absolute-paths` or `-U`/`--unlink` for an untrusted package archive. Use `-k` to keep any existing file rather than overwriting it, and remove only the exact temporary directory created for the audit.
@@ -116,6 +117,8 @@ Never claim a package is secure or fully validated based only on a clean build, 
 ## References
 
 - [namcap](https://wiki.archlinux.org/title/Namcap)
+- [namcap(1)](https://man.archlinux.org/man/namcap.1)
+- [ldd(1)](https://man.archlinux.org/man/ldd.1)
 - [Creating packages](https://wiki.archlinux.org/title/Creating_packages)
 - [Arch package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
 - [Clean chroot build](https://wiki.archlinux.org/title/Building_in_a_clean_chroot)
