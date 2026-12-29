@@ -14,7 +14,7 @@ A PKGBUILD is executable Bash input to makepkg. Design it as a small, auditable 
 3. Read an existing PKGBUILD and preserve intentional local conventions unless they are incorrect.
 4. Check the current `PKGBUILD(5)` and `makepkg(8)` man pages when a field or function is uncertain.
 
-For detailed CMake, Meson, Python, Go, Rust, Node.js, Java, and Electron patterns, consult [the build-system reference](references/build-systems.md) and the matching specialist ArchWiki package guideline.
+For detailed CMake, Meson, Python, Go, Rust, Node.js, and Java patterns, consult [the build-system reference](references/build-systems.md). For Electron, modern .NET versus Mono, DKMS, precompiled kernel modules, fonts, web applications, proprietary software, and security-sensitive packages, consult [the specialized package decision guide](references/specialized-packages.md) and the matching current Arch guideline.
 
 Never invent a checksum, PGP fingerprint, dependency, URL, or version. Never execute a PKGBUILD as root.
 
@@ -91,7 +91,7 @@ Do not list every build tool as a runtime dependency. Do not redundantly list pa
 - Use `SKIP` only when justified, such as mutable VCS checkouts or a source whose integrity is verified through another explicit mechanism.
 - Use URL fragments for VCS selectors, for example `#branch=main`, `#tag=v1.2.3`, or `#commit=abcdef...`.
 
-Generate and review checksum candidates with `makepkg -g` or `updpkgsums`. Never run those tools blindly against an untrusted or unexpected download.
+After reviewing the PKGBUILD and its referenced files, generate and review checksum candidates with `makepkg -g` or `updpkgsums`. These tools evaluate PKGBUILD content and fetch sources; never use them to inspect an unreviewed recipe or blindly trust the resulting checksum.
 
 ## Build functions
 
@@ -137,10 +137,10 @@ Do not install files under `/usr/local`, `/opt` without a specific reason, or ar
 
 1. Run `bash -n PKGBUILD`.
 2. Run ShellCheck with packaging-aware exclusions where needed; explain each suppression.
-3. Run `makepkg --printsrcinfo > .SRCINFO`.
+3. After reviewing the PKGBUILD and its referenced files, run `makepkg --printsrcinfo > .SRCINFO`. This command evaluates the PKGBUILD; it is not a safe inspection tool for unreviewed code.
 4. Build as a normal user.
 5. Inspect the package with `namcap` and archive listing tools.
-6. Follow [aur-package-standards](../aur-package-standards/SKILL.md) and [aur-quality](../aur-quality/SKILL.md). Consult [references/build-systems.md](references/build-systems.md) for language/framework-specific patterns.
+6. Follow [aur-package-standards](../aur-package-standards/SKILL.md) and [aur-quality](../aur-quality/SKILL.md). Consult [references/build-systems.md](references/build-systems.md) for language/framework patterns and [references/specialized-packages.md](references/specialized-packages.md) for Electron, .NET, DKMS, kernel modules, fonts, web apps, and proprietary packages.
 
 ## Primary references
 
