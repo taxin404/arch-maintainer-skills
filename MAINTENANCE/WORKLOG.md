@@ -2,6 +2,24 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Finish small pacman and AUR SSH usability corrections
+
+**Changes made:**
+- Added the `paccache(8)` manual to the pacman skill's primary references; it documents dry-run and removal operations and identifies the manual as part of pacman-contrib.
+- Added `install -d -m 700 ~/.ssh` before the dedicated AUR SSH key generation example in both the AUR maintenance skill and its lifecycle reference. This creates the SSH directory when missing and sets restrictive directory permissions.
+- Rechecked the AUR request rules: orphan requests generally follow two weeks without maintainer response after an out-of-date flag and have a two-week cooldown; flags older than 180 days are the documented automatic-accept exception. Deleted package Git repositories remain cloneable.
+
+**Primary sources checked:**
+- https://man.archlinux.org/man/paccache.8
+- https://wiki.archlinux.org/title/AUR_submission_guidelines
+
+**Validation:**
+- Documentation-only changes; final branch CI must be checked before marking validation complete.
+- No package build, key generation, AUR push, or system mutation was performed.
+
+**Next action:** Verify CI for the final branch commit and continue the remaining orchestration/reference consistency audit.
+
+
 ## 2026-12-29 — Audit AUR, pacman, helper, VCS, and build guidance
 
 **Changes made:**
