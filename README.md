@@ -2,8 +2,6 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="arch-maintainer-skills: 13 provider-neutral Agent Skills for Arch Linux package maintenance. The arch-maintainer skill routes to aur-pkgbuild, aur-build, aur-quality, and aur-maintenance across research, PKGBUILD, build, audit, publish, and maintain. Install with: npx skills add taxin404/arch-maintainer-skills --all">
 </p>
 
-# arch-maintainer-skills
-
 **Agent Skills that let an AI agent maintain Arch Linux packages end to end.** Research an upstream release, write or update a PKGBUILD, build it safely, audit the result, and maintain it in a local tree, the AUR, an official Arch packaging repository, or a custom pacman repository.
 
 The collection is provider-neutral: it uses the open [Agent Skills](https://agentskills.io/specification) format and plain Markdown, with no vendor-specific API, memory layer, or orchestration framework.
