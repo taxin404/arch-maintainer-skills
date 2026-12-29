@@ -146,6 +146,55 @@ class SkillValidatorTests(unittest.TestCase):
         validator.validate_links(path)
         self.assertTrue(any("escapes repository" in e for e in validator.ERRORS))
 
+
+    def test_reference_style_local_link_is_checked(self) -> None:
+        (self.root / "docs").mkdir()
+        (self.root / "docs" / "guide.md").write_text("# Guide\n", encoding="utf-8")
+        path = self.root / "README.md"
+        path.write_text(
+            "[guide][docs-reference]\n\n[docs-reference]: docs/guide.md \"Guide\"\n",
+            encoding="utf-8",
+        )
+        validator.validate_links(path)
+        self.assertEqual(validator.ERRORS, [])
+
+    def test_broken_reference_definition_is_reported(self) -> None:
+        path = self.root / "README.md"
+        path.write_text("[guide]: docs/missing.md\n", encoding="utf-8")
+        validator.validate_links(path)
+        self.assertTrue(any("broken local link" in e for e in validator.ERRORS))
+
+    def test_inline_link_with_balanced_parentheses_is_checked(self) -> None:
+        (self.root / "guide_(advanced).md").write_text("# Guide\n", encoding="utf-8")
+        path = self.root / "README.md"
+        path.write_text("[guide](guide_(advanced).md)\n", encoding="utf-8")
+        validator.validate_links(path)
+        self.assertEqual(validator.ERRORS, [])
+
+    def test_angle_destination_can_contain_spaces(self) -> None:
+        (self.root / "guide with spaces.md").write_text("# Guide\n", encoding="utf-8")
+        path = self.root / "README.md"
+        path.write_text("[guide](<guide with spaces.md>)\n", encoding="utf-8")
+        validator.validate_links(path)
+        self.assertEqual(validator.ERRORS, [])
+
+    def test_link_fragment_does_not_change_local_path_resolution(self) -> None:
+        (self.root / "guide.md").write_text("# Guide\n", encoding="utf-8")
+        path = self.root / "README.md"
+        path.write_text("[guide](guide.md#guide)\n", encoding="utf-8")
+        validator.validate_links(path)
+        self.assertEqual(validator.ERRORS, [])
+
+    def test_symlink_cannot_escape_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as outside:
+            outside_file = Path(outside) / "secret.md"
+            outside_file.write_text("# Outside\n", encoding="utf-8")
+            (self.root / "escape.md").symlink_to(outside_file)
+            path = self.root / "README.md"
+            path.write_text("[outside](escape.md)\n", encoding="utf-8")
+            validator.validate_links(path)
+        self.assertTrue(any("escapes repository" in e for e in validator.ERRORS))
+
     def test_links_inside_fenced_code_are_ignored(self) -> None:
         path = self.root / "README.md"
         path.write_text("Example:\n\n```md\n[missing](missing.md)\n```\n", encoding="utf-8")
