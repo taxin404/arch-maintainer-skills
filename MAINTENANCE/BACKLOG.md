@@ -22,7 +22,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 - [ ] Test skill discovery/installation with more than one skills-compatible agent or CLI.
   - Acceptance: installation and skill loading are documented with observed results; unsupported clients are not claimed compatible.
 - [x] Add package-level maintenance record template and handoff instructions.
-  - Evidence: arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md and arch-maintainer/SKILL.md.
+  - Evidence: arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md and arch-maintainer/SKILL.md. The template is bundled inside the skill so it is available when that skill is installed alone.
 - [x] Define repository-level continuity rules for AI agents.
   - Evidence: AGENTS.md and MAINTENANCE/STATUS.md, DECISIONS.md, BACKLOG.md, WORKLOG.md, HANDOFF.md.
 - [ ] Add an evidence-backed maintenance monitoring workflow.
