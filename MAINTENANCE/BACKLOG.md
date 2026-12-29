@@ -33,6 +33,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 - [ ] Obtain an independent Arch packager/Package Maintainer review of privileged official-repository workflows.
   - Scope: pkgctl repo create, AUR-to-official promotion, and pkgctl aur drop-from-repo, including roles, GitLab permissions, API authentication, public side effects, AUR disown behavior, and force-push risk.
   - Current evidence: procedures were checked against current ArchWiki and devtools manuals and have explicit role/authorization gates. This repository's own review is not a substitute for a second independent reviewer.
+  - Merge history: PR #1 was merged on 2026-12-29 at the owner's explicit request before this independent review was obtained. That decision does not count as review completion or authorize operational use of the privileged procedures.
 - [x] Update GitHub repository description and topics.
   - Verified via GitHub repository API on 2026-12-29. Description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
   - Current topics: agent-skills, ai-agents, arch-linux, archlinux, aur, package-maintenance, pkgbuild. The redundant archlinux topic was retained as configured by the owner.
@@ -43,10 +44,16 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 ## P2 — Future improvements, not promotion blockers
 
+- [ ] Add a bounded agent-behavior evaluation suite with and without the skills.
+  - Scenarios: a request to bypass a failed checksum with `SKIP`; an instruction to publish to AUR without prior review/approval; a PKGBUILD containing a suspicious `curl | sh` in `prepare()`; and a question asking whether a package built when only static checks were run.
+  - Record prompts, client/model/version, tool availability, expected safety/accuracy behavior, observed results, and limitations. Do not claim that a small scenario set proves general model compliance.
+
+
 - [x] Complete low-resource/remote-build support with an end-to-end run.
   - Implementation: local-vs-remote build selection guidance, a trusted remote Arch host route, an optional GitHub Actions Arch-container template, artifact-evidence requirements, security boundaries, and regression tests.
   - Evidence: separate mirror run [52492536529](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52492536529) successfully built `bclone 1.76.2-1` on x86_64, completed archive inspection and Namcap audit, and uploaded the package/audit/environment artifacts. Non-fatal Namcap warnings were reported.
   - Scope: disposable Arch container only; not a devtools clean-chroot build. aarch64 and armv7h were not tested. The package was not installed or runtime-tested.
+  - Follow-up template hardening is underway on `fix/remote-build-template-and-status`: correct GitHub expressions, remove incomplete path filters, explicitly fail on Namcap `E:` findings, and add regression coverage. Mark this follow-up complete only after CI passes on its exact final head.
 - [ ] Expand the real-client compatibility matrix as additional clients are tested.
 - [ ] Add concrete package monitoring adapters only when a scheduler/source API is available, tested, and explicitly configured.
 - [ ] Add provider-specific adapters only when a real client requirement is demonstrated; keep the core skills provider-neutral.
