@@ -2,6 +2,20 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Add copy-paste bootstrap for switching AI providers
+
+**Changes made:**
+- Added MAINTENANCE/NEW-AGENT-PROMPT.md, a provider-neutral prompt that tells a new agent what to read, how to verify the live branch/PR/CI, which backlog task to continue, and how to record its work.
+- Linked the bootstrap prompt from README.md and the repository agent instructions.
+- Recorded the provider-switch decision and updated project status/backlog.
+
+**Validation:**
+- The prompt is plain Markdown and does not depend on any AI provider or proprietary memory feature.
+- Changes at this point still require CI for their final branch head.
+- No real package build or publication was performed.
+
+**Next action:** Verify CI for the latest commit and continue the unfinished technical audit.
+
 ## 2026-12-29 — Fix handoff portability and clarify skill routing
 
 **Changes made:**
