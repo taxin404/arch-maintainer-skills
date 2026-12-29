@@ -2,9 +2,13 @@
 
 ## Naming
 
-When a package tracks a moving development branch rather than a fixed release, append the VCS suffix to pkgname (for example -git, -svn, -hg, -bzr, -cvs, or -darcs). If the source is pinned to a specific release/tag, follow the stable package naming rules instead.
+When a package tracks a moving development branch rather than a fixed release, append the VCS suffix to pkgname (for example -git, -svn, -hg, -bzr, -fossil, -cvs, or -darcs). If the source is pinned to a specific release/tag, follow the stable package naming rules instead.
 
 The installed pacman package provides a VCS PKGBUILD prototype at /usr/share/pacman/PKGBUILD-vcs.proto. Inspect it as a starting point, not as a substitute for current documentation.
+
+## Native and manual VCS retrieval
+
+Current makepkg natively supports Bazaar, Git, Subversion, Fossil, and Mercurial source handlers. The selectors are VCS-specific: Bazaar uses revision; Fossil uses branch/commit/tag; Git uses branch/commit/tag; Mercurial uses branch/revision/tag; Subversion uses revision. Other systems such as CVS and Darcs require explicit manual retrieval in prepare(); they are not native makepkg VCS source handlers. For manual retrieval, declare the client in makedepends, pin a revision/tag/commit or other immutable source state, document how it is verified, and avoid undeclared downloads in build() or package().
 
 ## Version shape
 
@@ -39,7 +43,7 @@ If PKGBUILD changes (dependencies, source URL, build recipe) but the resulting p
 - tag= tracks a tag name; upstream may move tags, so verify the project's tagging practices.
 - commit= pins a particular commit.
 - Use URL fragments (#branch=main, #tag=vX, #commit=...) rather than query-string selectors.
-- VCS checkouts commonly use SKIP because the content changes; do not use SKIP for fixed release archives just to bypass a checksum mismatch.
+- Moving VCS checkouts commonly use SKIP because content changes; do not use SKIP for fixed release archives to bypass a checksum mismatch. Current PKGBUILD(5) notes that some VCS sources, especially Git, support checksum pinning through deterministic export; inspect the installed makepkg implementation and prefer a content checksum when the source is immutable and the behavior is supported.
 - Use the required VCS client in makedepends.
 - Verify submodules and nested source trees. Make their inputs explicit and ensure prepare() does not rely on untrusted remote changes.
 
