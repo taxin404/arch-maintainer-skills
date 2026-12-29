@@ -14,6 +14,8 @@ A PKGBUILD is executable Bash input to makepkg. Design it as a small, auditable 
 3. Read an existing PKGBUILD and preserve intentional local conventions unless they are incorrect.
 4. Check the current `PKGBUILD(5)` and `makepkg(8)` man pages when a field or function is uncertain.
 
+For detailed CMake, Meson, Python, Go, Rust, Node.js, Java, and Electron patterns, consult [the build-system reference](references/build-systems.md) and the matching specialist ArchWiki package guideline.
+
 Never invent a checksum, PGP fingerprint, dependency, URL, or version. Never execute a PKGBUILD as root.
 
 ## Canonical structure
@@ -77,7 +79,7 @@ The checksum above is a placeholder, not a valid value. Replace it with a checks
 - `conflicts`: packages that cannot be installed alongside this package.
 - `replaces`: reserve for package renames, not as a generic substitute for conflicts.
 
-Do not list every build tool as a runtime dependency. Do not redundantly list packages supplied by base-devel. Verify dependency names against the official package database and inspect the resulting package with namcap.
+Do not list every build tool as a runtime dependency. Do not redundantly list packages supplied by base-devel. List every direct first-level runtime dependency even if it is currently pulled in transitively by another dependency. Verify dependency names against the official package database and inspect the resulting package with namcap.
 
 ## Sources and integrity
 
@@ -138,7 +140,7 @@ Do not install files under `/usr/local`, `/opt` without a specific reason, or ar
 3. Run `makepkg --printsrcinfo > .SRCINFO`.
 4. Build as a normal user.
 5. Inspect the package with `namcap` and archive listing tools.
-6. Follow [aur-package-standards](../aur-package-standards/SKILL.md) and [aur-quality](../aur-quality/SKILL.md).
+6. Follow [aur-package-standards](../aur-package-standards/SKILL.md) and [aur-quality](../aur-quality/SKILL.md). Consult [references/build-systems.md](references/build-systems.md) for language/framework-specific patterns.
 
 ## Primary references
 

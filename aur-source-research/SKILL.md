@@ -16,7 +16,7 @@ Research and record the facts a maintainer needs before writing a PKGBUILD. Do n
 5. Record the exact version, tag, commit, URL, and retrieval date used for the package.
 6. Check whether the project is already packaged in the official repositories and AUR before proposing a new package.
 
-Do not use a random mirror, CDN URL, package search result, or third-party repackaging site as the authoritative source without a clear reason.
+Do not use a random mirror, CDN URL, package search result, or third-party repackaging site as the authoritative source without a clear reason. For proprietary or access-restricted software, read the current Nonfree applications package guidelines and confirm whether the download URL may legally be redistributed or linked. Some non-redistributable sources must be referenced by filename only so the user obtains the file separately; never mirror restricted assets without permission.
 
 ## 2. Choose the package model
 
@@ -81,7 +81,7 @@ Classify each dependency:
 - `checkdepends`: required only to run tests.
 - `optdepends`: optional runtime features, with a concise explanation.
 
-Do not list tools already provided by `base-devel` as package-specific makedepends unless the package needs a version or feature not provided by the base-devel toolchain. Do not infer dependencies from imported names alone; verify the actual runtime/build path.
+Do not list tools already provided by `base-devel` as package-specific makedepends unless the package needs a version or feature not provided by the base-devel toolchain. Do not infer dependencies from imported names alone; verify the actual runtime/build path. Declare every direct runtime dependency even if another dependency currently pulls it in transitively; transitive dependencies can change.
 
 For compiled binaries, inspect ELF metadata with tools such as `readelf -d` and `readelf -l`. Treat unknown binaries as untrusted; do not execute them just to discover dependencies.
 

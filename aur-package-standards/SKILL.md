@@ -53,7 +53,7 @@ Do not compare versions lexically. Use Arch version comparison tools or pacman's
 | `conflicts` | Cannot be installed alongside this package |
 | `replaces` | Package rename/migration metadata |
 
-Keep runtime and build dependencies separate. Do not list base-devel members redundantly. Use official package names and verify that each dependency is actually required. Optional dependencies should state what feature they enable.
+Keep runtime and build dependencies separate. The depends array must include every direct first-level runtime dependency even if another dependency currently pulls it in transitively. Do not list base-devel members redundantly. Use official package names and verify that each dependency is actually required. Optional dependencies should state what feature they enable. Add the required VCS client to makedepends when the PKGBUILD uses that source type.
 
 ## Filesystem policy
 
@@ -80,12 +80,11 @@ Do not bundle files that belong to another package unless the package intentiona
 
 Keep two licensing concepts separate:
 
-1. The PKGBUILD `license=()` field describes the packaged upstream software and its applicable license identifiers.
-2. The PKGBUILD, patches, install files, and other packaging-source materials need a license that permits redistribution. AUR guidance asks maintainers to include a package-source license; 0BSD is a common permissive choice for packaging files.
+1. The PKGBUILD `license=()` field describes the packaged upstream software and uses SPDX-compatible identifiers/expressions.
+2. The AUR package-source license covers the PKGBUILD and other packaging-source files. Current AUR guidance asks for a LICENSE file and/or REUSE.toml and encourages following Arch's 0BSD package-source policy.
+3. Third-party material copied into the package repository (upstream patches, icons, fonts, assets, vendored code) retains its actual upstream license. Do not mark someone else's content as 0BSD.
 
-Do not set the software's `license=()` to 0BSD merely because the PKGBUILD is licensed under 0BSD. Do not relicense upstream code, assets, or patches without permission. If the project contains multiple components with different terms, represent them accurately and explain the situation.
-
-Use SPDX identifiers where applicable. For a genuine dual-license choice, use an SPDX expression in the package metadata supported by current Arch tooling; do not list unrelated licenses as though both apply to every file.
+Do not set the software's `license=()` to 0BSD merely because the PKGBUILD is licensed under 0BSD. Do not relicense upstream code, assets, or patches without permission. For Arch package-source policy alignment, use the Arch-specific 0BSD LICENSE and REUSE.toml; run `pkgctl license setup` as a starting point, manually review generated annotations, then run `pkgctl license check`. For genuine dual licensing, use a valid SPDX expression; do not list unrelated licenses as though every file were under all of them.
 
 ## Package quality and etiquette
 
@@ -99,6 +98,10 @@ Use SPDX identifiers where applicable. For a genuine dual-license choice, use an
 - Respond to user reports and flagged-out-of-date reports with evidence.
 - If you can no longer maintain a package, use the AUR's disowning or request process.
 
+## Specialized packaging
+
+The main Arch package-guidelines index links dedicated rules for 32-bit/multilib, CLR, CMake, cross-compiling toolchains, DKMS, Eclipse, Electron, fonts, Free Pascal, GNOME, Go, Haskell, Java, KDE, kernel modules, Lisp, Meson, MinGW, Node.js, nonfree applications, OCaml, Perl, PHP, Python, R, Ruby, Rust, security-sensitive software, shell applications, VCS sources, web applications, and Wine. Consult the matching article before authoring or auditing a package in one of these categories. The full catalogue is in [the ArchWiki coverage map](../aur-workflow/references/archwiki-coverage.md).
+
 ## Review checklist
 
 - [ ] No duplicate exists in official repositories or AUR.
@@ -111,6 +114,7 @@ Use SPDX identifiers where applicable. For a genuine dual-license choice, use an
 - [ ] Files are installed into standard paths.
 - [ ] Configuration and services are handled safely.
 - [ ] PKGBUILD and .SRCINFO agree.
+- [ ] AUR packaging-source license and REUSE metadata are present and third-party files are correctly attributed.
 
 ## Primary references
 

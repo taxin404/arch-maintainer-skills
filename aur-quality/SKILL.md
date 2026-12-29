@@ -92,10 +92,11 @@ Where appropriate, test in a disposable Arch VM or container:
 
 A service package should install its unit but should not automatically start or enable it during installation.
 
-## 6. Source and supply-chain checks
+## 6. Source, licensing, and supply-chain checks
 
 - Verify source checksums for the exact version being built.
 - Verify upstream signatures when available and validate key fingerprints independently.
+- Check AUR packaging-source licensing separately from the packaged software's license field. For Arch 0BSD/REUSE policy alignment, run `pkgctl license check` and review REUSE annotations for third-party content.
 - Inspect submodules, vendored dependencies, GitHub release attachments, and binary blobs.
 - Confirm package build steps do not silently fetch changing dependencies.
 - Avoid mutable upstream URLs for release packages where versioned URLs are available.
@@ -113,11 +114,15 @@ The .SRCINFO diff should reflect the intended metadata changes. A stale .SRCINFO
 
 ## 8. Reproducibility
 
-Prefer deterministic upstream build modes and stable source inputs. Do not set `SOURCE_DATE_EPOCH` to the current time inside the PKGBUILD; it must be derived from stable source metadata when applicable. Use the current Arch reproducible-build tooling and document any known non-reproducible inputs.
+Prefer deterministic upstream build modes and stable source inputs. Do not set `SOURCE_DATE_EPOCH` to the current time inside the PKGBUILD; it must be derived from stable source metadata when applicable. Use current Arch tooling such as `makerepropkg` or the `repro` utility when appropriate, and document known non-reproducible inputs.
 
 ## CI guidance
 
 CI should fail when required checks fail. A minimal lint job can run bash -n, ShellCheck, metadata validation, and namcap. A full package build belongs in a controlled Arch environment with explicit dependency setup; do not pretend an Ubuntu-only metadata job verifies an Arch package build.
+
+## Detailed audit reference
+
+Use [the audit playbook](references/audit-playbook.md) for staged static review, archive inspection, safe dependency analysis, functional transaction testing, licensing checks, and a structured finding format.
 
 ## Audit report
 

@@ -5,7 +5,7 @@ description: "Coordinates Arch Linux and AUR packaging tasks from upstream resea
 
 # AUR workflow coordinator
 
-Use this skill as the entry point for broad Arch Linux packaging and AUR tasks. It is a router and quality gate; specialist skills contain the detailed procedures.
+Use this skill as the entry point for broad Arch Linux packaging and AUR tasks. It is a router and quality gate; specialist skills contain the detailed procedures. For the AUR-relevant ArchWiki article map and specialist-guide catalogue, consult [the ArchWiki coverage map](references/archwiki-coverage.md). Load only the specialist references relevant to the current task.
 
 ## Operating principles
 
@@ -52,7 +52,7 @@ Use [aur-source-research](../aur-source-research/SKILL.md) to identify a stable 
 
 ### 3. Design the PKGBUILD
 
-Use [aur-pkgbuild](../aur-pkgbuild/SKILL.md) and [aur-package-standards](../aur-package-standards/SKILL.md). Keep functions minimal, use standard install paths, quote variables, and separate runtime dependencies from build/check dependencies.
+Use [aur-pkgbuild](../aur-pkgbuild/SKILL.md) and [aur-package-standards](../aur-package-standards/SKILL.md). Keep functions minimal, use standard install paths, quote variables, and separate runtime dependencies from build/check dependencies. If the project uses a specialized technology (Python, Go, Rust, Node.js, Electron, Java, fonts, DKMS, kernel modules, web apps, or proprietary software), consult its dedicated Arch package guideline before writing the recipe.
 
 Do not copy an upstream install script blindly. Understand what it changes and translate it into packaging operations where possible.
 
@@ -66,7 +66,7 @@ Use [aur-quality](../aur-quality/SKILL.md). Review the PKGBUILD before executing
 
 ### 6. Prepare AUR metadata and submission
 
-Use [aur-maintenance](../aur-maintenance/SKILL.md). Regenerate .SRCINFO after every metadata change, confirm no official/AUR duplicate, review the final diff, and push only with explicit authorization.
+Use [aur-maintenance](../aur-maintenance/SKILL.md) and its [AUR policy and lifecycle reference](../aur-maintenance/references/aur-policy-and-lifecycle.md). Regenerate .SRCINFO after metadata changes, confirm no official/AUR duplicate, verify package-source licensing and maintainer attribution, review the final diff, and push only with explicit authorization.
 
 ### 7. Maintain
 

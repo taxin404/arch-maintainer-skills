@@ -14,6 +14,7 @@ This skill covers the AUR Git workflow and maintainer responsibilities. It does 
 3. Confirm the package is useful to other Arch users.
 4. Review the current AUR submission guidelines.
 5. Complete PKGBUILD review, build, and audit before upload.
+6. If installing prebuilt deliverables while upstream source is available, use the `-bin` suffix (except the Java case noted in the AUR guide). Never commit a makepkg-built binary archive or package file list.
 
 Do not create a duplicate. If a package exists, contact the maintainer or use the documented request/adoption process instead.
 
@@ -26,7 +27,7 @@ A normal AUR package repository contains:
 - Any required .install files, patches, local source files, and helper files.
 - A license for the packaging source materials.
 
-The package's `license=()` field describes upstream software licensing; it is not the same thing as the license for the PKGBUILD and local packaging materials. 0BSD is a common permissive choice for packaging source files, but it must not be used to misrepresent upstream software licensing.
+The package's `license=()` field describes upstream software licensing; it is not the same thing as the license for the PKGBUILD and local packaging materials. Current AUR guidance asks for a LICENSE file and/or REUSE.toml and encourages the Arch package-source policy: 0BSD for packaging-source files. For promotion eligibility, follow the current Arch package guidelines and use the Arch-specific 0BSD LICENSE plus REUSE.toml; run `pkgctl license setup` as a starting point and `pkgctl license check` to verify. Third-party patches, icons, fonts, and assets retain their real upstream licenses. Never change the software's PKGBUILD license field to 0BSD unless the upstream software itself is 0BSD.
 
 Regenerate .SRCINFO whenever PKGBUILD metadata changes:
 
@@ -100,14 +101,14 @@ For VCS packages, do not commit a recipe update solely to publish a newer pkgver
 ## Maintainer transitions
 
 - Adoption, disowning, and ownership transitions must follow the AUR web interface and current request policy.
-- Preserve attribution to previous contributors where appropriate.
+- Preserve maintainer and contributor attribution. Add every current maintainer/co-maintainer at the top of PKGBUILD, and list previous maintainers/original submitters as contributors. Use the AUR's recommended email-obfuscation format, while noting that obfuscation can make contact harder.
 - Do not claim a package is orphaned based only on silence in comments.
 - Do not impersonate a maintainer or modify another maintainer's package without permission.
 - When the maintainer cannot continue, disown the package using the supported workflow so another user can adopt it.
 
 ## Package requests
 
-Deletion, merge, and orphan requests should be submitted through the AUR's official request mechanism with concise, evidence-based rationale. Confirm package identity and request target before submission. A merge request should identify the correct destination package. Never submit a destructive request automatically.
+Deletion, merge, and orphan requests are AUR web-interface actions, not Git merge operations. Submit concise, evidence-based rationale and confirm package identity and destination. Deletion unlists a pkgbase but its Git repository remains cloneable. Merge deletes one pkgbase and transfers votes/comments to an existing destination; it is useful for renames. Orphan requests normally follow an out-of-date flag left unanswered for two weeks and have a two-week cooldown; packages flagged for at least 180 days have an auto-accept exception. Adopting an orphan creates an adoption request and does not necessarily transfer maintainership immediately. Never submit a destructive or ownership-changing request automatically.
 
 ## Maintenance routine
 
@@ -133,6 +134,10 @@ For packages you maintain:
 - [ ] License for packaging source files included.
 - [ ] Git diff contains only intended files.
 - [ ] User explicitly authorized the push or request.
+
+## Detailed reference
+
+See [AUR policy and maintainer lifecycle](references/aur-policy-and-lifecycle.md) for exact submission rules, SSH/Git workflow, package-source licensing, request semantics, and maintenance policy.
 
 ## Primary references
 

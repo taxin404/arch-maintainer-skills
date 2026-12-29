@@ -5,7 +5,7 @@ description: "Uses and compares Arch Linux AUR helpers such as yay, paru, pikaur
 
 # AUR helper workflows
 
-AUR helpers automate parts of the AUR workflow; they do not make an AUR PKGBUILD trustworthy. Review the recipe and understand the transaction before approving it.
+AUR helpers are not supported by Arch Linux. They automate parts of the AUR workflow but do not make an AUR PKGBUILD trustworthy. Some also act as pacman wrappers and may introduce unsafe flags or surprising behavior. Review the recipe and understand the transaction before approving it. See [helper safety and selection](references/helper-safety.md) and the live ArchWiki comparison table.
 
 ## Important distinction
 
@@ -86,6 +86,10 @@ When a helper fails:
 3. Reproduce with direct Git/makepkg commands when safe.
 4. Use the relevant troubleshooting steps in [aur-troubleshooting](../aur-troubleshooting/SKILL.md).
 5. Do not delete all caches or disable verification as a first response.
+
+## Detailed reference
+
+See [helper safety and selection](references/helper-safety.md) for review policy, wrapper risks, current capability checks, and AUR-versus-pacman distinctions.
 
 ## References
 

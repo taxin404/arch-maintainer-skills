@@ -1,0 +1,121 @@
+# PKGBUILD and package audit playbook
+
+Use this playbook after reviewing the complete PKGBUILD and all local files, then after building a candidate package in a clean environment. Tool output is evidence, not proof.
+
+## Phase 1: Static review before execution
+
+Read the PKGBUILD and every referenced file: .install scripts, patches, service units, desktop files, wrappers, and local source files.
+
+Look for:
+- Network calls or undeclared downloads in package(), unexpected self-updaters, and mutable unpinned sources.
+- Writes outside $srcdir/$pkgdir, sudo, root checks, chown, user/group creation, automatic service activation, firewall changes, or host configuration edits.
+- Checksum/signature bypasses, curl | sh, hidden binaries, obfuscated shell, and ignored command failures.
+- Unquoted variables, unsafe globs, hard-coded home paths, and use of makepkg's internal helper functions.
+- Bundled libraries, unclear license provenance, unnecessary permissions, or build output installed into the final archive.
+
+A PKGBUILD is executable Bash. Do not source or run a suspicious PKGBUILD to inspect its metadata. Even makepkg --printsrcinfo evaluates the recipe, so review it first.
+
+## Phase 2: Syntax and lint
+
+For a reviewed recipe:
+
+~~~
+bash -n PKGBUILD
+shellcheck --shell=bash --exclude=SC2034,SC2154,SC2164 PKGBUILD
+namcap PKGBUILD
+~~~
+
+Explain every extra ShellCheck suppression. The common exclusions cover makepkg-provided variables and metadata arrays, not general shell correctness.
+
+namcap reports:
+- E: errors that should be fixed unless a specific false positive is proven.
+- W: warnings that require investigation.
+- I: informational suggestions.
+
+Do not hide findings with || true in CI.
+
+## Phase 3: Build and archive review
+
+Build as a normal user, preferably in a clean chroot. Before running any binary from the result, inspect the archive and metadata:
+
+~~~
+bsdtar -tf ./package.pkg.tar.zst
+pacman -Qip ./package.pkg.tar.zst
+~~~
+
+Then run namcap on the PKGBUILD and the reviewed package archive. Namcap provides valuable dependency and hierarchy hints, but some dependency checks use ELF inspection; do not use it as a first contact tool on an adversarial archive containing unknown executables.
+
+Extract only into a newly created temporary directory, never over the live root filesystem:
+
+~~~
+tmpdir="$(mktemp -d)"
+bsdtar -xf ./package.pkg.tar.zst -C "$tmpdir"
+find "$tmpdir" -perm -0002 -ls
+find "$tmpdir" -perm /6000 -ls
+find "$tmpdir" -type f -exec file {} +
+~~~
+
+Review paths, permissions, ownership, symlinks, desktop entries, services, and binaries. Clean up only the exact temporary directory created by the audit.
+
+## Phase 4: Dependency correctness
+
+- List every direct runtime dependency; do not rely on transitive dependencies.
+- Compare PKGBUILD metadata with build manifests, scripts, ELF NEEDED entries, plugins, and runtime-loaded components.
+- Use readelf -d/-l for static ELF inspection. Avoid ldd on an untrusted executable because its behavior can execute a program interpreter.
+- Inspect shebangs and imports in scripts.
+- Review optional features separately and use optdepends when they are not required for general function.
+- A clean chroot reveals missing build dependencies but does not prove runtime dependency completeness.
+
+## Phase 5: Licensing and source integrity
+
+- Verify checksums against upstream-published values when available.
+- Verify OpenPGP signatures and full key fingerprints independently.
+- Distinguish the upstream software license array from the AUR packaging-source license.
+- Check LICENSE and/or REUSE.toml; for Arch 0BSD policy alignment use pkgctl license check.
+- Review third-party icons, fonts, patches, and vendored files for their actual source licenses.
+- Inspect submodules and binary release assets.
+
+## Phase 6: Functional and transaction tests
+
+Use a disposable Arch VM or test chroot where practical:
+
+1. Install the exact package archive and review pacman's transaction.
+2. Launch or exercise the primary functionality.
+3. Verify desktop integration, MIME types, icons, systemd units, completions, libraries, and expected file ownership.
+4. Check logs and runtime errors.
+5. Upgrade over an older test package to inspect configuration preservation and .pacnew behavior.
+6. Remove the package and confirm user data and unrelated files are preserved.
+
+Do not enable or start services automatically as part of installation. Do not run unknown binaries as root.
+
+## Phase 7: .SRCINFO and reproducibility
+
+After changing metadata:
+
+~~~
+makepkg --printsrcinfo > .SRCINFO
+git diff --check
+git diff -- PKGBUILD .SRCINFO
+~~~
+
+For reproducibility, use stable source inputs and the current Arch rebuilder workflow. Compare only under sufficiently controlled inputs and configurations. Do not set SOURCE_DATE_EPOCH to the current wall-clock time inside a PKGBUILD.
+
+## Finding format
+
+| Field | Required information |
+|---|---|
+| Severity | Critical / High / Medium / Low / Informational |
+| Evidence | File, line, command output, or archive path |
+| Impact | Concrete build, install, runtime, maintenance, or security consequence |
+| Recommendation | Minimal corrective change |
+| Confidence | Confirmed / likely / requires reproduction |
+
+Never claim a package is secure or fully validated based only on a clean build, ShellCheck, or namcap.
+
+## References
+
+- [namcap](https://wiki.archlinux.org/title/Namcap)
+- [Creating packages](https://wiki.archlinux.org/title/Creating_packages)
+- [Arch package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
+- [Clean chroot build](https://wiki.archlinux.org/title/Building_in_a_clean_chroot)
+- [Reproducible builds](https://wiki.archlinux.org/title/Reproducible_builds)

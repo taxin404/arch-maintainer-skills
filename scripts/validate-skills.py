@@ -32,6 +32,14 @@ def validate_skill(skill_file: Path) -> None:
 
     frontmatter = text[4:end]
     body = text[end + 5 :].strip()
+    if len(text.splitlines()) > 500:
+        fail(f"{skill_file.relative_to(ROOT)}: SKILL.md exceeds the 500-line recommendation")
+    name_matches = re.findall(r"(?m)^name:\s*(.*?)\s*$", frontmatter)
+    desc_matches = re.findall(r"(?m)^description:\s*(.*?)\s*$", frontmatter)
+    if len(name_matches) > 1:
+        fail(f"{skill_file.relative_to(ROOT)}: duplicate name fields")
+    if len(desc_matches) > 1:
+        fail(f"{skill_file.relative_to(ROOT)}: duplicate description fields")
     name_match = re.search(r"(?m)^name:\s*(.*?)\s*$", frontmatter)
     desc_match = re.search(r"(?m)^description:\s*(.*?)\s*$", frontmatter)
 

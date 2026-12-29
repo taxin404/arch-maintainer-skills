@@ -9,7 +9,7 @@ VCS packages track a moving upstream revision. Use them for development snapshot
 
 ## Naming and metadata
 
-Use a suffix that identifies the VCS source when appropriate, such as `-git`, `-svn`, or `-hg`. Confirm the actual versioning and source-handling support in the installed makepkg version.
+Use a suffix that identifies the VCS source when appropriate, such as `-git`, `-svn`, `-hg`, `-bzr`, or `-darcs`. The VCS guideline recommends a `RELEASE.rREVISION` version shape when a release/revision model exists, or `rREVISION` when upstream has no public release or tags. The pacman package also ships `/usr/share/pacman/PKGBUILD-vcs.proto`. Confirm source handling with the installed makepkg version.
 
 Use `provides` and `conflicts` only when the development package is intended to satisfy or replace the stable package. A versioned provides value may be needed when consumers require versioned dependency satisfaction.
 
@@ -72,6 +72,7 @@ makepkg's VCS handling does not provide a general supported shallow-clone switch
 
 - Build the current checkout and ensure pkgver() emits the expected value.
 - Keep source selectors and version generation consistent.
+- If the recipe changed but pkgver did not, increment pkgrel. Do not increment pkgrel merely because a moving upstream branch received new commits.
 - Regenerate .SRCINFO whenever PKGBUILD metadata changes.
 - Do not commit merely because pkgver() would now print a newer value after new upstream commits.
 - Commit only meaningful recipe or metadata changes, such as changed dependencies, build logic, patches, or source configuration.
@@ -87,6 +88,10 @@ makepkg --printsrcinfo > .SRCINFO
 ```
 
 Inspect the cloned revision and output of pkgver(). If pkgver() fails because tags or history are unavailable, fix the source checkout/version logic rather than hard-coding a guessed version.
+
+## Detailed reference
+
+See [VCS versioning and maintenance](references/versioning-and-maintenance.md) for version monotonicity, source integrity, commit policy, and AUR update semantics.
 
 ## Related skills
 

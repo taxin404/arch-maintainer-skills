@@ -61,7 +61,7 @@ When a build fails, identify the exact stage and first meaningful error. Later m
 
 A clean chroot is the preferred final test because it avoids accidentally relying on undeclared packages already installed on the host.
 
-Use current Arch `devtools` documentation and the installed man page for tools such as `extra-x86_64-build` or `pkgctl build`. Their interfaces can change; confirm the syntax available on the target system rather than copying an old command blindly.
+Use current Arch `devtools` documentation and the installed man page for `pkgctl build` or repository-specific helpers. The current convenience workflow uses `pkgctl build` from the PKGBUILD directory; AUR-built dependencies must be built separately and supplied to the chroot as package archives (the ArchWiki documents `-I`). See [the clean-chroot workflow reference](references/clean-chroot-workflow.md). Interfaces change, so confirm the installed version's syntax.
 
 If a clean chroot cannot be used, record that limitation and perform a clean local build after reviewing the host environment. Do not describe a host build as a clean chroot build.
 
@@ -111,6 +111,10 @@ For a failed stage, inspect:
 Inspect generated packages before installation. Do not install a package merely because makepkg completed. Confirm the package name/version, architecture, dependency metadata, and archive contents first.
 
 Avoid deleting the entire source cache or package cache as a generic fix. Remove only the specific stale build output when its contents are understood. See [aur-troubleshooting](../aur-troubleshooting/SKILL.md) for targeted recovery.
+
+## Detailed reference
+
+See [clean chroot workflow](references/clean-chroot-workflow.md) for AUR dependency handling, `pkgctl build`, traditional devtools helpers, and what a clean build does and does not prove.
 
 ## Primary references
 

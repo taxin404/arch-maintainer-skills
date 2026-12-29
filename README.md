@@ -2,7 +2,7 @@
 
 A practical, agent-agnostic skill collection for **Arch Linux packaging, AUR maintenance, pacman, and AUR helpers**.
 
-Each top-level skill is independently installable and follows the [Agent Skills specification](https://agentskills.io/specification). The collection favors verified Arch guidance, safe defaults, reproducible workflows, and explicit uncertainty over invented packaging facts.
+Each top-level skill is independently installable and follows the [Agent Skills specification](https://agentskills.io/specification). The collection favors verified Arch guidance, safe defaults, reproducible workflows, and explicit uncertainty over invented packaging facts. Its [ArchWiki coverage map](aur-workflow/references/archwiki-coverage.md) inventories the AUR core articles and the specialist topics currently linked by Arch's package-guidelines index.
 
 ## Skills
 
@@ -137,9 +137,12 @@ Packaging guidance should be checked against primary documentation, especially:
 - [ArchWiki: makepkg](https://wiki.archlinux.org/title/Makepkg)
 - [ArchWiki: .SRCINFO](https://wiki.archlinux.org/title/.SRCINFO)
 - [ArchWiki: namcap](https://wiki.archlinux.org/title/Namcap)
+- [ArchWiki: AUR helpers](https://wiki.archlinux.org/title/AUR_helpers)
+- [ArchWiki: Arch package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
+- [ArchWiki: Building in a clean chroot](https://wiki.archlinux.org/title/Building_in_a_clean_chroot)
 - [Agent Skills specification](https://agentskills.io/specification)
 
-ArchWiki is community-maintained documentation. When behavior is version-sensitive, confirm it against the installed man page and current Arch project documentation.
+ArchWiki is community-maintained documentation. When behavior is version-sensitive, confirm it against the installed man page and current Arch project documentation. The coverage map is a curated map of AUR and package-building knowledge, not a claim to cover unrelated ArchWiki topics.
 
 ## License
 

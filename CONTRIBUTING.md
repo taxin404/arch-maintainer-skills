@@ -46,3 +46,7 @@ A useful pull request explains:
 - Any known limitation or behavior that still needs manual verification.
 
 Do not claim a build was validated unless it was actually built in an Arch environment.
+
+## ArchWiki-backed content
+
+For factual Arch packaging changes, cite the current primary ArchWiki article and, where behavior is command-specific, the installed man page or upstream tool documentation. Check the specialist package guideline linked from the Arch package-guidelines index when changing language/framework-specific recipes. Distinguish current AUR submission rules from guidance aimed at official repository maintainers. Do not claim a topic was reviewed if only its index entry was inspected.
