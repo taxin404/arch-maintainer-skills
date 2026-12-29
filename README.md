@@ -6,13 +6,13 @@ A provider-neutral collection of [Agent Skills](https://agentskills.io/specifica
 
 ## Important: Arch build tools
 
-For Arch package-building workflows that use `pkgctl` or clean chroots, install `devtools` first:
+To build Arch packages with `makepkg`, install the `base-devel` toolset. For clean-chroot builds and `pkgctl` workflows, install `devtools` as well:
 
 ```sh
-sudo pacman -Syu devtools
+sudo pacman -Syu --needed base-devel devtools
 ```
 
-This provides `pkgctl` and the clean-chroot build utilities. It is **not required** just to install or read these skills; simpler local/AUR builds can use `makepkg` directly.
+`base-devel` supplies the standard package-building toolchain expected by `makepkg`; `devtools` provides `pkgctl` and clean-chroot utilities. This setup is **not required** just to install or read these skills. If you only build locally with `makepkg`, `base-devel` is the essential build prerequisite; `devtools` is needed for clean-chroot/`pkgctl` workflows.
 
 The repository is organized around one main orchestrator and focused specialist skills. Each skill is independently discoverable and contains its own instructions and optional references.
 
