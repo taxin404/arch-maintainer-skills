@@ -16,7 +16,8 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 
 ## Read first
 
-1. AGENTS.md
+1. MAINTENANCE/NEW-AGENT-PROMPT.md (especially when switching providers)
+2. AGENTS.md
 2. MAINTENANCE/STATUS.md
 3. MAINTENANCE/DECISIONS.md
 4. MAINTENANCE/BACKLOG.md
@@ -28,7 +29,7 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - arch-maintainer/SKILL.md: broad end-to-end coordinator.
 - arch-repository-maintenance/SKILL.md: official Arch and custom repository workflows.
 - arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
-- AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, and handoff.
+- AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, handoff, and copy-paste new-agent prompt.
 - README.md, CONTRIBUTING.md, and CHANGELOG.md updated for broad scope and agent portability.
 - aur-workflow is explicitly AUR/local-PKGBUILD scoped, subordinate to arch-maintainer.
 
