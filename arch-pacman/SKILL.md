@@ -88,6 +88,12 @@ pacman -Qdt
 
 ## Cache management
 
+`paccache` is provided by the `pacman-contrib` package. If the command is unavailable, install it as part of a full system upgrade:
+
+```sh
+sudo pacman -Syu --needed pacman-contrib
+```
+
 Review cache usage before cleanup:
 
 ```sh
@@ -95,7 +101,7 @@ du -sh /var/cache/pacman/pkg
 paccache -d
 ```
 
-Use `paccache` to preview and then remove selected old cached versions. Avoid indiscriminate deletion when a downgrade may be needed.
+The `-d/--dryrun` option previews candidate packages; only use `paccache -r` after reviewing the candidates. Avoid indiscriminate deletion when a downgrade may be needed.
 
 ## Database and lock troubleshooting
 
