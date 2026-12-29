@@ -70,6 +70,10 @@ def parse_frontmatter(frontmatter: str, location: str) -> dict[str, object]:
         if key in fields:
             raise ValueError(f"duplicate frontmatter field {key!r}")
 
+        if raw_value == "{}":
+            fields[key] = {}
+            continue
+
         if raw_value in {"|", "|-", "|+", ">", ">-", ">+"}:
             block: list[str] = []
             while index < len(lines) and (not lines[index].strip() or lines[index][0].isspace()):
@@ -147,9 +151,14 @@ def validate_skill(skill_file: Path) -> None:
 
     compatibility = fields.get("compatibility")
     if compatibility is not None and (
-        not isinstance(compatibility, str) or len(compatibility) > 500
+        not isinstance(compatibility, str) or not 1 <= len(compatibility) <= 500
     ):
-        fail(f"{relative}: compatibility must be a string of at most 500 characters")
+        fail(f"{relative}: compatibility must be a non-empty string of at most 500 characters")
+
+    for optional_string in ("license", "allowed-tools"):
+        value = fields.get(optional_string)
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            fail(f"{relative}: {optional_string} must be a non-empty string when provided")
 
     metadata = fields.get("metadata")
     if metadata is not None and not isinstance(metadata, dict):
