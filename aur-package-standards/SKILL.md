@@ -100,7 +100,7 @@ Do not set the software's `license=()` to 0BSD merely because the PKGBUILD is li
 
 ## Specialized packaging
 
-The main Arch package-guidelines index links dedicated rules for 32-bit/multilib, CLR, CMake, cross-compiling toolchains, DKMS, Eclipse, Electron, fonts, Free Pascal, GNOME, Go, Haskell, Java, KDE, kernel modules, Lisp, Meson, MinGW, Node.js, nonfree applications, OCaml, Perl, PHP, Python, R, Ruby, Rust, security-sensitive software, shell applications, VCS sources, web applications, and Wine. Consult the matching article before authoring or auditing a package in one of these categories. The full catalogue is in [the ArchWiki coverage map](../aur-workflow/references/archwiki-coverage.md).
+The main Arch package-guidelines index links dedicated rules for 32-bit/multilib, CLR, CMake, cross-compiling toolchains, DKMS, Eclipse, Electron, fonts, Free Pascal, GNOME, Go, Haskell, Java, KDE, kernel modules, Lisp, Meson, MinGW, Node.js, nonfree applications, OCaml, Perl, PHP, Python, R, Ruby, Rust, security-sensitive software, shell applications, VCS sources, web applications, and Wine. Consult the matching article before authoring or auditing a package in one of these categories. For actionable routing notes on the highest-risk specialist classes, see [the specialized package decision guide](../aur-pkgbuild/references/specialized-packages.md). The full article catalogue is in [the ArchWiki coverage map](../aur-workflow/references/archwiki-coverage.md).
 
 ## Review checklist
 
