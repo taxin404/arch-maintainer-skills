@@ -2,6 +2,37 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Harden package archive review and system-change gates
+
+**Changes made:**
+- Updated aur-quality/references/audit-playbook.md to state the libarchive extraction protections relied on by the audit: inspect archive listing first, extract as an unprivileged user into a fresh temporary directory, use bsdtar -xkf, keep default absolute-path/.. /symlink checks enabled, and never use -P or -U for untrusted package archives.
+- Removed a duplicate/misleading pacman example that was labelled as a reinstall but repeated the normal full-upgrade install command.
+- Updated aur-build/SKILL.md to make clear that makepkg --syncdeps can invoke pacman to install missing dependencies on the host and requires user approval before an agent triggers that system change.
+- Updated aur-quality/SKILL.md to require approval before installing ShellCheck or namcap when they are not already available.
+- Confirmed the installer tests check that default install preserves an unrelated symlink, while explicit --update retargets it; README and installer help warn that opt-in behavior can overwrite any conflicting symlink at a skill name.
+- Added a manual backlog item for the GitHub repository description/topics, because the available GitHub integration exposes repository metadata reads but no repository-settings update operation.
+
+**Sources checked:**
+- Current Arch pkgctl-build(1) confirms -I/--install-to-chroot FILE and -i/--install-to-host MODE; --install-to-host modes are all and auto.
+- Current makepkg(8) documents --printsrcinfo; instructions treat it as PKGBUILD evaluation and require prior review.
+- Current Arch bsdtar(1) documents default protections against absolute paths, .. components, and symlink traversal, and warns that -P disables those protections.
+- Current ArchWiki partial-upgrade guidance reiterates that package database refresh must be paired with a full system upgrade.
+
+**Validation:**
+- Both GitHub Actions runs for commit 155842a207402b7f84e2c23b8288ee94e456974d completed successfully.
+- The later documentation changes produced a new current head; check the exact current SHA before claiming final green status. At the time this entry was written, the latest head was 6ecd6f418d1382ed36666c7af26caa8913ac3857 with Actions still running.
+- No real package was built, installed, runtime-tested, or published.
+
+**Remaining work:**
+- The repository description/topics remain stale and require a manual GitHub Settings edit.
+- The complete line-by-line audit and multi-client skill discovery testing remain open.
+
+**Next action:** Verify CI for the newest commit, then continue the full skill audit and test compatibility in a second skills-aware client.
+
+# Work log
+
+Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
+
 ## 2026-12-29 — Expand Markdown link validation and regression coverage
 
 **Changes made:**
