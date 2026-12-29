@@ -46,6 +46,8 @@ The AUR-prefixed skill names are intentional: those skills contain AUR-specific 
 
 ### Skills CLI
 
+The current Skills CLI requires Node.js 22.20 or newer. Check your version with `node --version`; the shell installer below is an alternative when you do not use Node.js.
+
 Install every skill into the current project:
 
 ~~~
