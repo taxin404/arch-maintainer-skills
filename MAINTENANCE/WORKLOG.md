@@ -2,6 +2,26 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Add Skills CLI installation smoke test
+
+**Changes made:**
+- Extended \`.github/workflows/validate.yml\` to install Node.js 22.20.0, matching the documented Skills CLI minimum.
+- Added a CLI smoke test that targets Claude Code and OpenCode explicitly, copies all repository skills, and verifies the orchestrator and specialist frontmatter plus a bundled worked-example reference.
+- Used \`--skill '*'\` with explicit \`--agent\` arguments. The CLI's \`--all\` mode targets every detected agent, so it is not appropriate for a test intended to exercise only two client directory layouts.
+- Diagnosed an initial failed assertion: the CLI successfully copied all 13 skills, but the shell grep assertion was malformed by quoting. Replaced the grep check with a small Python frontmatter check. That fix is now on the branch.
+- Updated BACKLOG.md to separate the completed CLI file-placement smoke test from the still-unverified actual client loading/invocation.
+
+**Validation:**
+- Existing repository checks (metadata/local links, Python tests, shell syntax, and installer behavior) passed in the first Skills CLI workflow run before the CLI smoke-test assertion failed.
+- The CLI itself successfully installed all 13 skills to the Claude Code and shared agent skill directories during the first run.
+- Workflow run for the revised assertion is pending; do not mark CI green until both push and pull-request runs pass on the same latest branch head.
+- This test verifies CLI file installation/placement only. It does not launch Claude Code or OpenCode, verify their runtime skill-discovery behavior, or prove model compliance.
+- No package was built, installed, or published; no AUR/official/custom repository, Git tag, or GitHub Release was changed.
+
+**Next action:** Confirm final push and pull-request CI results for the exact branch head, then update the PR description and handoff with the observed outcomes.
+
+Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
+
 ## 2026-12-29 — Complete internal content audit and add promotion-readiness materials
 
 **Changes made:**
