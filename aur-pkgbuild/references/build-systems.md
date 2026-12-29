@@ -217,11 +217,11 @@ makedepends=('npm')
 # Add the SHA-256 checksum for this exact tarball in sha256sums.
 
 package() {
-  npm install -g --cache "$srcdir/npm-cache" --prefix "$pkgdir/usr" "$srcdir/${_npmname}-${pkgver}.tgz"
+  npm install -g --offline --cache "$srcdir/npm-cache" --prefix "$pkgdir/usr" "$srcdir/${_npmname}-${pkgver}.tgz"
 }
 ~~~
 
-This is not a complete template for every Node project. The --cache option keeps npm writes inside the package build tree rather than the maintainer's home directory. npm may still resolve and fetch transitive dependencies while processing a tarball. For packages with a dependency tree or project-specific build step, inspect package.json, package-lock.json/npm-shrinkwrap.json, npm scripts, native addons, and lifecycle scripts. The Arch guideline documents using npm install --cache "$srcdir/npm-cache" when a project workflow needs to populate npm's cache and then running its packager script. This cache location prevents writes to the maintainer's home directory; by itself it does not prove dependencies are pinned or later steps are offline. Confirm the precise behavior and stage every required input before building.
+This is not a complete template for every Node project. The --cache option keeps npm writes inside the package build tree rather than the maintainer's home directory; --offline prevents the package() step from silently fetching dependencies. This minimal install pattern is suitable only when the tarball can be installed from the staged inputs (for example, it has no uncached transitive dependencies). For a dependency tree or project-specific build step, inspect package.json, package-lock.json/npm-shrinkwrap.json, npm scripts, native addons, and lifecycle scripts. Fetch and stage the exact locked dependency graph during an earlier reviewed phase, such as prepare(), with all required inputs declared and integrity checked; then keep packaging offline. Review any lifecycle scripts that would execute during dependency preparation. Do not treat a cache directory by itself as proof that dependencies are pinned or available offline.
 
 After packaging, inspect files for references to $srcdir or $pkgdir and inappropriate npm install metadata. Do not blindly delete underscore-prefixed JSON fields: review output and use narrowly targeted cleanup only when a field is confirmed to be build-time metadata. Never execute third-party lifecycle scripts without reviewing what they do.
 
