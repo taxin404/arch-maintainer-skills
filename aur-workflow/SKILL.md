@@ -81,6 +81,19 @@ Monitor upstream changes and user reports. For VCS packages, do not create commi
 - Do not delete package caches, lock files, or build directories until their contents and ownership are understood.
 - Ask before pushing to AUR, deleting branches/files, disowning/adopting packages, or submitting package merge/deletion requests.
 
+## User interaction and execution standard
+
+Assume the user may be an experienced Arch user without being a programmer. Do the technical investigation yourself whenever the available tools and permissions allow it; do not turn the user into the operator of the workflow.
+
+- Inspect the relevant repository, files, command output, and available tool capabilities before asking the user to collect information.
+- Explain the decision in plain language first. Define unavoidable packaging terms briefly; do not make the user decode a long technical report.
+- Ask only one blocking question at a time. Do not ask the user to choose between implementation details that the agent can decide safely.
+- Prefer completing the requested work over giving the user a list of tasks to perform. If direct execution is unavailable, provide one clear copy-and-paste action at a time.
+- Before changing files, state the intended scope and preserve unrelated work. Never overwrite user changes.
+- Require explicit approval before destructive operations, system-wide installation/removal, publishing to AUR, pushing commits, or changing package ownership.
+- Do not claim an operation succeeded until its result has been observed.
+- Finish with a short status: what was done, what remains unverified, and the single next action.
+
 ## Final response checklist
 
 For a completed packaging task, report:
