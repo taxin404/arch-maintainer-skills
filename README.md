@@ -34,7 +34,7 @@ Use [arch-maintainer](arch-maintainer/SKILL.md) as the default entry point for b
 | Skill | Purpose |
 |---|---|
 | [aur-source-research](aur-source-research/SKILL.md) | Research upstream releases, source archives, licenses, checksums, signatures, and dependencies |
-| [aur-pkgbuild](aur-pkgbuild/SKILL.md) | Create, explain, and refactor PKGBUILDs |
+| [aur-pkgbuild](aur-pkgbuild/SKILL.md) | Create, explain, and refactor PKGBUILDs; includes worked stable, VCS, binary, split, and service scenarios |
 | [aur-package-standards](aur-package-standards/SKILL.md) | Apply Arch packaging conventions, package metadata, filesystem, and licensing rules |
 | [aur-build](aur-build/SKILL.md) | Configure and run makepkg builds, including clean builds |
 | [aur-quality](aur-quality/SKILL.md) | Review, test, audit, and security-check PKGBUILDs and package archives |
@@ -58,25 +58,31 @@ The AUR-prefixed skill names are intentional: those skills contain AUR-specific 
 
 The current Skills CLI requires Node.js 22.20 or newer. Check your version with `node --version`; the shell installer below is an alternative when you do not use Node.js.
 
-Install every skill into the current project:
+Preview the available skills without installing:
+
+~~~
+npx skills add taxin404/arch-maintainer-skills --list
+~~~
+
+Install every skill into the current project and target all agents detected by the CLI:
 
 ~~~
 npx skills add taxin404/arch-maintainer-skills --all
 ~~~
 
-Install globally for the current user:
+Install globally for the current user and target all detected agents:
 
 ~~~
 npx skills add taxin404/arch-maintainer-skills --all -g
 ~~~
 
-Install selected skills:
+Install selected skills (the example targets the OpenCode client):
 
 ~~~
-npx skills add taxin404/arch-maintainer-skills --skill arch-maintainer --skill aur-pkgbuild --skill aur-quality
+npx skills add taxin404/arch-maintainer-skills --skill arch-maintainer --skill aur-pkgbuild --skill aur-quality -a opencode
 ~~~
 
-Use `npx skills list` to inspect installed skills and `npx skills update` to update them. See the [official Skills CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for current options; skill loading and invocation still depend on the agent client.
+`--all` installs every skill to all agents detected by the CLI without prompting. Use `-a, --agent` to target specific clients and `-g` for a user-wide install. Use `npx skills list` to inspect installed skills and `npx skills update` to update them. The CLI requires Node.js 22.20 or newer. Installation proves that files were copied/linked; it does not prove that a client actually loads or follows the skill. See the [official Skills CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for current options.
 
 ### Symlink installer
 
@@ -116,6 +122,8 @@ When an AI agent works on this repository, it should read [AGENTS.md](AGENTS.md)
 - WORKLOG.md — append-only record of completed work and validation evidence.
 - HANDOFF.md — concise instructions for the next agent/session.
 
+For project-level policy/source maintenance, follow the [manual monitoring and review cadence](MAINTENANCE/MONITORING.md). Before preparing a public collection release, use the [release and promotion readiness checklist](MAINTENANCE/RELEASE-CHECKLIST.md). Neither document claims that a scheduler or monitor is already running.
+
 When maintaining an individual package over multiple sessions or across different agents, copy [the package maintenance record template](arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md) into that package's repository and keep it updated with the packaging sources. Do not put secrets in maintenance records.
 
 Git commits, reviewable diffs, issue links, and these files are the durable record. Any compatible agent should be able to continue from the repository without access to the previous conversation. When switching providers, copy the [new-agent bootstrap prompt](MAINTENANCE/NEW-AGENT-PROMPT.md) into the next agent and give it repository access.
@@ -130,7 +138,7 @@ For a broad request, invoke arch-maintainer. Examples:
 - "Inspect the official Arch packaging repository for this package and check whether it is out of date."
 - "Maintain the package and publish it to my custom pacman repository after I approve the final release."
 
-For focused requests, invoke the relevant specialist skill directly.
+For focused requests, invoke the relevant specialist skill directly. For common recipe shapes, consult [worked package-maintenance scenarios](aur-pkgbuild/references/worked-examples.md); the examples are intentionally non-buildable until adapted and verified.
 
 Skills are instructions, not a substitute for evidence or judgment. Agents must inspect the actual package, confirm current upstream facts, explain uncertainty, and report checks that were not run.
 
