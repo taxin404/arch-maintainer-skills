@@ -44,18 +44,19 @@ Do not add `|| true` to CI just to make the audit step green. Investigate the ou
 
 ## 3. Build and inspect
 
-Build as an unprivileged user, preferably in a clean chroot. Then run:
+Build as an unprivileged user, preferably in a clean chroot. After the build, perform a safe first inspection of the archive before running dependency-analysis tools:
 
 ```sh
-namcap PKGBUILD
-namcap ./*.pkg.tar.zst
+# List archive paths without extracting anything
+bsdtar -tf ./*.pkg.tar.zst
 
-# Inspect archive paths without extracting to the live filesystem
-bsdtar -tf package.pkg.tar.zst
-
-# Inspect metadata from the built archive
-pacman -Qip package.pkg.tar.zst
+# Read package metadata
+pacman -Qip ./*.pkg.tar.zst
 ```
+
+Then extract the reviewed archive into a new temporary directory as an unprivileged user, following the safe extraction procedure in the [audit playbook](references/audit-playbook.md). Review file types, permissions, symlinks, and ELF program interpreters (with `readelf -l`) before running `namcap` on the archive.
+
+**Important:** namcap's `depends` rule invokes `ldd` on executables. Arch warns that `ldd` can execute code for unusual ELF interpreters. Do not run the full archive analysis on an unknown or adversarial archive before static inspection. For an initial pass, use `namcap -e depends ./*.pkg.tar.zst` to exclude that rule; run full dependency analysis only after the executable contents have been reviewed or inside an isolated disposable environment.
 
 Check for:
 
