@@ -39,7 +39,7 @@ The default repository clone uses SSH. For read-only HTTPS inspection, the docum
 pkgctl repo clone --protocol https pkgbase
 ~~~
 
-Then inspect the checkout before editing:
+The clone operation automatically invokes repo configure to synchronize distro specifications and makepkg.conf settings. Run pkgctl repo configure separately only when you need to reconfigure an existing clone. For an authorized maintainer with SSH access, the default clone protocol is SSH; use --protocol https for read-only access. Then inspect the checkout before editing:
 
 ~~~
 cd pkgbase
@@ -48,7 +48,7 @@ git remote -v
 git log -5 --oneline --decorate
 ~~~
 
-Use pkgctl repo configure when needed to synchronize repository settings with the current distro specifications. Confirm exact behavior using pkgctl-repo(1) and the installed devtools version.
+Use pkgctl repo configure only when needed to resynchronize an existing checkout with current distro specifications and makepkg.conf settings. It also configures Git author/signing information from makepkg.conf and chooses SSH or read-only HTTPS based on the packager identity. Confirm behavior using pkgctl-repo-configure(1) and the installed devtools version.
 
 Never request, copy, or expose access tokens or private SSH keys. Do not infer authorization from successful authentication alone. If the user lacks the required project role, keep work read-only or prepare a local patch for an authorized maintainer.
 
@@ -77,15 +77,18 @@ pkgctl build builds packages in a clean chroot. Inspect pkgctl build --help and 
 
 - Understand clean-chroot recreation and build costs before using cleanup options.
 - --nocheck disables the PKGBUILD check() function; do not use it to conceal an unexplained failure.
-- --install-to-host changes the host system and is not a routine validation step.
-- Release-related options can commit, tag, upload artifacts, or update package databases. Never use them as build-test options.
+- --install-to-host requires a MODE argument (all or auto) and installs built packages on the host system. This changes the host and is not a routine validation step.
+- --install-to-chroot FILE installs a package archive into the working chroot; use it only for a deliberately prepared dependency workflow.
+- pkgctl build --release performs a publishing step after building. Release options can commit, tag, upload artifacts, or optionally update package databases. Never use them as build-test options.
 
 Run appropriate additional checks:
 - bash -n PKGBUILD and targeted ShellCheck review.
 - namcap PKGBUILD and the resulting package archive.
 - checkpkg or diffpkg when comparing against a repository package.
 - Inspect package contents and metadata; test in a disposable environment.
-- Use pkgctl version check only when a suitable .nvchecker.toml exists. Interpret out-of-date results separately from checker failures.
+- For packages that need upstream version tracking, pkgctl version setup can generate a starter .nvchecker.toml from the PKGBUILD source array. Review it: the file needs a section matching pkgbase and the correct upstream source/method.
+- Use pkgctl version check only when that configuration is present. It reports up-to-date, out-of-date, and failed checks separately; exit status 2 means out-of-date packages were found, while 3 means some checks failed.
+- pkgctl version upgrade can update pkgver, reset pkgrel to 1, and regenerate source checksums. Treat it as a convenience edit, not proof of upstream authenticity: independently verify the release and source URL, inspect the complete PKGBUILD diff, and review checksum provenance before accepting the changes.
 
 A successful clean-chroot build proves that the package built in that environment. It does not prove runtime behavior, security, or reproducibility.
 
@@ -93,7 +96,7 @@ A successful clean-chroot build proves that the package built in that environmen
 
 pkgctl issue can interact with GitLab packaging issues. Inspect the target project and issue before creating, commenting on, editing, moving, closing, or reopening anything. These are collaborative/public actions and require explicit authorization.
 
-pkgctl release is a publishing operation. It stages modified version-controlled files, creates a tag corresponding to pkgver, and uploads build artifacts. Depending on configuration it may also update a pacman database. Never execute it as a test.
+pkgctl release is a publishing operation. It stages modified version-controlled files, creates a tag corresponding to pkgver, and uploads build artifacts. It updates a pacman database only when the explicit --db-update option is selected. pkgctl build can also trigger release behavior when its --release option is used. Never execute either path as a test.
 
 Before an authorized release:
 1. Confirm the user's official project role and write permission.
@@ -131,7 +134,7 @@ repo-add /srv/repo/custom.db.tar.zst /srv/repo/package-1.2.3-1-x86_64.pkg.tar.zs
 
 Update only the intended package version. Do not use shell lexical sorting to choose the latest version; use pacman's version semantics. Keep package archives and the database available together at the configured server path.
 
-When repository signing is enabled, sign package archives and the database with the owner's designated key. Verify signatures independently before publication. Never generate or publish a signature with an unknown or unintended key.
+When repository signing is enabled, sign package archives using makepkg's --sign (and --key when selecting a specific key), then generate and sign the repository database with repo-add --sign. repo-add can embed an adjacent package .sig file into the database automatically; its --key option selects the database-signing key, and --verify checks the existing database signature before updating it. Verify signatures independently before publication. Never generate or publish a signature with an unknown or unintended key.
 
 ### Publish safely
 
@@ -170,7 +173,13 @@ Only claim continuous monitoring when a scheduled job, CI pipeline, or monitorin
 - [pkgctl(1)](https://man.archlinux.org/man/pkgctl.1)
 - [pkgctl-repo(1)](https://man.archlinux.org/man/pkgctl-repo.1)
 - [pkgctl-repo-clone(1)](https://man.archlinux.org/man/pkgctl-repo-clone.1)
+- [pkgctl-repo-configure(1)](https://man.archlinux.org/man/pkgctl-repo-configure.1)
+- [pkgctl-auth(1)](https://man.archlinux.org/man/pkgctl-auth.1)
 - [pkgctl-build(1)](https://man.archlinux.org/man/pkgctl-build.1)
 - [pkgctl-release(1)](https://man.archlinux.org/man/pkgctl-release.1)
+- [pkgctl-version(1)](https://man.archlinux.org/man/pkgctl-version.1)
+- [pkgctl-version-setup(1)](https://man.archlinux.org/man/pkgctl-version-setup.1)
 - [pkgctl-version-check(1)](https://man.archlinux.org/man/pkgctl-version-check.1)
+- [pkgctl-version-upgrade(1)](https://man.archlinux.org/man/pkgctl-version-upgrade.1)
+- [makepkg(8)](https://man.archlinux.org/man/makepkg.8)
 - [repo-add(8)](https://man.archlinux.org/man/repo-add.8)
