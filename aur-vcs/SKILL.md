@@ -26,11 +26,13 @@ sha256sums=('SKIP')
 
 # Or select a tag:
 # source=("$pkgname::git+https://github.com/example/project.git#tag=v1.2.3")
-# sha256sums=('SKIP')
+# Prefer the deterministic-export checksum when supported by makepkg:
+# sha256sums=('REPLACE_WITH_VERIFIED_SOURCE_EXPORT_SHA256')
 
 # Or pin a specific commit:
 # source=("$pkgname::git+https://github.com/example/project.git#commit=0123456789abcdef")
-# sha256sums=('SKIP')
+# Prefer the deterministic-export checksum when supported by makepkg:
+# sha256sums=('REPLACE_WITH_VERIFIED_SOURCE_EXPORT_SHA256')
 ```
 
 - A branch selector follows moving development.
