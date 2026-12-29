@@ -43,7 +43,7 @@ makepkg --printsrcinfo > .SRCINFO
 makepkg --syncdeps
 ```
 
-Check `makepkg --help` and `makepkg(8)` for current flags. Flags are easy to misremember; do not invent options such as a separate --noprepare switch.
+All makepkg commands in this section parse or evaluate the PKGBUILD and may retrieve/prepare sources. Review the PKGBUILD and every referenced file before running any of them; they are not safe inspection commands for untrusted recipes. Check `makepkg --help` and `makepkg(8)` for current flags. Flags are easy to misremember; do not invent options such as a separate --noprepare switch.
 
 ## Keep the workflow manageable for the user
 
