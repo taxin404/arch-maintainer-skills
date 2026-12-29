@@ -8,7 +8,7 @@
 - Updated the remote-build guide and backlog to distinguish recipe-level and archive-level Namcap checks.
 
 **Validation status:**
-- The patch is on a new topic branch and has not yet been validated by repository CI.
+- The exact topic-branch head `23b14411c1cedeb79e2b4e1dd5dcf97f14566498` passed both repository CI events: [push 52497707727](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52497707727) and [pull request 52497771895](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52497771895). Both completed the full validation job successfully, including skill metadata/local links, Python tests, shell syntax, installer behavior, and Skills CLI file-placement checks for Claude Code and OpenCode.
 - No package was built, installed, signed, or published by this documentation/template change.
 - No AUR package or official/custom Arch repository was modified.
 - The independent Arch packager/Package Maintainer review remains outstanding.
