@@ -70,7 +70,11 @@ After reviewing the package and receiving explicit authorization to publish:
 git -c init.defaultBranch=master clone ssh://aur@aur.archlinux.org/pkgname.git
 cd pkgname
 # Add the reviewed PKGBUILD, .SRCINFO, license, and required local files.
-git add PKGBUILD .SRCINFO LICENSE
+git add PKGBUILD .SRCINFO
+# Also stage the package-source license file(s) that actually exist:
+# git add LICENSE
+# or:
+# git add REUSE.toml
 git commit -m "Initial package release"
 git push origin master
 ```
