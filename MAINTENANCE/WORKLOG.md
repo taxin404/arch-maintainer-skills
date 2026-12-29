@@ -2,6 +2,46 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Add specialist packaging decision guide and tighten edge cases
+
+**Changes made:**
+- Added aur-pkgbuild/references/specialized-packages.md covering Electron, modern .NET versus Mono/CLR, DKMS, precompiled kernel modules, fonts, web applications, proprietary/non-free applications, and security-sensitive packages.
+- Linked the guide from aur-pkgbuild and aur-package-standards, and from the build-system reference.
+- Corrected DKMS architecture guidance: a source-only DKMS package is normally arch=('any'); architecture-specific prebuilt helper payloads must be classified separately.
+- Corrected non-free naming guidance: general AUR prebuilt alternatives commonly use -bin when upstream source is available, but the Arch nonfree guideline says not to use -bin when the proprietary source is unavailable.
+- Updated aur-source-research and aur-maintenance to keep the non-free naming exception visible at package-model selection and AUR submission time.
+- Fixed the Meson example to use source-first arch-meson arguments and the Meson --destdir install option; simplified the Go example caveats.
+- Updated status, backlog, and handoff records for the expanded specialist coverage.
+
+**Primary sources checked:**
+- https://wiki.archlinux.org/title/Electron_package_guidelines
+- https://wiki.archlinux.org/title/CLR_package_guidelines
+- https://wiki.archlinux.org/title/DKMS_package_guidelines
+- https://wiki.archlinux.org/title/Kernel_module_package_guidelines
+- https://wiki.archlinux.org/title/Font_packaging_guidelines
+- https://wiki.archlinux.org/title/Web_application_package_guidelines
+- https://wiki.archlinux.org/title/Nonfree_applications_package_guidelines
+- https://wiki.archlinux.org/title/Security_package_guidelines
+- https://wiki.archlinux.org/title/Arch_package_guidelines
+- https://learn.microsoft.com/en-us/dotnet/core/deploying/
+
+**Validation:**
+- Both GitHub Actions runs for commit 46b62961f70bb3f55a2cb256c662d0d120aad8b1 completed successfully.
+- The specialized guide itself passed both repository workflow runs at commit c62473010eb0803b8009f60481f31ca336054ad0.
+- Subsequent link, DKMS/non-free edge-case, and continuity updates have their own runs; verify the latest branch head before claiming green CI.
+- No real package was built, installed, runtime-tested, or published.
+
+**Remaining work:**
+- The validator still checks only a limited subset of Markdown inline links; reference-style links, anchors, and nested parentheses need test coverage or an explicit documented limitation.
+- The full line-by-line audit of all remaining skills/references is still open.
+- Multi-client skills discovery and loading has not been tested.
+
+**Next action:** Check current CI, then improve Markdown link validation and complete the remaining safety/content audit.
+
+# Work log
+
+Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
+
 ## 2026-12-29 — Audit build-system recipes and official repository workflows
 
 **Scope reviewed:**
