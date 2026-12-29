@@ -66,7 +66,12 @@ jobs:
           } > remote-build-environment.txt
 
           bash -n PKGBUILD
-          namcap PKGBUILD
+          pkgbuild_audit="$(namcap PKGBUILD 2>&1)"
+          printf '%s\n' "$pkgbuild_audit"
+          if grep -Eq '(^|[[:space:]])E:' <<< "$pkgbuild_audit"; then
+            echo "Namcap reported errors in PKGBUILD." >&2
+            exit 1
+          fi
 
           generated_srcinfo="$(mktemp)"
           trap 'rm -f "$generated_srcinfo"' EXIT

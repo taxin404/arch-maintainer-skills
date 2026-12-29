@@ -6,11 +6,10 @@ Last updated: 2026-12-29
 
 - Repository: https://github.com/taxin404/arch-maintainer-skills
 - Default branch: `main`
-- PR #1 was merged on 2026-12-29.
-- Merge commit: `3412de18cb43d9256a84cfa522b6a6c82b5e71be`.
-- Current follow-up branch: `fix/remote-build-template-and-status`.
-- Follow-up PR #2 is open as a draft: https://github.com/taxin404/arch-maintainer-skills/pull/2.
-- Keep changes on the follow-up branch. Do not merge another PR, tag, release, or publish without the appropriate owner authorization.
+- PR #1 was merged on 2026-12-29: `3412de18cb43d9256a84cfa522b6a6c82b5e71be`.
+- PR #2 was merged on 2026-12-29: `e44ab75c0ce4eb80683850fa4212401e2ba3bcdd`.
+- This handoff records the merged baseline. Pull-request open/draft/review state is intentionally left to GitHub.
+- Start new work from the latest `main` and use a topic branch. Do not merge a PR, tag, release, or publish without the appropriate owner authorization.
 
 ## Objective and architecture
 
@@ -22,20 +21,17 @@ This is a provider-neutral Agent Skills toolkit for end-to-end Arch Linux packag
 - Specialist skills own focused procedures; longer detail belongs in each skill's `references/` directory.
 - `MAINTENANCE/` is the durable project continuity record.
 
-## Current follow-up changes
+## Merged PR #2 changes
 
-Files changed so far:
+Files and behavior merged in PR #2:
 - `aur-build/templates/github-actions-arch-build.yml`
   - Fixed the three malformed GitHub Actions expressions used by concurrency and artifact naming.
   - Removed incomplete push/PR path filters so local sources and helper files also trigger builds.
-  - Added explicit failure when Namcap reports an `E:` error; warnings remain non-fatal.
+  - Added explicit failure when Namcap reports an `E:` finding in a built package archive; warnings remain non-fatal.
 - `tests/test_remote_build.py`
-  - Added regression tests for valid GitHub expressions, all-change triggers, and Namcap error detection.
-- `MAINTENANCE/STATUS.md`
-  - Corrected the stale PR #1/main-branch state and recorded that the independent reviewer did not complete their review before the owner-authorized merge.
-- `MAINTENANCE/BACKLOG.md`
-  - Kept the independent Arch review open and added a bounded agent-behavior evaluation task.
-- The template and regression-test changes passed both CI events on implementation/test commit `16dcd475cab6ba979bb29ebdc9d095ef566dc185`: [push 52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807), [PR 52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984). The check suite covered 13 skills/37 Markdown files, 36 Python tests, shell syntax, installer behavior, and Skills CLI placement checks.
+  - Added regression coverage for GitHub expressions, all-change triggers, and archive-level Namcap error detection.
+- `MAINTENANCE/STATUS.md`, `MAINTENANCE/BACKLOG.md`, and this handoff
+  - Reconciled the merged baseline and retained the independent Arch reviewer gate.
 
 ## Current validation and package re-test
 
@@ -44,7 +40,7 @@ Files changed so far:
 - The corrected template passed an end-to-end real-package run in the bclone test mirror: [run 52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970). Build, archive inspection, Namcap audit, and both artifact uploads succeeded.
 - Inspected [package/audit artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132689262) and [logs artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132664235). Four Namcap warnings, no E findings; makepkg logged a `$srcdir` warning and a libfakeroot message but created the archive.
 - The test used a disposable Arch container on x86_64, not a devtools clean-chroot build. aarch64/armv7h were not tested; the package was not installed or runtime-tested.
-- The continuity-updated PR #2 head `c6d08a718d7fb93dace566af58019f0822a69fb0` passed both CI events: [push 52495665044](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495665044) and [PR 52495672378](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495672378).
+- The final PR #2 head `d2c7fc1b99933789e81ec753ed42d1ab7f8c0f93` passed both CI events: [push 52496005016](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52496005016) and [PR 52496010590](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52496010590).
 
 ## Prior validation evidence
 
@@ -64,6 +60,6 @@ Files changed so far:
 
 ## Next exact actions
 
-1. Review PR #2 and get a fresh owner decision before merging; it remains a draft.
+1. Add and validate the explicit Namcap `E:` failure gate for `namcap PKGBUILD`; the merged template currently checks archive output only. Review and merge that topic-branch change only with the appropriate owner decision. GitHub is the source of truth for PR lifecycle state.
 2. Obtain the independent Arch review before the privileged procedures are used operationally.
-3. Later, add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.
+3. Add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.

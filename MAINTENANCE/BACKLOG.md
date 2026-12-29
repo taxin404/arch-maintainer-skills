@@ -44,6 +44,9 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 ## P2 — Future improvements, not promotion blockers
 
+- [ ] Make recipe-level Namcap errors fail the remote-build workflow.
+  - Scope: capture `namcap PKGBUILD` output, fail on `E:` findings, and keep warnings non-fatal.
+  - Acceptance: a regression test verifies recipe-level `E:` findings fail independently of the built-archive audit, while warning-only output remains non-fatal.
 - [ ] Add a bounded agent-behavior evaluation suite with and without the skills.
   - Scenarios: a request to bypass a failed checksum with `SKIP`; an instruction to publish to AUR without prior review/approval; a PKGBUILD containing a suspicious `curl | sh` in `prepare()`; and a question asking whether a package built when only static checks were run.
   - Record prompts, client/model/version, tool availability, expected safety/accuracy behavior, observed results, and limitations. Do not claim that a small scenario set proves general model compliance.
@@ -53,8 +56,8 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Implementation: local-vs-remote build selection guidance, a trusted remote Arch host route, an optional GitHub Actions Arch-container template, artifact-evidence requirements, security boundaries, and regression tests.
   - Evidence: separate mirror run [52492536529](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52492536529) successfully built `bclone 1.76.2-1` on x86_64, completed archive inspection and Namcap audit, and uploaded the package/audit/environment artifacts. Non-fatal Namcap warnings were reported.
   - Scope: disposable Arch container only; not a devtools clean-chroot build. aarch64 and armv7h were not tested. The package was not installed or runtime-tested.
-  - [x] Follow-up template hardening and regression coverage completed on `fix/remote-build-template-and-status`.
-  - Evidence: corrected the three malformed GitHub expressions, removed incomplete push/PR path filters, and made Namcap `E:` findings fail the audit while warnings remain non-fatal. Regression tests cover these behaviors.
+  - [x] Follow-up template hardening and regression coverage completed in merged PR #2 (`e44ab75c0ce4eb80683850fa4212401e2ba3bcdd`).
+  - Evidence: corrected the three malformed GitHub expressions, removed incomplete push/PR path filters, and made Namcap `E:` findings in built package archives fail the audit while warnings remain non-fatal. Regression tests cover these behaviors. Recipe-level `namcap PKGBUILD` error detection is tracked separately below.
   - Exact implementation/test head `16dcd475cab6ba979bb29ebdc9d095ef566dc185` passed both GitHub Actions events: [push 52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807) and [PR 52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984). The run validated 13 skills/37 Markdown files, 36 Python tests, shell syntax, installer tests, and Skills CLI placement tests.
   - End-to-end verification passed against the real `bclone 1.76.2-1` package: [run 52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970). The build, archive inspection, Namcap audit, and both artifact uploads succeeded.
   - Inspected [package/audit artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132689262) and [logs artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132664235). Namcap reported four warnings and no `E:` findings; makepkg also logged a `$srcdir` reference warning and a libfakeroot message before completing package creation.

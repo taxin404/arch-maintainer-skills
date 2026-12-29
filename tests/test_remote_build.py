@@ -69,6 +69,14 @@ class RemoteBuildTemplateTests(unittest.TestCase):
         self.assertIn("  pull_request:\n  workflow_dispatch:", self.workflow)
         self.assertNotIn("    paths:", self.workflow)
 
+    def test_template_fails_on_namcap_pkgbuild_error_findings(self) -> None:
+        self.assertIn('pkgbuild_audit="$(namcap PKGBUILD 2>&1)"', self.workflow)
+        self.assertIn("grep -Eq '(^|[[:space:]])E:' <<< \"$pkgbuild_audit\"", self.workflow)
+        self.assertIn("Namcap reported errors in PKGBUILD.", self.workflow)
+        error_pattern = r"(^|\s)E:"
+        self.assertRegex("PKGBUILD E: missing license", error_pattern)
+        self.assertNotRegex("PKGBUILD W: optional cleanup", error_pattern)
+
     def test_template_fails_on_namcap_error_findings(self) -> None:
         self.assertIn('namcap_output="$(namcap "$package" 2>&1)"', self.workflow)
         self.assertIn("grep -Eq '(^|[[:space:]])E:' <<< \"$namcap_output\"", self.workflow)
