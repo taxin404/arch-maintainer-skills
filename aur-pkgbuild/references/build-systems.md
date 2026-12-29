@@ -140,7 +140,7 @@ Adapt the command path to upstream's actual main package. Projects without Go mo
 prepare() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target host-tuple
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
 }
 
 build() {
@@ -151,6 +151,7 @@ build() {
 }
 ~~~
 
+- The target triple in cargo fetch must match the build host/target; the example derives the host triple from the installed rustc. Cross-compilation requires the intended target triple instead.
 - Follow upstream's rust-toolchain or rust-toolchain.toml if it specifies a toolchain; do not force stable when nightly is required.
 - --locked preserves Cargo.lock; --frozen additionally prevents network access during later cargo commands.
 - Use --all-features only if that is the intended package configuration. Feature selection changes dependencies and resulting behavior.
