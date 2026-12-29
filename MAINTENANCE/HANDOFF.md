@@ -23,31 +23,29 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 5. Latest entry in MAINTENANCE/WORKLOG.md
 6. Relevant SKILL.md files
 
-## Work completed in the latest development pass
+## Current architecture additions
 
-- Added arch-maintainer/SKILL.md as the full-lifecycle coordinator.
-- Added arch-repository-maintenance/SKILL.md for official Arch and custom repository workflows.
-- Added provider-neutral repository instructions in AGENTS.md.
-- Added project state, decisions, backlog, worklog, and handoff files under MAINTENANCE/.
-- Added arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md for package-level continuity across agents.
-- Updated README.md, CONTRIBUTING.md, CHANGELOG.md, and arch-maintainer/SKILL.md for the renamed project, broader scope, and continuity model.
+- arch-maintainer/SKILL.md: broad end-to-end coordinator.
+- arch-repository-maintenance/SKILL.md: official Arch and custom repository workflows.
+- arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
+- AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, and handoff.
+- README.md, CONTRIBUTING.md, and CHANGELOG.md updated for broad scope and agent portability.
+- aur-workflow is explicitly AUR/local-PKGBUILD scoped, subordinate to arch-maintainer.
 
-## Current validation state
+## Validation
 
-- Earlier Actions runs on individual commits for the new skill and initial continuity files succeeded.
-- Runs for commit 3271182a3522d5862353e6ec90228fb778073fb3 were still running at the last poll.
-- Documentation updates after that commit triggered additional Actions runs. Always inspect the exact latest branch SHA and its completed results before claiming CI is green.
-- No actual package was built, installed, runtime-tested, or published in this documentation pass.
+- Both Actions runs for commit aa5ea17b794dcae5a372e5fbc51f7151dce6a211 passed. Their four main steps succeeded: skill metadata/local links, Python tests, shell syntax, and installer behavior.
+- Commits after aa5ea17 must be checked separately. Fetch the current branch head and latest Actions runs before making any validation claim.
+- No real package build, install, runtime test, or publication occurred in this documentation pass.
 
 ## Immediate next actions
 
-1. Fetch the current branch head and latest Actions runs.
-2. Inspect job details for any failed checks and fix them.
-3. Confirm validator, Python tests, shell syntax checks, and installer tests on the latest commit.
-4. Continue the factual and security audit of every skill and reference.
-5. Check build-system recipes against current Arch specialist guidance.
-6. Test Agent Skills discovery/install with more than one compatible client.
-7. Update STATUS, BACKLOG, WORKLOG, and this HANDOFF after substantive work.
+1. Fetch the current branch head and check Actions for that exact SHA.
+2. Inspect any failed job details and fix the failure before content expansion.
+3. Continue the audit of every SKILL.md and reference for factual accuracy, unsafe instructions, stale policy, and internal contradictions.
+4. Review the remaining build-system examples against current Arch specialist guidelines.
+5. Test skill installation/discovery in more than one compatible client.
+6. Update STATUS, BACKLOG, WORKLOG, and this HANDOFF after substantive work.
 
 ## Safety
 
