@@ -44,10 +44,10 @@ Review the generated REUSE.toml rather than trusting heuristics blindly. Files c
 Write access uses SSH. The current AUR guidance recommends a dedicated SSH key so it can be revoked independently:
 
 ~~~
-ssh-keygen -f ~/.ssh/aur
+ssh-keygen -t ed25519 -f ~/.ssh/aur
 ~~~
 
-Example host entry:
+Before running it, check whether either `~/.ssh/aur` or `~/.ssh/aur.pub` already exists. Do not overwrite an existing key; choose a new dedicated filename if the path is already in use. Keep the private key readable only by its owner. Example host entry:
 
 ~~~
 Host aur.archlinux.org
