@@ -106,7 +106,7 @@ When an AI agent works on this repository, it should read [AGENTS.md](AGENTS.md)
 
 When maintaining an individual package over multiple sessions or across different agents, copy [the package maintenance record template](arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md) into that package's repository and keep it updated with the packaging sources. Do not put secrets in maintenance records.
 
-Git commits, reviewable diffs, issue links, and these files are the durable record. Any compatible agent should be able to continue from the repository without access to the previous conversation.
+Git commits, reviewable diffs, issue links, and these files are the durable record. Any compatible agent should be able to continue from the repository without access to the previous conversation. When switching providers, copy the [new-agent bootstrap prompt](MAINTENANCE/NEW-AGENT-PROMPT.md) into the next agent and give it repository access.
 
 ## How to use
 
