@@ -25,6 +25,8 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Evidence: arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md and arch-maintainer/SKILL.md. The template is bundled inside the skill so it is available when that skill is installed alone.
 - [x] Define repository-level continuity rules for AI agents.
   - Evidence: AGENTS.md and MAINTENANCE/STATUS.md, DECISIONS.md, BACKLOG.md, WORKLOG.md, HANDOFF.md.
+- [x] Add a provider-neutral bootstrap prompt for switching AI agents.
+  - Evidence: MAINTENANCE/NEW-AGENT-PROMPT.md; it directs the next agent to verify live repository state.
 - [ ] Add an evidence-backed maintenance monitoring workflow.
   - Acceptance: only propose real schedules/CI integrations supported by a tested mechanism; otherwise document manual check cadence.
 - [ ] Add practical example maintenance scenarios for stable source packages, VCS packages, -bin packages, split packages, and service packages.
