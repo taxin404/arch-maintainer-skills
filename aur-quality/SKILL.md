@@ -25,7 +25,7 @@ Do not execute a suspicious PKGBUILD merely to see what happens.
 
 ## 2. Static checks
 
-Install tools from the official repositories and run:
+If ShellCheck or namcap is missing, ask before installing audit tools because package installation changes the system. Prefer the official repositories; do not install an AUR helper or execute an unreviewed AUR recipe just to obtain an audit tool. Then run:
 
 ```sh
 bash -n PKGBUILD
