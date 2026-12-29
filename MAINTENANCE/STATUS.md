@@ -35,6 +35,7 @@ Cross-agent continuity:
 - MAINTENANCE/BACKLOG.md: prioritized work and acceptance criteria.
 - MAINTENANCE/WORKLOG.md: append-only record of changes and evidence.
 - MAINTENANCE/HANDOFF.md: next-agent instructions.
+- MAINTENANCE/NEW-AGENT-PROMPT.md: copy-paste bootstrap prompt for a different AI provider or session.
 - arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
 
 ## Completed in the current development pass
