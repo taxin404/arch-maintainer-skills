@@ -24,7 +24,7 @@ Do not use a random mirror, CDN URL, package search result, or third-party repac
 |---|---|
 | Versioned source archive | Regular source package |
 | Git branch tracking development | VCS package, commonly with a -git suffix |
-| Upstream binary release only | Evaluate a -bin package; inspect licensing and redistribution terms |
+| Upstream binary release only | Evaluate a prebuilt package model, inspect licensing and redistribution terms, and apply the current AUR/nonfree naming rules. A -bin suffix is commonly used for prebuilt alternatives when source is available, but the Arch nonfree guideline says not to use -bin when the proprietary source is unavailable. |
 | AppImage or vendor installer | Prefer extracting and integrating files only when licensing and layout permit; do not run vendor installers during package() |
 | Python/Node/Rust/Go source | Use the language ecosystem's reproducible/offline-friendly packaging conventions; see aur-pkgbuild |
 
