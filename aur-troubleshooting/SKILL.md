@@ -53,7 +53,7 @@ Do not add arbitrary compiler flags or disable tests without explaining the reas
 
 ## .SRCINFO and AUR push failures
 
-- Regenerate with `makepkg --printsrcinfo > .SRCINFO`.
+- After reviewing the PKGBUILD and its referenced files, regenerate with `makepkg --printsrcinfo > .SRCINFO`; this command evaluates the PKGBUILD and must not be used as a safe inspection method for unreviewed code.
 - Compare .SRCINFO and PKGBUILD changes.
 - Ensure required local source files are committed.
 - Confirm the Git remote points at the intended AUR package.
