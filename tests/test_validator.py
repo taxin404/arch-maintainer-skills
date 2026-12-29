@@ -48,7 +48,7 @@ class SkillValidatorTests(unittest.TestCase):
     def test_single_quoted_description(self) -> None:
         frontmatter = (
             "---\nname: example-skill\n"
-            "description: 'It's useful; it works.'\n---\n"
+            "description: 'It''s useful; it works.'\n---\n"
         )
         validator.validate_skill(self.make_skill(frontmatter=frontmatter))
         self.assertEqual(validator.ERRORS, [])
