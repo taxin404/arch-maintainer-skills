@@ -109,7 +109,27 @@ Before an authorized release:
 
 Do not run package database move/remove/update commands unless explicitly required, authorized, and reviewed for their exact impact.
 
-## 3. Custom pacman binary repositories
+## 3. Retire an official package into the AUR
+
+If an official package is intentionally being removed from the official repositories but should remain available as a community-maintained package, current devtools provides:
+
+~~~sh
+pkgctl aur drop-from-repo
+~~~
+
+This command requires a local Git clone of the official package repository. It reconfigures the checkout for AUR compatibility, pushes it to the AUR, and then removes the package from the official repositories. By default it also disowns the AUR package; `--no-disown` suppresses that behavior. `--force` force-pushes and overwrites the remote AUR repository.
+
+This is a combined public transition across two repositories, not a diagnostic or build command. Before invoking it:
+- Confirm the user's official Arch maintainer role and AUR authority.
+- Confirm the retirement/transfer decision and target pkgbase.
+- Inspect the AUR target and remote history; do not assume it is empty.
+- Review the local package recipe and ensure the AUR-compatible packaging source includes the required AUR files and source licensing.
+- Explain the default AUR disown behavior and the effects of `--no-disown`/`--force`.
+- Obtain explicit approval for the complete transition. Never use `--force` as a conflict-resolution shortcut.
+
+If the user only wants to prepare the package for community maintenance, stop at a reviewed local handoff rather than executing this transition.
+
+## 4. Custom pacman binary repositories
 
 A custom repository is maintained by its owner, not by Arch Linux. The owner is responsible for builds, signatures, database consistency, hosting, availability, key distribution, and support.
 
@@ -157,7 +177,7 @@ Distribute the repository signing key through an authenticated channel and expla
 
 Back up and inspect an existing pacman.conf before changing it. Preserve other repositories and ask before modifying system configuration. Prefer testing with a disposable pacman configuration/database before system-wide sync.
 
-## 4. Long-term repository operations
+## 5. Long-term repository operations
 
 Track upstream releases, security advisories, dependency/ABI changes, build failures, package signatures, database consistency, key expiration/rotation/revocation, hosting availability, stale artifacts, client configuration, and user reports.
 
@@ -177,6 +197,8 @@ Only claim continuous monitoring when a scheduled job, CI pipeline, or monitorin
 - [pkgctl-repo-create(1)](https://man.archlinux.org/man/pkgctl-repo-create.1)
 - [pkgctl-repo-configure(1)](https://man.archlinux.org/man/pkgctl-repo-configure.1)
 - [pkgctl-auth(1)](https://man.archlinux.org/man/pkgctl-auth.1)
+- [pkgctl-aur(1)](https://man.archlinux.org/man/pkgctl-aur.1)
+- [pkgctl-aur-drop-from-repo(1)](https://man.archlinux.org/man/pkgctl-aur-drop-from-repo.1)
 - [pkgctl-build(1)](https://man.archlinux.org/man/pkgctl-build.1)
 - [pkgctl-release(1)](https://man.archlinux.org/man/pkgctl-release.1)
 - [pkgctl-version(1)](https://man.archlinux.org/man/pkgctl-version.1)
