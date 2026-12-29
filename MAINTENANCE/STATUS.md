@@ -53,9 +53,11 @@ Detailed references:
 - Updated README.md, CONTRIBUTING.md, CHANGELOG.md, the PR description, and main skill handoff guidance.
 - Scoped aur-workflow as an AUR/local-PKGBUILD router below the broader arch-maintainer entry point.
 - Hardened Agent Skills metadata validation to reject non-string YAML scalars; added regression tests. The parser remains a constrained YAML subset, not a full YAML parser.
-- Expanded local Markdown link validation for inline links with balanced parentheses, angle-bracket paths, reference definitions, local file fragments, path traversal, and symlink escapes. Renderer-specific heading IDs are intentionally not validated.
+- Expanded local Markdown link validation for inline links with balanced parentheses, angle-bracket paths, reference definitions, local file fragments, path traversal, symlink escapes, and inline/fenced code examples. Renderer-specific heading IDs are intentionally not validated.
 - Audited build-system examples and linked dedicated specialist package guidance.
 - Audited official Arch pkgctl clone/build/version/release behavior and custom repository signing instructions against current manuals.
+- Added guarded workflows for authorized official package repository creation (pkgctl repo create --clone) and official-to-AUR retirement (pkgctl aur drop-from-repo), with explicit authorization and destructive side-effect warnings.
+- Corrected VCS guidance: makepkg natively handles Bazaar, Git, Subversion, Fossil, and Mercurial; other VCS systems such as CVS/Darcs require an explicitly pinned manual checkout in prepare().
 - Updated AUR, pacman, and helper guidance for partial upgrades, AUR initial-clone branch handling, PKGBUILD evaluation safety, package-source licensing distinctions, and Aura v4.
 - Updated package auditing to use safe, unprivileged bsdtar extraction defaults and added warnings against disabling libarchive path/symlink protections.
 - Added explicit approval gates for makepkg --syncdeps (host dependency installation) and installing ShellCheck/namcap audit tools.
@@ -63,20 +65,19 @@ Detailed references:
 
 ## Validation status
 
-- Both GitHub Actions runs for commit 26ea9d8dd8913b5f128435c5e106c26bbb93dcc8 completed successfully. Those runs covered skill metadata/local links, Python tests (including the new Markdown-link cases), shell syntax, and installer behavior.
-- Any commits made after 26ea9 must be checked against their exact Actions results before making a current green-CI claim.
+- Both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f completed successfully. Those runs covered metadata/local-link validation, Python regression tests (including inline-code link exclusion), shell syntax, and installer behavior.
+- Both runs for the official repository creation/retirement and AUR/VCS updates also completed successfully on their respective commits.
+- Any commits made after db48d5 must be checked against their exact Actions results before making a current green-CI claim.
 - No real Arch package was built, installed, or runtime-tested during this documentation/skill-authoring work.
 - Cross-agent install/load behavior has not yet been demonstrated across multiple AI clients.
 
 ## Immediate next actions
 
-1. Confirm GitHub Actions for the exact latest branch head after the current documentation updates.
-2. Improve validator coverage for reference-style links, inline links with balanced parentheses, and anchors, while keeping its supported scope explicit.
-3. Finish auditing every SKILL.md and reference for stale policy, unsafe commands, contradictions, and broken links.
-4. Test skill discovery/installation in at least two compatible agent clients or document the actual limitation.
-5. Add practical worked examples for stable source, VCS, binary, split, and service packages.
-6. Update this status, worklog, backlog, and handoff after each substantive task.
-7. Update the GitHub repository description/topics manually in Settings → General; the current description still says AUR-focused.
+1. Finish auditing every SKILL.md and reference for stale policy, unsafe commands, contradictions, and broken links.
+2. Test skill discovery/installation in at least two compatible agent clients.
+3. Add practical worked examples for stable source, VCS, binary, split, and service packages.
+4. Update the GitHub repository description/topics manually in Settings → General; the current description still says AUR-focused.
+5. Update this status, worklog, backlog, and handoff after each substantive task.
 
 ## Rules for the next agent
 
