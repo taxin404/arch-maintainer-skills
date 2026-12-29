@@ -66,7 +66,7 @@ Install selected skills:
 npx skills add taxin404/arch-maintainer-skills --skill arch-maintainer --skill aur-pkgbuild --skill aur-quality
 ~~~
 
-Use the Skills CLI's list/update commands to inspect and update installed skills. Exact discovery and installation behavior depends on the client and CLI version; verify it with the installed CLI help and the relevant client documentation.
+Use `npx skills list` to inspect installed skills and `npx skills update` to update them. See the [official Skills CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for current options; skill loading and invocation still depend on the agent client.
 
 ### Symlink installer
 
