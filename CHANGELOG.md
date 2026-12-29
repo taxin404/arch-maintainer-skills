@@ -2,6 +2,8 @@
 
 ## Unreleased — full Arch package maintenance and cross-agent continuity
 
+- Added low-resource maintenance guidance and an optional GitHub Actions template that builds reviewed PKGBUILDs in a disposable Arch Linux container, uploads logs/artifacts, and keeps publication credentials and AUR pushes out of CI. It distinguishes container builds from devtools clean chroots and explains the AUR/GitHub mirror boundary.
+
 - Added worked package-maintenance scenarios for stable source, VCS, prebuilt binary, split, and service packages; all examples are explicitly illustrative and non-buildable until verified for a real upstream project.
 - Added a manual project/package monitoring cadence and a release/promotion-readiness checklist without claiming that automated monitoring is configured.
 - Clarified `pkgctl repo create` authentication and side effects, and tightened Skills CLI installation documentation for all-agent and client-specific targeting.

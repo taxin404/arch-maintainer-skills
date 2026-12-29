@@ -110,6 +110,14 @@ The skills use the open Agent Skills format and plain Markdown. They are designe
 
 Tool capabilities vary. An agent must verify that it actually has shell, Git, network, Arch build environment, and repository permissions before claiming it can perform the corresponding action. A skill cannot grant permissions or credentials.
 
+## Low-resource maintenance
+
+A low-end computer can still be used to research, update, and review a source-based package recipe without compiling it locally. The maintainer can keep upstream research, PKGBUILD edits, checksum/source verification, static checks, and .SRCINFO generation on the local machine, then delegate the actual build to a trusted remote Arch machine or an optional GitHub Actions workflow.
+
+The [low-resource and remote build guide](aur-build/references/low-resource-remote-builds.md) explains the choices and their limits. A copyable [GitHub Actions Arch-container template](aur-build/templates/github-actions-arch-build.yml) is provided for a GitHub repository containing the package recipe. The AUR Git host itself does not run GitHub Actions; an AUR package needs a separate GitHub mirror or another remote build host. The template produces test artifacts only and never pushes to the AUR.
+
+Remote building does not change what an AUR package is: AUR distributes PKGBUILD recipes, so users installing a source-based package still compile locally. Avoiding compilation for end users requires a legitimate upstream prebuilt-binary distribution and a separately reviewed binary-package recipe, not merely a remote build job.
+
 ## Cross-agent continuity
 
 Do not rely on chat history or provider-specific model memory as the project record.

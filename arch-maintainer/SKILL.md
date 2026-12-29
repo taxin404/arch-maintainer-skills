@@ -64,6 +64,8 @@ Choose the smallest justified recipe change. Follow the specific language/framew
 
 ### C. Implement and validate
 
+Before compiling, assess the local architecture, CPU, memory, disk space, and the package's likely build requirements. If this computer cannot safely complete the build, continue source research, recipe changes, source verification, static checks, and .SRCINFO work locally; delegate compilation to a trusted remote Arch builder. Do not invent a universal hardware threshold. See [low-resource and remote package builds](../aur-build/references/low-resource-remote-builds.md).
+
 Review every changed file and the complete diff. Validate shell syntax and metadata, verify source integrity, build as an unprivileged user, and prefer a clean chroot for a release-quality build. Run relevant tests and inspect the package archive, dependencies, paths, permissions, scripts, licenses, and runtime behavior in a disposable environment where practical.
 
 Regenerate .SRCINFO after PKGBUILD metadata changes. For official packaging repositories, follow the devtools/pkgctl workflow and the permissions required by that repository. For custom repositories, verify package signatures and repository database consistency.

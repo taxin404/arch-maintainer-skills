@@ -121,6 +121,14 @@ Prefer deterministic upstream build modes and stable source inputs. Do not set `
 
 CI should fail when required checks fail. A minimal lint job can run bash -n, ShellCheck, metadata validation, and namcap. A full package build belongs in a controlled Arch environment with explicit dependency setup; do not pretend an Ubuntu-only metadata job verifies an Arch package build.
 
+### Remote build evidence
+
+A remote build is valid evidence only for the exact source commit, target architecture, and environment recorded by that run. Verify the run URL/ID, branch and commit SHA, build log, tool/package versions, and artifact origin before auditing its output. Never use artifacts from a previous or unrelated run.
+
+Distinguish an Arch container build from a devtools clean-chroot build. A container can provide an isolated Arch userspace, but it does not prove that the build used a clean chroot. Review package archives after downloading them: inspect metadata, paths, permissions, symlinks, and dependencies. Do not automatically infer functional correctness, runtime success, security, or reproducibility from a successful CI job.
+
+Do not place AUR SSH keys, GPG private keys, signing credentials, or other publication secrets in the builder. A successful remote build must not trigger an automatic AUR push or repository release. See [low-resource and remote package builds](../aur-build/references/low-resource-remote-builds.md).
+
 ## Detailed audit reference
 
 Use [the audit playbook](references/audit-playbook.md) for staged static review, archive inspection, safe dependency analysis, functional transaction testing, licensing checks, and a structured finding format.

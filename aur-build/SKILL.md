@@ -18,6 +18,16 @@ Use makepkg from an ordinary user account. A PKGBUILD is executable shell code; 
 
 Never use `sudo makepkg`. Do not run a build copied from an unknown source without reviewing it first.
 
+## Low-resource maintenance and build selection
+
+A maintainer can research, edit, verify sources, review a PKGBUILD, and generate .SRCINFO without compiling the software locally. Do not stop the maintenance task just because the current computer cannot complete the build.
+
+Inspect CPU architecture, available processors, memory, and free build-disk space, then compare them with the package's expected build requirements. Do not apply a universal RAM/CPU cutoff. If local resources are insufficient, keep non-build work local and use a trusted remote Arch builder where appropriate. Do not treat lower parallelism as a guaranteed solution to a single-process memory limit.
+
+Choose among a local build, a trusted remote Arch machine, or the optional GitHub Actions Arch-container template. The GitHub workflow is an isolated container build, not a devtools clean chroot; it is not executed by the AUR Git host and requires a separate GitHub repository or mirror. Never expose secrets to a build of untrusted PKGBUILD code, never use a self-hosted runner for untrusted pull requests, and never publish from the build workflow.
+
+See [low-resource and remote package builds](references/low-resource-remote-builds.md) for the complete decision guide and [the GitHub Actions template](templates/github-actions-arch-build.yml).
+
 ## Core commands
 
 ```sh
