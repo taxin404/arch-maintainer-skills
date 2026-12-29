@@ -35,7 +35,7 @@ Cross-agent continuity:
 - MAINTENANCE/BACKLOG.md: prioritized work and acceptance criteria.
 - MAINTENANCE/WORKLOG.md: append-only record of changes and evidence.
 - MAINTENANCE/HANDOFF.md: next-agent instructions.
-- templates/PACKAGE-MAINTENANCE-RECORD.md: portable record for an individual package repository.
+- arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: portable record for an individual package repository.
 
 ## Completed in the current development pass
 
