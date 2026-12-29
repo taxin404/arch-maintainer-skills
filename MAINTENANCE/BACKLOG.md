@@ -19,12 +19,14 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Evidence: MAINTENANCE/MONITORING.md defines manual source review and package review cadence, evidence capture, and the boundary between manual review and real automation. No scheduler or package monitor is configured.
 - [ ] Verify GitHub Actions for the exact final branch head after all documentation and continuity updates.
   - Acceptance: push and pull-request workflows both complete successfully for the same latest commit; inspect job results, not just badges.
+- [x] Add a Skills CLI installation smoke test for Claude Code and OpenCode directory layouts.
+  - Evidence: `.github/workflows/validate.yml` runs Skills CLI on Node.js 22.20, targets Claude Code/OpenCode, and checks copied skill frontmatter plus a bundled reference. This verifies CLI file placement only, not that either actual client loads or follows the skill. Final run evidence is pending for the latest workflow fix.
 
 ## P1 — Cross-agent portability and public workflow assurance
 
-- [ ] Test installation and actual skill loading in at least two compatible AI clients.
-  - Blocker: this environment has no installed agent clients and Node.js 22.16, below the Skills CLI's documented minimum of 22.20. File installation has not been confused with proof of client loading.
-  - Acceptance: record CLI/client versions, exact install command, installation output, and observed loading of arch-maintainer plus a specialist skill in each client.
+- [ ] Verify actual skill loading and invocation in at least two compatible AI clients.
+  - Completed portion: GitHub Actions smoke test uses Skills CLI on Node.js 22.20 and copies skills to Claude Code `.claude/skills/` and OpenCode `.agents/skills/`; it validates the installed files and one bundled reference.
+  - Remaining blocker: no Claude Code or OpenCode client is installed in this environment, so actual client discovery, prompt invocation, and behavior remain unverified.
 - [x] Add package-level maintenance record template and handoff instructions.
   - Evidence: arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md and arch-maintainer/SKILL.md.
 - [x] Define repository-level continuity rules and a provider-neutral bootstrap prompt.
