@@ -1,151 +1,172 @@
-# aur-skills
+# arch-maintainer-skills
 
-A practical, agent-agnostic skill collection for **Arch Linux packaging, AUR maintenance, pacman, and AUR helpers**.
+A provider-neutral collection of [Agent Skills](https://agentskills.io/specification) for maintaining Arch Linux packages throughout their lifecycle. The goal is to let a compatible AI agent research, create, update, build, audit, troubleshoot, and maintain packages without depending on one AI vendor, model, API, or conversation history.
 
-Each top-level skill is independently installable and follows the [Agent Skills specification](https://agentskills.io/specification). The collection favors verified Arch guidance, safe defaults, reproducible workflows, and explicit uncertainty over invented packaging facts. Its [ArchWiki coverage map](aur-workflow/references/archwiki-coverage.md) inventories the AUR core articles and the specialist topics currently linked by Arch's package-guidelines index.
+**Scope:** local PKGBUILDs, the AUR, official Arch Linux packaging repositories, and custom pacman binary repositories.
+
+The repository is organized around one main orchestrator and focused specialist skills. Each skill is independently discoverable and contains its own instructions and optional references.
+
+## Start here
+
+Use [arch-maintainer](arch-maintainer/SKILL.md) as the default entry point for broad package-maintenance tasks. It identifies the package source of truth and routes work to the right specialist skills.
 
 ## Skills
 
-| Skill | Use it for |
+### Main orchestrator
+
+| Skill | Purpose |
 |---|---|
-| [aur-workflow](aur-workflow/SKILL.md) | Route an end-to-end Arch/AUR task to the right specialist skill |
-| [aur-source-research](aur-source-research/SKILL.md) | Research upstream releases, source archives, licenses, checksums, and dependencies |
-| [aur-pkgbuild](aur-pkgbuild/SKILL.md) | Create and modify PKGBUILDs |
-| [aur-package-standards](aur-package-standards/SKILL.md) | Apply Arch packaging conventions and AUR submission policy |
+| [arch-maintainer](arch-maintainer/SKILL.md) | End-to-end package maintenance across local, AUR, official Arch, and custom repository workflows |
+| [arch-repository-maintenance](arch-repository-maintenance/SKILL.md) | Official Arch packaging Git repositories and custom pacman binary repositories |
+
+### Packaging specialists
+
+| Skill | Purpose |
+|---|---|
+| [aur-source-research](aur-source-research/SKILL.md) | Research upstream releases, source archives, licenses, checksums, signatures, and dependencies |
+| [aur-pkgbuild](aur-pkgbuild/SKILL.md) | Create, explain, and refactor PKGBUILDs |
+| [aur-package-standards](aur-package-standards/SKILL.md) | Apply Arch packaging conventions, package metadata, filesystem, and licensing rules |
 | [aur-build](aur-build/SKILL.md) | Configure and run makepkg builds, including clean builds |
 | [aur-quality](aur-quality/SKILL.md) | Review, test, audit, and security-check PKGBUILDs and package archives |
-| [aur-maintenance](aur-maintenance/SKILL.md) | Submit, update, adopt, and maintain AUR packages |
 | [aur-vcs](aur-vcs/SKILL.md) | Package software from Git and other version-control systems |
-| [aur-troubleshooting](aur-troubleshooting/SKILL.md) | Diagnose packaging, build, dependency, and package-manager failures |
-| [arch-pacman](arch-pacman/SKILL.md) | Use pacman safely for system package management |
+
+### AUR and system operations
+
+| Skill | Purpose |
+|---|---|
+| [aur-workflow](aur-workflow/SKILL.md) | Route AUR-focused or PKGBUILD-focused multi-stage tasks |
+| [aur-maintenance](aur-maintenance/SKILL.md) | Submit, update, adopt, disown, and maintain AUR packages |
 | [aur-helpers](aur-helpers/SKILL.md) | Use yay, paru, pikaur, and other AUR helpers responsibly |
+| [arch-pacman](arch-pacman/SKILL.md) | Use pacman safely for system package management |
+| [aur-troubleshooting](aur-troubleshooting/SKILL.md) | Diagnose packaging, build, dependency, VCS, helper, and package-manager failures |
+
+The AUR-prefixed skill names are intentional: those skills contain AUR-specific policy and workflows. The broader arch-maintainer skill is the default entry point.
 
 ## Install
 
-### Install with the Skills CLI
+### Skills CLI
 
-Install all skills into the current project:
+Install every skill into the current project:
 
-```sh
-npx skills add taxin404/aur-skills --all
-```
+~~~
+npx skills add taxin404/arch-maintainer-skills --all
+~~~
 
 Install globally for the current user:
 
-```sh
-npx skills add taxin404/aur-skills --all -g
-```
+~~~
+npx skills add taxin404/arch-maintainer-skills --all -g
+~~~
 
-Install selected skills only:
+Install selected skills:
 
-```sh
-npx skills add taxin404/aur-skills --skill aur-pkgbuild --skill aur-quality
-```
+~~~
+npx skills add taxin404/arch-maintainer-skills --skill arch-maintainer --skill aur-pkgbuild --skill aur-quality
+~~~
 
-The CLI can discover the individual top-level skills in this repository. Use `npx skills list` to inspect installed skills and `npx skills update` to update them.
+Use the Skills CLI's list/update commands to inspect and update installed skills. Exact discovery and installation behavior depends on the client and CLI version; verify it with the installed CLI help and the relevant client documentation.
 
-### Install with symlinks
+### Symlink installer
 
-Clone the repository, then point the installer at the skills directory used by your agent:
+Clone the repository and point the installer at the skills directory used by your agent:
 
-```sh
-git clone https://github.com/taxin404/aur-skills.git
-cd aur-skills
+~~~
+git clone https://github.com/taxin404/arch-maintainer-skills.git
+cd arch-maintainer-skills
 
-# Example: Codex / shared agent skills directory
+# Example: shared agent skills directory
 ./install.sh ~/.agents/skills
 
-# Example: Claude Code
+# Example: Claude Code skills directory
 ./install.sh ~/.claude/skills
 
 # Refresh symlinks managed in that target directory
 ./install.sh --update ~/.agents/skills
-```
+~~~
 
-The installer discovers every direct child directory containing `SKILL.md`; there is no separate list to keep in sync. It creates symlinks and does not replace real files or directories. `--update` only retargets existing symlinks; it still leaves real paths untouched. It does not delete stale links or files.
+The installer discovers every direct child directory containing SKILL.md. It creates symlinks and does not replace real files or directories. --update only retargets existing symlinks; it does not delete stale links or files.
 
-### Migration from the original skill names
+### Compatibility
 
-The redesigned collection renames several skills. The installer intentionally never deletes existing files, directories, or unrelated symlinks, so a previous installation may leave stale links behind. Before reinstalling, inspect old links in your agent's skills directory and remove only those that point to the old aur-skills checkout.
+The skills use the open Agent Skills format and plain Markdown. They are designed to be reusable across skills-compatible AI agents, including hosted, local, and API-based agents. This does not mean every model/API automatically loads skills: the host application must support the format or the caller must provide the skill files as context.
 
-| Previous name | New name |
-|---|---|
-| `aur-guides` | `aur-workflow` |
-| `aur-audit` | `aur-quality` |
-| `aur-makepkg` | `aur-build` |
-| `aur-package-guidelines` | `aur-package-standards` |
-| `aur-pacman` | `arch-pacman` |
-| `aur-submission` | `aur-maintenance` |
-| `aur-vcs-packages` | `aur-vcs` |
+Tool capabilities vary. An agent must verify that it actually has shell, Git, network, Arch build environment, and repository permissions before claiming it can perform the corresponding action. A skill cannot grant permissions or credentials.
 
-For example, inspect a link before removing it:
+## Cross-agent continuity
 
-```sh
-ls -l ~/.agents/skills/aur-guides
-readlink ~/.agents/skills/aur-guides
-```
+Do not rely on chat history or provider-specific model memory as the project record.
 
-Do not remove a real directory or a symlink owned by another project. After cleaning up only confirmed stale links, run the installer again. Skills CLI users should install the new names from the repository; their existing lockfile may still refer to the previous skill names.
+When an AI agent works on this repository, it should read [AGENTS.md](AGENTS.md) and the files in [MAINTENANCE/](MAINTENANCE/):
 
-## How to use the collection
+- STATUS.md — current project state and immediate next actions.
+- DECISIONS.md — durable architecture and policy decisions.
+- BACKLOG.md — prioritized work with acceptance conditions.
+- WORKLOG.md — append-only record of completed work and validation evidence.
+- HANDOFF.md — concise instructions for the next agent/session.
 
-Start with `aur-workflow` for broad or multi-stage tasks. For a focused request, invoke the relevant skill directly. Examples:
+When maintaining an individual package over multiple sessions or across different agents, copy [the package maintenance record template](templates/PACKAGE-MAINTENANCE-RECORD.md) into that package's repository and keep it updated with the packaging sources. Do not put secrets in maintenance records.
 
-- "Use aur-source-research to identify the correct upstream release archive and verify its checksum."
-- "Use aur-pkgbuild to write a PKGBUILD for this project."
-- "Use aur-quality to review this PKGBUILD and the built package."
-- "Use aur-maintenance to prepare an AUR update and regenerate .SRCINFO."
-- "Use aur-troubleshooting to diagnose this makepkg failure."
+Git commits, reviewable diffs, issue links, and these files are the durable record. Any compatible agent should be able to continue from the repository without access to the previous conversation.
 
-Skills are instructions, not a substitute for judgment. Agents should inspect the actual project, confirm current upstream facts, and explain any checks they could not run.
+## How to use
+
+For a broad request, invoke arch-maintainer. Examples:
+
+- "Maintain this Arch package from upstream research through build and audit."
+- "Find why this PKGBUILD stopped building after the latest upstream release."
+- "Review this AUR package and prepare a safe update."
+- "Inspect the official Arch packaging repository for this package and check whether it is out of date."
+- "Maintain the package and publish it to my custom pacman repository after I approve the final release."
+
+For focused requests, invoke the relevant specialist skill directly.
+
+Skills are instructions, not a substitute for evidence or judgment. Agents must inspect the actual package, confirm current upstream facts, explain uncertainty, and report checks that were not run.
 
 ## Safety model
 
-- Never run `makepkg` as root.
-- Treat PKGBUILDs, source archives, install scripts, patches, and helper output as untrusted until reviewed.
-- Do not fabricate source URLs, checksums, PGP fingerprints, dependency names, or release versions.
-- Do not disable checksum or signature verification to make a build pass.
-- Do not use `pacman -Sy` as a standalone update pattern on a rolling-release system.
-- Do not push to the AUR, adopt/disown a package, or submit deletion/merge requests without clear user authorization.
-- Show destructive commands and explain their impact before asking the user to run them.
-
-## Compatibility
-
-The skills use the open Agent Skills format and are intended for compatible coding agents. Agent discovery and installation paths vary by client; use the client's documented skill installation mechanism when available.
+- Never run makepkg as root.
+- Treat PKGBUILDs, source archives, install scripts, patches, VCS checkouts, and helper output as untrusted until reviewed.
+- Do not fabricate source URLs, checksums, PGP fingerprints, dependency names, release versions, or test results.
+- Do not disable checksum, signature, dependency, or test checks merely to force success.
+- Do not use pacman -Sy as a standalone update pattern on a rolling-release system.
+- Distinguish AUR policy from official Arch packaging policy and custom repository owner policy.
+- Do not push to AUR, official Arch GitLab, or custom repositories without explicit authorization and verified permissions.
+- Explain destructive operations and obtain approval before changing system state, deleting data, changing ownership, or publishing releases.
+- Never claim a package is built, tested, secure, reproducible, or continuously monitored without evidence.
 
 ## Development and validation
 
-Run the repository checks before submitting changes:
+Read [AGENTS.md](AGENTS.md) before modifying this repository. Run:
 
-```sh
+~~~
 python3 scripts/validate-skills.py
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 bash -n install.sh
 bash -n tests/test-installer.sh
 bash tests/test-installer.sh
-```
+~~~
 
-The GitHub Actions workflow runs these checks on pushes and pull requests.
+The GitHub Actions workflow runs the repository checks on pushes and pull requests. Check the exact commit's workflow result; do not assume the latest branch commit has passed.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for authoring conventions and review expectations.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for authoring and review rules. The curated [ArchWiki coverage map](aur-workflow/references/archwiki-coverage.md) lists the AUR and packaging topics currently referenced by this project; it is not a claim to cover every ArchWiki topic.
 
-## Sources
+## Primary documentation
 
-Packaging guidance should be checked against primary documentation, especially:
-
-- [ArchWiki: AUR submission guidelines](https://wiki.archlinux.org/title/AUR_submission_guidelines)
-- [ArchWiki: PKGBUILD](https://wiki.archlinux.org/title/PKGBUILD)
-- [ArchWiki: Creating packages](https://wiki.archlinux.org/title/Creating_packages)
-- [ArchWiki: makepkg](https://wiki.archlinux.org/title/Makepkg)
-- [ArchWiki: .SRCINFO](https://wiki.archlinux.org/title/.SRCINFO)
-- [ArchWiki: namcap](https://wiki.archlinux.org/title/Namcap)
-- [ArchWiki: AUR helpers](https://wiki.archlinux.org/title/AUR_helpers)
-- [ArchWiki: Arch package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
-- [ArchWiki: Building in a clean chroot](https://wiki.archlinux.org/title/Building_in_a_clean_chroot)
 - [Agent Skills specification](https://agentskills.io/specification)
+- [Arch package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
+- [AUR submission guidelines](https://wiki.archlinux.org/title/AUR_submission_guidelines)
+- [Arch build system](https://wiki.archlinux.org/title/Arch_Build_System)
+- [PKGBUILD](https://wiki.archlinux.org/title/PKGBUILD)
+- [Creating packages](https://wiki.archlinux.org/title/Creating_packages)
+- [makepkg](https://wiki.archlinux.org/title/Makepkg)
+- [Building in a clean chroot](https://wiki.archlinux.org/title/Building_in_a_clean_chroot)
+- [devtools(7)](https://man.archlinux.org/man/devtools.7)
+- [pkgctl(1)](https://man.archlinux.org/man/pkgctl.1)
+- [pacman(8)](https://man.archlinux.org/man/pacman.8)
+- [namcap](https://wiki.archlinux.org/title/Namcap)
 
-ArchWiki is community-maintained documentation. When behavior is version-sensitive, confirm it against the installed man page and current Arch project documentation. The coverage map is a curated map of AUR and package-building knowledge, not a claim to cover unrelated ArchWiki topics.
+ArchWiki is community-maintained. For version-sensitive command behavior, check the installed man page and current upstream project documentation.
 
 ## License
 
-This repository's skill instructions, scripts, and documentation are distributed under the MIT License. See [LICENSE](LICENSE). This license does not change the license of software packaged by an individual PKGBUILD.
+The skill instructions, scripts, templates, and documentation in this repository are distributed under the MIT License. See [LICENSE](LICENSE). This license does not change the license of software packaged by an individual PKGBUILD.
