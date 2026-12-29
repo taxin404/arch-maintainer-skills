@@ -11,7 +11,7 @@
 
 **Evidence and validation:**
 - The post-merge review identified malformed GitHub expression syntax in all three locations: concurrency group, package artifact name, and log artifact name.
-- Current follow-up branch: `fix/remote-build-template-and-status`.
+- Current follow-up branch: `fix/remote-build-template-and-status`; draft PR #2: https://github.com/taxin404/arch-maintainer-skills/pull/2.
 - Repository CI has not yet been confirmed for the completed follow-up branch; do not mark the changes validated until both push and pull-request runs pass on the exact final head.
 - The independent Arch packager/Package Maintainer review remains outstanding. The owner explicitly authorized PR #1 to merge before that review; this does not count as independent review completion.
 - No AUR package or official/custom package repository was changed.
