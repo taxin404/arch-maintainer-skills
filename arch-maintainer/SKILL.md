@@ -119,7 +119,7 @@ The user may not be a packaging expert. Explain decisions plainly, but perform t
 
 ## 7. Cross-agent package continuity
 
-For a package that will be maintained across multiple sessions, AI providers, or human maintainers, use the reusable record at [the package maintenance record template](../templates/PACKAGE-MAINTENANCE-RECORD.md). Keep the record in the package's own version-controlled repository so it travels with the PKGBUILD and Git history.
+For a package that will be maintained across multiple sessions, AI providers, or human maintainers, use the reusable record at [the package maintenance record template](references/PACKAGE-MAINTENANCE-RECORD.md). Keep the record in the package's own version-controlled repository so it travels with the PKGBUILD and Git history.
 
 Update the record after meaningful changes: upstream version and source evidence, dependencies, patches, build/test evidence, publication state, unresolved risks, and next action. Do not store credentials or secrets. For a one-off task, a concise final report may be enough; do not create unnecessary files.
 
