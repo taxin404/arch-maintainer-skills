@@ -42,7 +42,7 @@ The repository must be maintainable by different AI agents and human contributor
 - Never store credentials, tokens, private keys, or secrets in continuity files.
 - Handoff notes must name exact files, commits, problems, evidence, and next actions.
 
-When maintaining an individual package, use templates/PACKAGE-MAINTENANCE-RECORD.md where long-term continuity is useful. Do not force extra state files into simple one-off packaging tasks.
+When maintaining an individual package, use arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md where long-term continuity is useful. Do not force extra state files into simple one-off packaging tasks.
 
 ## Required checks
 
