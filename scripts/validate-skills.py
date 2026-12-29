@@ -17,6 +17,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+YAML_NUMBER_RE = re.compile(r"^[+-]?(?:[0-9][0-9_]*(?:\\.[0-9_]*)?(?:[eE][+-]?[0-9][0-9_]*)?|0[xX][0-9a-fA-F_]+|0[oO][0-7_]+|0[bB][01_]+|\\.[0-9][0-9_]*(?:[eE][+-]?[0-9][0-9_]*)?)$")
 KEY_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):(?:[ \t]*(.*))?$")
 LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\s*\)")
 ERRORS: list[str] = []
@@ -43,8 +44,12 @@ def scalar_value(raw: str, location: str) -> str:
         return value[1:-1].replace("''", "'")
     # YAML comments start with # when preceded by whitespace.
     value = re.sub(r"\s+#.*$", "", value).rstrip()
-    if value in {"", "null", "Null", "NULL", "~"}:
+    if value == "":
         return ""
+    if value in {"null", "Null", "NULL", "~"}:
+        raise ValueError("YAML null is not a string; quote it if text is intended")
+    if value.lower() in {"true", "false"} or YAML_NUMBER_RE.fullmatch(value):
+        raise ValueError("plain YAML boolean/number is not a string; quote it if text is intended")
     if value.startswith(("[", "{", "&", "*", "!", "|", ">", "}", "]")):
         raise ValueError("unsupported YAML scalar syntax; use a quoted string")
     return value
@@ -85,8 +90,12 @@ def parse_frontmatter(frontmatter: str, location: str) -> dict[str, object]:
                 fields[key] = "\n".join(block).strip()
             continue
 
+        if not raw_value and key != "metadata":
+            fields[key] = ""
+            continue
+
         if not raw_value:
-            # Empty values are only accepted for a nested metadata mapping.
+            # metadata is a mapping; an unpopulated key is YAML null, not {}.
             nested: dict[str, str] = {}
             while index < len(lines) and (not lines[index].strip() or lines[index][0].isspace()):
                 nested_line = lines[index]
@@ -99,8 +108,10 @@ def parse_frontmatter(frontmatter: str, location: str) -> dict[str, object]:
                 nested_key, nested_raw = nested_match.groups()
                 if nested_key in nested:
                     raise ValueError(f"duplicate nested metadata field {nested_key!r}")
+                if not nested_raw:
+                    raise ValueError(f"metadata value {nested_key!r} must be a string scalar; quote an empty string explicitly")
                 nested[nested_key] = scalar_value(nested_raw, location)
-            fields[key] = nested
+            fields[key] = nested if nested else None
             continue
 
         fields[key] = scalar_value(raw_value, location)
@@ -161,8 +172,8 @@ def validate_skill(skill_file: Path) -> None:
             fail(f"{relative}: {optional_string} must be a non-empty string when provided")
 
     metadata = fields.get("metadata")
-    if metadata is not None and not isinstance(metadata, dict):
-        fail(f"{relative}: metadata must be a YAML mapping")
+    if "metadata" in fields and not isinstance(metadata, dict):
+        fail(f"{relative}: metadata must be a YAML mapping (use {{}} for an empty mapping)")
 
     if not body:
         fail(f"{relative}: Markdown body is empty")
