@@ -28,7 +28,7 @@ Keep three things separate:
 - The AUR repository's LICENSE / REUSE metadata licenses the PKGBUILD and other packaging-source files.
 - Upstream assets, patches, vendored files, icons, and other third-party content retain their actual upstream license; do not relabel those files as 0BSD.
 
-The AUR submission guideline asks for a LICENSE file and/or REUSE.toml and encourages maintainers to follow the Arch package-source licensing policy and use 0BSD. It states that packages missing a source license or using a different one are not eligible for promotion to the official repositories.
+The AUR submission guideline asks for a LICENSE file and/or REUSE.toml and encourages maintainers to follow the Arch package-source licensing policy and use 0BSD. For AUR submission, LICENSE or REUSE.toml can satisfy the stated presence requirement; for eligibility for promotion to official repositories, follow the stricter Arch package-source policy and use both the exact Arch-specific 0BSD LICENSE and REUSE.toml.
 
 For alignment with current Arch package-source policy, create the Arch-specific 0BSD LICENSE and a REUSE.toml, then check the repository with:
 
@@ -57,7 +57,13 @@ Host aur.archlinux.org
 
 Add the public key to the AUR account profile. Never disclose the private key. Before committing, inspect the local Git author identity; use package-local git config if the global identity is not the identity intended for this AUR repository.
 
-For a new package, cloning the intended pkgbase is the normal workflow. A warning that the repository is empty is expected when the pkgbase is new. A deleted pkgbase may still have an existing Git repository, so inspect history and resolve it deliberately rather than assuming the remote is fresh.
+For a new package, clone the intended pkgbase with the local initial branch explicitly set to master:
+
+~~~
+git -c init.defaultBranch=master clone ssh://aur@aur.archlinux.org/pkgbase.git
+~~~
+
+A warning that the repository is empty is expected when the pkgbase is new. The AUR only accepts pushes to master; this avoids inheriting a workstation's main default for an empty remote. A deleted pkgbase may still have an existing Git repository, so inspect history and resolve it deliberately rather than assuming the remote is fresh.
 
 Before publishing:
 
@@ -65,7 +71,7 @@ Before publishing:
 - Include any new/modified .install files, patches, and local source files.
 - Include the packaging source license files.
 - Exclude binary package archives, file lists, downloaded source trees, build directories, secrets, and personal files.
-- Regenerate .SRCINFO with makepkg --printsrcinfo after metadata changes.
+- After reviewing the PKGBUILD and its referenced files, regenerate .SRCINFO with makepkg --printsrcinfo after metadata changes. This command evaluates the PKGBUILD; it is not a safe inspection mechanism for an unreviewed recipe.
 - Review git diff --check, git diff, git status, and the remote URL.
 - Use a meaningful commit message.
 - Push to the AUR's master branch; the AUR rejects pushes to other branches.
