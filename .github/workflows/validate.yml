@@ -41,10 +41,18 @@ jobs:
 
       - name: Test Skills CLI installation for Claude Code and OpenCode
         run: |
-          npx --yes skills add . --all --agent claude-code --agent opencode --copy --yes --no-gitignore
-          test -s .claude/skills/arch-maintainer/SKILL.md
-          test -s .agents/skills/aur-pkgbuild/SKILL.md
-          test -s .agents/skills/aur-pkgbuild/references/worked-examples.md
-          grep -q '^name: arch-maintainer .claude/skills/arch-maintainer/SKILL.md
-          grep -q '^name: aur-pkgbuild .agents/skills/aur-pkgbuild/SKILL.md
+          npx --yes skills add . --skill '*' --agent claude-code --agent opencode --copy --yes --no-gitignore
+          python3 - <<'PY'
+          from pathlib import Path
 
+          checks = {
+              ".claude/skills/arch-maintainer/SKILL.md": "arch-maintainer",
+              ".agents/skills/arch-maintainer/SKILL.md": "arch-maintainer",
+              ".agents/skills/aur-pkgbuild/SKILL.md": "aur-pkgbuild",
+          }
+          for filename, skill_name in checks.items():
+              text = Path(filename).read_text(encoding="utf-8")
+              assert text.startswith("---\\n"), f"{filename}: missing frontmatter"
+              assert f"name: {skill_name}\\n" in text, f"{filename}: wrong skill name"
+          assert Path(".agents/skills/aur-pkgbuild/references/worked-examples.md").is_file()
+          PY
