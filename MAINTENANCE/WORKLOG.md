@@ -12,12 +12,16 @@
 **Evidence and validation:**
 - The post-merge review identified malformed GitHub expression syntax in all three locations: concurrency group, package artifact name, and log artifact name.
 - Current follow-up branch: `fix/remote-build-template-and-status`; draft PR #2: https://github.com/taxin404/arch-maintainer-skills/pull/2.
-- Repository CI has not yet been confirmed for the completed follow-up branch; do not mark the changes validated until both push and pull-request runs pass on the exact final head.
+- Both repository CI events passed on implementation/test commit `16dcd475cab6ba979bb29ebdc9d095ef566dc185`: [push 52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807) and [PR 52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984).
+- The passing suite validated 13 skills/local links across 37 Markdown files, all 36 Python tests, shell syntax, installer behavior, and Skills CLI file-placement smoke tests for Claude Code/OpenCode.
+- An earlier test attempt failed because the new Python regex assertion used a double-escaped whitespace token; this was corrected and the subsequent exact-head CI passed.
+- A fresh real-package run of the corrected template is in progress in the bclone mirror: https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970. No result is claimed until its build, audit, and artifact-upload steps finish.
 - The independent Arch packager/Package Maintainer review remains outstanding. The owner explicitly authorized PR #1 to merge before that review; this does not count as independent review completion.
 - No AUR package or official/custom package repository was changed.
 
 **Next actions:**
-- Review the complete PR #2 diff and verify both CI events on its exact latest head; do not merge without a fresh owner decision.
+- Verify bclone mirror run 52495209970 and inspect its audit/artifacts if successful.
+- Re-check PR #2 CI after the continuity-only update; do not merge without a fresh owner decision.
 - Obtain the independent Arch review before privileged official-repository procedures are used operationally.
 - Add the small agent-behavior evaluation suite from BACKLOG.md as a separate improvement.
 

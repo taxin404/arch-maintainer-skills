@@ -51,7 +51,11 @@ A post-merge review found three workflow-template defects/improvements:
 - Run on all pushes and pull requests in the small package repository instead of path-filtering only PKGBUILD/.SRCINFO/patch files; this ensures local helper/source changes such as `.service`, `.sh`, and `.desktop` files trigger a build.
 - Explicitly fail the workflow when Namcap reports an `E:` finding; Namcap findings do not reliably map to non-zero exit status. Warnings remain non-fatal.
 
-Regression tests were added for the expression syntax, unfiltered triggers, and Namcap error detection. The follow-up branch is awaiting CI; do not claim these changes passed until both push and pull-request runs succeed for its exact final head.
+Regression tests were added for valid expression syntax, unfiltered triggers, and Namcap error detection. Both repository CI events passed on implementation/test commit `16dcd475cab6ba979bb29ebdc9d095ef566dc185`:
+- Push: [52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807).
+- Pull request: [52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984).
+- Validation covered 13 skills and local links across 37 Markdown files, all 36 Python tests, shell syntax, installer behavior, and Skills CLI file-placement smoke tests for Claude Code and OpenCode.
+A fresh end-to-end run of the corrected template against the real bclone mirror is currently running: [52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970). Do not mark that package run passed until the build, archive audit, and artifact uploads complete.
 
 ## Remaining work
 

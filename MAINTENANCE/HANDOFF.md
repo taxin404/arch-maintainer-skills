@@ -35,7 +35,13 @@ Files changed so far:
   - Corrected the stale PR #1/main-branch state and recorded that the independent reviewer did not complete their review before the owner-authorized merge.
 - `MAINTENANCE/BACKLOG.md`
   - Kept the independent Arch review open and added a bounded agent-behavior evaluation task.
-- These changes are on the follow-up branch and must not be described as merged or CI-passed until verified.
+- The template and regression-test changes passed both CI events on implementation/test commit `16dcd475cab6ba979bb29ebdc9d095ef566dc185`: [push 52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807), [PR 52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984). The check suite covered 13 skills/37 Markdown files, 36 Python tests, shell syntax, installer behavior, and Skills CLI placement checks.
+
+## Current validation and package re-test
+
+- Follow-up template/test commit `16dcd475cab6ba979bb29ebdc9d095ef566dc185` passed both push and pull-request CI events: [push 52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807) and [PR 52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984).
+- The suite validated 13 skills and local links across 37 Markdown files, all 36 Python tests, shell syntax, installer behavior, and Skills CLI placement checks.
+- A fresh run applying the corrected template to the bclone test mirror is in progress: https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970. Do not call it successful until build, archive audit, and artifact upload finish.
 
 ## Prior validation evidence
 
@@ -55,9 +61,7 @@ Files changed so far:
 
 ## Next exact actions
 
-1. Inspect the follow-up branch diff and the current contents of all changed files.
-2. Run repository validator, Python tests, shell syntax, and installer checks through GitHub Actions on the exact final PR head.
-3. Confirm both push and pull-request CI pass.
-4. Review PR #2 and verify both CI events on its exact latest head; do not merge without a fresh owner decision.
-5. Obtain the independent Arch review before the privileged procedures are used operationally.
-6. Later, add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.
+1. Verify bclone mirror run 52495209970; inspect the audit and artifact uploads if it succeeds.
+2. Review PR #2 and re-check its live CI state after the continuity-only update.
+3. Obtain the independent Arch review before the privileged procedures are used operationally.
+4. Later, add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.
