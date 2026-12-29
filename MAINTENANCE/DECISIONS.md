@@ -61,6 +61,22 @@ This file records durable project decisions. Add new entries; do not silently re
 
 **Consequences:** Every substantive agent session must update the worklog, status, backlog, and handoff. Secrets must never be recorded.
 
+## 2026-12-29 — Public README is a landing page; continuity stays in project docs
+
+**Decision:** `README.md` stays user-facing and concise (hero, install, skill catalog, safety, limits, links). Detailed contributor, agent-continuity, and maintenance procedure material lives in `CONTRIBUTING.md`, `AGENTS.md`, and `MAINTENANCE/`.
+
+**Reason:** The README is the first screen for a public launch; internal maintenance instructions obscure the value and the install path.
+
+**Consequences:** Keep README claims accurate and link to the detailed docs. Update README when install steps or user-facing scope change.
+
+## 2026-12-29 — Protect main with a PR-only ruleset and public-repo settings
+
+**Decision:** `main` requires a pull request with checks `validate` and `dco` (squash merge only, branches not required up to date, no bypass actors). Discussions, private vulnerability reporting, Dependabot alerts, and web-commit sign-off are enabled.
+
+**Reason:** A public launch should not allow unreviewed or unsigned-off commits to `main`, and contributors need private security and discussion channels.
+
+**Consequences:** Use topic branches and pull requests for future changes, including owner changes. Social preview upload remains a manual web-UI step because GitHub's API does not expose it.
+
 ## 2026-12-29 — Evidence-gated claims
 
 **Decision:** Report research, static review, build, archive audit, functional test, and publication as separate validation levels.

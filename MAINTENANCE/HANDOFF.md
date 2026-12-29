@@ -5,11 +5,10 @@ Last updated: 2026-12-29
 ## Project state
 
 - Repository: https://github.com/taxin404/arch-maintainer-skills
-- Default branch: `main`
-- PR #1 was merged on 2026-12-29: `3412de18cb43d9256a84cfa522b6a6c82b5e71be`.
-- PR #2 was merged on 2026-12-29: `e44ab75c0ce4eb80683850fa4212401e2ba3bcdd`.
-- This handoff records the merged baseline. Pull-request open/draft/review state is intentionally left to GitHub.
-- Start new work from the latest `main` and use a topic branch. Do not merge a PR, tag, release, or publish without the appropriate owner authorization.
+- Default branch: `main`, protected by active ruleset `protect-main` (id `30783876`): PR-only, squash merge, required checks `validate` and `dco`, branches not required up to date, no bypass actors.
+- Baseline `main` commit before the launch work: `7816155`.
+- Public-launch work for v1.0.0 is on the `promotion/launch-ready` topic branch in PR [#4](https://github.com/taxin404/arch-maintainer-skills/pull/4). Pull-request state is maintained by GitHub, not this file.
+- Do not merge, tag, release, upload the social preview, or post the launch copy without owner authorization.
 
 ## Objective and architecture
 
@@ -19,47 +18,39 @@ This is a provider-neutral Agent Skills toolkit for end-to-end Arch Linux packag
 - `arch-repository-maintenance/SKILL.md` covers official Arch and custom binary repositories.
 - `aur-workflow/SKILL.md` is a subordinate AUR/local-PKGBUILD router.
 - Specialist skills own focused procedures; longer detail belongs in each skill's `references/` directory.
-- `MAINTENANCE/` is the durable project continuity record.
+- `MAINTENANCE/` is the durable project continuity record; public launch copy and post-merge steps live in `MAINTENANCE/LAUNCH.md`.
 
-## Merged PR #2 changes
+## Launch-readiness changes on `promotion/launch-ready`
 
-Files and behavior merged in PR #2:
-- `aur-build/templates/github-actions-arch-build.yml`
-  - Fixed the three malformed GitHub Actions expressions used by concurrency and artifact naming.
-  - Removed incomplete push/PR path filters so local sources and helper files also trigger builds.
-  - Added explicit failure when Namcap reports an `E:` finding in a built package archive; warnings remain non-fatal.
-- `tests/test_remote_build.py`
-  - Added regression coverage for GitHub expressions, all-change triggers, and archive-level Namcap error detection.
-- `MAINTENANCE/STATUS.md`, `MAINTENANCE/BACKLOG.md`, and this handoff
-  - Reconciled the merged baseline and retained the independent Arch reviewer gate.
+- `README.md`: rewritten as a concise landing page with hero, install CTA, 13-skill catalog, safety model, limits, and docs links.
+- `assets/readme/hero.svg`, `assets/readme/social-preview.svg`, `assets/social-preview.png` (1280x640): pure-SVG hero and rendered social preview.
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/CODEOWNERS`, `.github/dependabot.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md`, `.gitignore`.
+- `.github/workflows/validate.yml`: Actions pinned to full commit SHAs with `persist-credentials: false`; pull-request-only `dco` job added.
+- `CHANGELOG.md`: `v1.0.0 — 2026-12-29` entry replaces the unreleased headings.
+- `MAINTENANCE/LAUNCH.md`: X single post, 7-post thread, alt text, and post-merge release steps.
+- GitHub settings applied: Discussions, private vulnerability reporting, Dependabot alerts, web-commit sign-off; topics added: `makepkg`, `pacman`, `arch-linux`.
+- Social preview upload was NOT performed (no GitHub API support); use **Settings → General → Social preview** with `assets/social-preview.png`.
 
-## Current validation and package re-test
+## Validation evidence
 
-- Follow-up template/test commit `16dcd475cab6ba979bb29ebdc9d095ef566dc185` passed both push and pull-request CI events: [push 52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807) and [PR 52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984).
-- The suite validated 13 skills and local links across 37 Markdown files, all 36 Python tests, shell syntax, installer behavior, and Skills CLI placement checks.
-- The corrected template passed an end-to-end real-package run in the bclone test mirror: [run 52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970). Build, archive inspection, Namcap audit, and both artifact uploads succeeded.
-- Inspected [package/audit artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132689262) and [logs artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132664235). Four Namcap warnings, no E findings; makepkg logged a `$srcdir` warning and a libfakeroot message but created the archive.
-- The test used a disposable Arch container on x86_64, not a devtools clean-chroot build. aarch64/armv7h were not tested; the package was not installed or runtime-tested.
-- The final PR #2 head `d2c7fc1b99933789e81ec753ed42d1ab7f8c0f93` passed both CI events: [push 52496005016](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52496005016) and [PR 52496010590](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52496010590).
+Local validation on 2026-12-29:
+- `python3 scripts/validate-skills.py`: 13 skills and local links across 40 Markdown files validated.
+- `python3 -m unittest discover -s tests -p 'test_*.py'`: 37 tests passed.
+- `bash -n install.sh`, `bash -n tests/test-installer.sh`, `bash tests/test-installer.sh`: passed.
+- `python3 /home/taxin/.agents/skills/beautify-github-readme/scripts/audit_readme.py README.md`: passed.
+- `hero.svg` rendered at 1200/900/360 px and `social-preview.png` at 1280x640; inspected for clipping and legibility.
 
-## Prior validation evidence
-
-- PR #1 CI passed on its exact head `24ee6cf0edf2547158913425a40d3145b32f4f8b`:
-  - Push: https://github.com/taxin404/arch-maintainer-skills/actions/runs/52493464936
-  - Pull request: https://github.com/taxin404/arch-maintainer-skills/actions/runs/52493468003
-- The real-package container build run [52492536529](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52492536529) successfully built/audited `bclone 1.76.2-1` on x86_64 and uploaded artifacts.
-- That build was not a `devtools` clean-chroot build. aarch64/armv7h were not tested; the package was not installed or runtime-tested. Namcap reported non-fatal warnings.
-- One OpenCode discovery/routing scenario was tested. Claude Code runtime loading and a broad behavior evaluation suite remain unverified.
+PR [#4](https://github.com/taxin404/arch-maintainer-skills/pull/4) is open. Head `d127579` passed both CI events: [push 52500433485](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500433485) and [pull request 52500471827](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500471827), including `validate` and `dco`. Confirm the exact final PR head is green before merging. No Arch package was built or published by this work.
 
 ## Outstanding review and safety
 
-- An independent Arch packager/Package Maintainer review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo` has **not** been recorded.
-- The owner explicitly requested PR #1 be merged before this review was obtained. That authorization does not count as an independent review and does not establish that privileged official-repository procedures are independently validated.
-- Do not execute privileged official-repository transitions based only on this project's internal review.
-- Do not publish to AUR/official Arch/custom repositories, alter package ownership, or perform destructive system operations without verified permissions and explicit authorization.
+- The independent Arch packager/Package Maintainer review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo` is still not recorded (unchanged from the merged baseline).
+- Do not execute privileged official-repository transitions, publish to AUR/official Arch/custom repositories, alter package ownership, or perform destructive system operations without verified permissions and explicit authorization.
 
 ## Next exact actions
 
-1. Add and validate the explicit Namcap `E:` failure gate for `namcap PKGBUILD`; the merged template currently checks archive output only. Review and merge that topic-branch change only with the appropriate owner decision. GitHub is the source of truth for PR lifecycle state.
-2. Obtain the independent Arch review before the privileged procedures are used operationally.
-3. Add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.
+1. Review and merge the promotion PR (squash merge) after `validate` and `dco` pass on the exact head.
+2. Upload `assets/social-preview.png` via GitHub **Settings → General → Social preview**.
+3. Tag `v1.0.0` and publish the GitHub Release using the notes in `MAINTENANCE/LAUNCH.md`.
+4. Post the X copy from `MAINTENANCE/LAUNCH.md`, then record the release URL, tag, commit, and post link in `MAINTENANCE/WORKLOG.md` and `MAINTENANCE/STATUS.md`.
+5. Continue the remaining backlog items: recipe-level Namcap `E:` gate, independent Arch review, bounded behavior evaluation suite, and more real-client loading tests.

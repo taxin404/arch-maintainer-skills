@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  # This project has no package manifest; it uses the Python standard library
+  # and plain shell scripts. Add ecosystem entries here if that changes.
