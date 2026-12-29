@@ -84,6 +84,39 @@ class SkillValidatorTests(unittest.TestCase):
         validator.validate_skill(self.root / "example-skill" / "SKILL.md")
         self.assertTrue(any("metadata must be a YAML mapping" in e for e in validator.ERRORS))
 
+
+    def test_metadata_numeric_values_are_rejected(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\\nname: example-skill\\ndescription: 'Valid description'\\n"
+            "metadata:\\n  version: 2\\n---\\n"
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertTrue(any("plain YAML boolean/number is not a string" in e for e in validator.ERRORS))
+
+    def test_metadata_null_values_are_rejected(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\\nname: example-skill\\ndescription: 'Valid description'\\n"
+            "metadata:\\n  author: null\\n---\\n"
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertTrue(any("YAML null is not a string" in e for e in validator.ERRORS))
+
+    def test_empty_metadata_mapping_must_be_explicit(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\\nname: example-skill\\ndescription: 'Valid description'\\n"
+            "metadata:\\n---\\n"
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertTrue(any("metadata must be a YAML mapping" in e for e in validator.ERRORS))
+
+    def test_explicit_empty_metadata_mapping_is_accepted(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\\nname: example-skill\\ndescription: 'Valid description'\\n"
+            "metadata: {}\\n---\\n"
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertEqual(validator.ERRORS, [])
+
     def test_broken_local_link_is_reported(self) -> None:
         path = self.root / "README.md"
         path.write_text("[missing](does-not-exist.md)\n", encoding="utf-8")
