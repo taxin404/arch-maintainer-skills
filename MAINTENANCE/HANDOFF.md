@@ -32,26 +32,33 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - aur-pkgbuild/references/build-systems.md: common build systems and offline/dependency staging cautions.
 - aur-pkgbuild/references/specialized-packages.md: Electron, modern .NET vs Mono, DKMS, kernel modules, fonts, web apps, non-free software, security-sensitive package types.
 - AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, handoff, and bootstrap prompt.
-- README.md, CONTRIBUTING.md, and CHANGELOG.md updated for broad scope and agent portability.
-- aur-workflow is explicitly AUR/local-PKGBUILD scoped, subordinate to arch-maintainer.
-- scripts/validate-skills.py enforces string-valued Agent Skills metadata, with regression tests.
-- AUR/pacman/helper/source/VCS workflows received targeted safety and correctness fixes.
+- README.md, CONTRIBUTING.md, CHANGELOG.md, and PR #1 updated for the full provider-neutral scope.
+- scripts/validate-skills.py validates the supported Agent Skills metadata subset and common inline/reference-style local Markdown links.
 
-## Validation
+## Validation baseline
 
-- Both Actions runs for commit 46b62961f70bb3f55a2cb256c662d0d120aad8b1 passed.
-- Both Actions runs for commit c62473010eb0803b8009f60481f31ca336054ad0 passed.
-- Commits after c624730 and before the latest current head have their own run statuses; fetch the actual current branch head and both Actions results before making any current CI claim.
-- The validator uses a constrained YAML subset, not a complete YAML parser.
-- No real package build, installation, runtime test, or publication occurred in this documentation/skills audit.
+Both GitHub Actions runs for commit 26ea9d8dd8913b5f128435c5e106c26bbb93dcc8 passed:
+- Skill metadata and repository-local link validation.
+- Python validator tests, including new link parser regression tests.
+- Shell syntax checks.
+- Installer behavior tests.
+
+Commits after 26ea9 must be checked separately. Fetch the current branch head and latest Actions runs before making a validation claim.
+
+The validator is intentionally limited:
+- YAML frontmatter support is a constrained subset, not a complete YAML parser.
+- Markdown link checking covers common inline/image links and reference definitions, but not all CommonMark or raw HTML forms.
+- Local fragments are retained for path checks; heading slug IDs are not checked because renderers differ.
+
+No real package build, installation, runtime test, or publication occurred in this documentation/skills audit.
 
 ## Immediate next actions
 
-1. Fetch the actual branch head and check Actions for that exact SHA.
-2. Improve Markdown link validation for reference-style links, nested parentheses, and local anchors, with regression tests. Keep limitations explicit.
-3. Finish the complete safety/factual audit of all skills and references, particularly quality, installer, AUR maintenance, pacman, helper, troubleshooting, VCS, and source research.
-4. Test Agent Skills discovery/install in more than one compatible client.
-5. Add worked examples for stable source, VCS, binary, split, and service packages.
+1. Fetch the current branch head and confirm Actions for that exact SHA.
+2. Add malformed/unterminated frontmatter tests, then inspect the constrained YAML parser for any further false acceptance.
+3. Continue the full factual/security audit of every SKILL.md and reference, especially aur-quality, installer, source research, troubleshooting, pacman, AUR helper and maintainer workflows.
+4. Test Skills CLI discovery and loading in more than one compatible agent/client.
+5. Add worked examples for stable source packages, VCS packages, binary packages, split packages, and services.
 6. Update STATUS, BACKLOG, WORKLOG, and HANDOFF after substantive work.
 
 ## Safety
