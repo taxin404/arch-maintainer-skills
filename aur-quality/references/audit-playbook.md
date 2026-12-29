@@ -43,13 +43,13 @@ bsdtar -tf ./package.pkg.tar.zst
 pacman -Qip ./package.pkg.tar.zst
 ~~~
 
-Then run namcap on the PKGBUILD and the reviewed package archive. Namcap provides valuable dependency and hierarchy hints, but some dependency checks use ELF inspection; do not use it as a first contact tool on an adversarial archive containing unknown executables.
+Then run namcap on the PKGBUILD and the reviewed package archive. Namcap provides valuable dependency and hierarchy hints, but some dependency checks use ELF inspection; do not use it as a first-contact tool on an adversarial archive containing unknown executables.
 
-Extract only into a newly created temporary directory, never over the live root filesystem:
+Extract only after reviewing the archive listing, into a newly created temporary directory, as an unprivileged user, never over the live root filesystem. bsdtar protects against absolute paths, `..` path components, and symlink traversal by default. Keep those safeguards enabled: never use `-P`/`--absolute-paths` or `-U`/`--unlink` for an untrusted package archive. Use `-k` to keep any existing file rather than overwriting it, and remove only the exact temporary directory created for the audit.
 
 ~~~
 tmpdir="$(mktemp -d)"
-bsdtar -xf ./package.pkg.tar.zst -C "$tmpdir"
+bsdtar -xkf ./package.pkg.tar.zst -C "$tmpdir"
 find "$tmpdir" -perm -0002 -ls
 find "$tmpdir" -perm /6000 -ls
 find "$tmpdir" -type f -exec file {} +
