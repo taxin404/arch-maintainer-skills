@@ -26,7 +26,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: arch-package-build-${{ github.workflow }}-${{ github.ref }}
+  group: arch-package-build-${${ github.workflow }}-${${ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -47,12 +47,12 @@ jobs:
           test -f PKGBUILD
           test -f .SRCINFO
           docker pull archlinux:base-devel
-          docker run --rm \
+          docker run --rm -i \
             --volume "$GITHUB_WORKSPACE:/workspace" \
             --workdir /workspace \
             archlinux:base-devel \
             bash -Eeuo pipefail -s <<'ARCH_BUILD'
-          pacman -Syu --noconfirm --needed sudo namcap
+          pacman -Syu --noconfirm --needed sudo namcap git
 
           builder_uid=1000
           while getent passwd "$builder_uid" >/dev/null || getent group "$builder_uid" >/dev/null; do
@@ -73,7 +73,7 @@ jobs:
             printf 'Architecture: '
             uname -m
             printf '\nTool versions:\n'
-            pacman -Q pacman sudo namcap
+            pacman -Q pacman sudo namcap git
             makepkg --version
           } > remote-build-environment.txt
 
@@ -96,7 +96,7 @@ jobs:
             printf '\n===== %s =====\n' "$package" >> package-audit.txt
             bsdtar -tf "$package" > "$package.contents.txt"
             pacman -Qip "$package" >> package-audit.txt
-            namcap -e depends "$package" 2>&1 | tee -a package-audit.txt
+            namcap "$package" 2>&1 | tee -a package-audit.txt
           done
           [[ "$found_package" -eq 1 ]] || {
             echo "makepkg completed but no package archive was found." >&2
@@ -109,7 +109,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: arch-package-${{ github.run_id }}-${{ github.run_attempt }}
+          name: arch-package-${${ github.run_id }}-${${ github.run_attempt }}
           path: |
             *.pkg.tar.*
             *.pkg.tar.*.contents.txt
@@ -122,7 +122,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: arch-build-log-${{ github.run_id }}-${{ github.run_attempt }}
+          name: arch-build-log-${${ github.run_id }}-${${ github.run_attempt }}
           path: |
             build.log
             remote-build-environment.txt
