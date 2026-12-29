@@ -59,6 +59,7 @@ Detailed references:
 - Added guarded workflows for authorized official package repository creation (pkgctl repo create --clone) and official-to-AUR retirement (pkgctl aur drop-from-repo), with explicit authorization and destructive side-effect warnings.
 - Corrected VCS guidance: makepkg natively handles Bazaar, Git, Subversion, Fossil, and Mercurial; other VCS systems such as CVS/Darcs require an explicitly pinned manual checkout in prepare(). VCS selector examples are mutually exclusive alternatives.
 - Corrected the Node.js npm tarball example to alias its source filename consistently and keep npm's cache under $srcdir.
+- Clarified official Arch Developer vs Package Maintainer responsibilities, the distinction between package Git repositories and general Arch GitLab projects, and the guarded AUR-to-official promotion path.
 - Updated AUR, pacman, and helper guidance for partial upgrades, AUR initial-clone branch handling, PKGBUILD evaluation safety, package-source licensing distinctions, and Aura v4.
 - Updated package auditing to use safe, unprivileged bsdtar extraction defaults and added warnings against disabling libarchive path/symlink protections.
 - Added explicit approval gates for makepkg --syncdeps (host dependency installation) and installing ShellCheck/namcap audit tools.
