@@ -38,8 +38,10 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Evidence: scripts/validate-skills.py and tests/test_validator.py; GitHub Actions passed for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea.
 - [x] Add a specialized package decision guide for high-risk/commonly mishandled package types.
   - Evidence: aur-pkgbuild/references/specialized-packages.md covers Electron, modern .NET vs Mono, DKMS, precompiled kernel modules, fonts, web apps, non-free software, and security-sensitive packages; linked from core packaging skills.
-- [ ] Improve validator coverage for broader Markdown link forms without pretending to implement all YAML/Markdown.
-- [ ] Add test fixtures for symlink escapes, reference-style Markdown links, anchors, nested-parenthesis inline links, and malformed frontmatter. Existing tests already cover simple path traversal and metadata scalar types.
+- [x] Improve validator coverage for common Markdown link destinations without pretending to implement all CommonMark.
+  - Evidence: inline links with balanced parentheses, angle destinations, reference definitions, local path/fragment resolution, traversal and symlink escapes; inline/fenced code are ignored. Heading slug IDs are not validated because renderers differ.
+- [x] Add regression tests for reference-style links, nested parentheses, angle paths with spaces, fragments, traversal/symlink escapes, inline/fenced code, malformed/unterminated frontmatter, and metadata types.
+  - Evidence: both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f passed.
 - [x] Verify Skills CLI command syntax and Node.js prerequisite against the current official CLI documentation.
   - Evidence: README.md records --all, --skill, -g/--global, list/update commands, and Node.js >=22.20; this verifies documented syntax, not installation in every agent client.
 - [ ] Review skill boundaries and progressive disclosure to avoid duplicated or conflicting rules.
@@ -47,6 +49,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Manual GitHub action: Settings → General → Description. Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
   - Suggested topics: agent-skills, arch-linux, package-maintenance, aur, pkgbuild, ai-agents.
 - [ ] Finish the complete factual/security audit of AUR maintenance, pacman, AUR helpers, source research, VCS, troubleshooting, quality, and installer guidance; the recent changes are targeted corrections, not a full line-by-line approval.
+- [ ] Review official repository creation and official-to-AUR retirement steps with a second independent reviewer/current devtools source audit before treating those workflows as publication-ready.
 - [ ] Add a release checklist for publishing new versions of this skills collection.
 
 ## Deferred
