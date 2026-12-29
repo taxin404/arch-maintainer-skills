@@ -13,6 +13,7 @@ Build a provider-neutral set of Agent Skills that enables AI agents to maintain 
 - PR #1 was merged on 2026-12-29.
 - PR #1 squash merge commit: `3412de18cb43d9256a84cfa522b6a6c82b5e71be`.
 - Current follow-up branch: `fix/remote-build-template-and-status`.
+- Follow-up PR #2 is open as a draft: https://github.com/taxin404/arch-maintainer-skills/pull/2.
 - This follow-up corrects the remote-build workflow template, adds regression tests, and reconciles project status/handoff records.
 - The independent Arch packager review of privileged official-repository workflows was **not completed before PR #1 merged**. The owner explicitly authorized the merge without it. This review remains outstanding and must not be described as completed or waived for operational use.
 
