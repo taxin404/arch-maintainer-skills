@@ -4,47 +4,64 @@ Last updated: 2026-12-29
 
 ## Project goal
 
-Build a provider-neutral set of Agent Skills that enables an AI agent to maintain Arch Linux packages across:
+Build a provider-neutral set of Agent Skills that enables AI agents to maintain Arch Linux packages across:
 - Local PKGBUILDs.
 - AUR packages.
 - Official Arch Linux packaging repositories.
 - Independently operated custom pacman repositories.
 
-The repository must work across skills-compatible AI agents. No single provider, chat history, API, model, or proprietary memory feature is the source of truth.
+The project must work across skills-compatible agents and must not depend on one provider, chat history, API, model, or proprietary memory feature.
 
 ## Current development state
 
 - Repository: taxin404/arch-maintainer-skills
 - Active development branch: feat/aur-skills-v2-overhaul
-- Pull request: #1, currently open as a draft at the time of this update.
+- Pull request: #1, open as a draft at the last GitHub check.
 - Main branch: do not modify or merge without explicit authorization.
-- Current focus: expand from an AUR-focused toolkit into a full Arch package-maintenance toolkit and add cross-agent continuity.
+- Current focus: full Arch package-maintenance architecture, cross-agent continuity, and technical validation.
 
 ## Current architecture
 
 Existing specialist skills cover upstream research, PKGBUILD authoring, package standards, builds, quality review, AUR maintenance, VCS packaging, pacman, AUR helpers, troubleshooting, and AUR workflow coordination.
 
-New entry points added in this development pass:
+New entry points:
 - arch-maintainer: end-to-end coordinator and default entry point.
 - arch-repository-maintenance: official Arch packaging repositories and custom pacman repositories.
 
-Repository-level continuity is defined in AGENTS.md and the MAINTENANCE directory.
+Cross-agent continuity:
+- AGENTS.md: provider-neutral instructions for any agent working in this repository.
+- MAINTENANCE/STATUS.md: current project state.
+- MAINTENANCE/DECISIONS.md: durable architecture and policy decisions.
+- MAINTENANCE/BACKLOG.md: prioritized work and acceptance criteria.
+- MAINTENANCE/WORKLOG.md: append-only record of changes and evidence.
+- MAINTENANCE/HANDOFF.md: next-agent instructions.
+- templates/PACKAGE-MAINTENANCE-RECORD.md: portable record for an individual package repository.
+
+## Completed in the current development pass
+
+- Renamed project/repository identity to arch-maintainer-skills (the package-maintenance skill names remain intentionally AUR-prefixed where they cover AUR-specific tasks).
+- Added the arch-maintainer orchestrator.
+- Added official/custom repository maintenance guidance.
+- Added repository-level continuity files and a package-level continuity template.
+- Updated README.md, CONTRIBUTING.md, CHANGELOG.md, and the main skill for provider-neutral operation and package handoffs.
+- Cross-checked selected pkgctl/devtools commands against current Arch manual pages.
 
 ## Validation status
 
-The earlier validator, Python tests, shell syntax checks, installer tests, and GitHub Actions workflow were added in the initial overhaul. Their latest result must be checked against the current branch head before reporting CI as green.
-
-The newly added skill instructions are documentation, not a real package build. They still require skill metadata/link validation and factual review against current Arch documentation. No claim of a real Arch package build or runtime test is made by this status file.
+- Earlier individual GitHub Actions runs for the new skill and continuity files completed successfully.
+- Runs for branch commit 3271182a3522d5862353e6ec90228fb778073fb3 were in progress at the last check; re-check the exact latest branch head before making a green-CI claim.
+- The full validator/test suite still needs confirmation on the final, current branch head.
+- This work changes skill instructions and documentation; no real PKGBUILD was built, installed, or runtime-tested.
 
 ## Immediate next actions
 
-1. Update README.md, CONTRIBUTING.md, and CHANGELOG.md for the new repository name, project goal, and new skills.
-2. Add and review the package-maintenance record template for use when agents maintain an individual package across sessions.
-3. Review the new official/custom repository skill against current devtools man pages.
-4. Check the validator and CI against the latest branch commit.
-5. Continue the full technical and security audit of every skill and reference.
-6. Update this file and HANDOFF.md after each substantial work session.
+1. Confirm validator, Python tests, shell syntax checks, and installer tests on the latest branch head.
+2. Confirm GitHub Actions for the exact latest commit.
+3. Audit every SKILL.md and reference for command correctness, obsolete policy, unsafe advice, conflicting instructions, and broken links.
+4. Review all language/build-system examples against current Arch specialist package guidelines.
+5. Test skills discovery/installation with more than one compatible agent or CLI.
+6. Update this status, worklog, backlog, and handoff after each substantive task.
 
 ## Rules for the next agent
 
-Read AGENTS.md first. Do not rely on prior chat history. Do not merge PR #1, modify main, or publish a package/release without explicit authorization. Confirm all Git state and current CI before making claims.
+Read AGENTS.md and the MAINTENANCE files first. Do not rely on prior chat history. Work on the feature branch only. Do not merge PR #1, modify main, or publish a package/release without explicit authorization. Confirm actual Git state and current CI before making claims.
