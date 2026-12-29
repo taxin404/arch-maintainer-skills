@@ -2,6 +2,23 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Harden Agent Skills metadata validation
+
+**Changes made:**
+- Updated scripts/validate-skills.py to reject plain YAML null, boolean, and numeric scalars where Agent Skills requires strings.
+- Enforced string-valued entries inside the optional metadata mapping.
+- Made metadata: {} the explicit representation for an empty map; bare metadata: is no longer silently treated as an empty mapping.
+- Added regression tests for integer/float metadata values, null values, quoted numeric strings, and explicit/implicit empty mappings.
+
+**Validation and evidence:**
+- Two intermediate commits failed the validator test job because the newly added test fixtures contained escaped newline text instead of actual YAML line breaks. The fixture strings were corrected; this is recorded rather than hidden.
+- Both GitHub Actions runs for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea completed successfully.
+- In those runs, skill metadata/local-link validation, Python tests, shell syntax checks, and installer behavior all passed.
+- The metadata parser remains a deliberately constrained YAML subset, not a complete YAML implementation. It rejects unsupported syntax rather than claiming full YAML compatibility.
+- No actual Arch package was built, installed, runtime-tested, or published.
+
+**Next action:** Continue the P0 audit of all skill/reference instructions, starting with language-specific build recipes and safety-sensitive packaging operations.
+
 ## 2026-12-29 — Add copy-paste bootstrap for switching AI providers
 
 **Changes made:**
