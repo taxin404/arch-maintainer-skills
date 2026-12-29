@@ -14,9 +14,12 @@
 - `bash tests/test-installer.sh`: passed.
 - `python3 audit_readme.py README.md`: local image and SVG basic checks passed.
 - `hero.svg` rendered at 1200/900/360 px and `social-preview.png` at 1280x640; visually inspected for clipping and legibility.
-- GitHub ruleset, settings, and topic updates confirmed through the GitHub API. Repository CI for the exact branch head is tracked by GitHub; merge, tag, release, social-preview upload, and X post were not performed.
+- GitHub ruleset, settings, and topic updates confirmed through the GitHub API.
+- PR [#4](https://github.com/taxin404/arch-maintainer-skills/pull/4) opened. Head `d127579` passed both CI events: [push 52500433485](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500433485) and [pull request 52500471827](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500471827), including `validate` and `dco`.
+- Repository health audit (`repo-setup/audit.sh`) reports every item `ok`, including pinned Actions, PR-only main, required checks, vulnerability reporting, Discussions, Dependabot alerts, and web sign-off.
+- Merge, tag, release, social-preview upload, and X post were not performed.
 
-**Next actions:** Open the pull request, confirm CI on the exact head, and complete the owner post-merge steps in `MAINTENANCE/LAUNCH.md`.
+**Next actions:** Review and merge PR #4, then complete the owner post-merge steps in `MAINTENANCE/LAUNCH.md`.
 
 ## 2026-12-29 — Add recipe-level Namcap error gate and reconcile PR #2 handoff
 

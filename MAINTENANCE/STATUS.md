@@ -70,7 +70,9 @@ A subsequent review identified one additional gap in the main-branch template: `
 - Enabled GitHub Discussions, private vulnerability reporting, Dependabot alerts, and required web-commit sign-off; added topics `makepkg`, `pacman`, and `arch-linux`. Created active ruleset `protect-main` (id `30783876`): PR-only, squash merge, required checks `validate` and `dco`, branches not required up to date, no bypass actors.
 - Not yet performed: PR merge, social preview upload (web UI only), v1.0.0 tag/GitHub Release, and the X post. These remain owner steps in `MAINTENANCE/LAUNCH.md`.
 
-Local validation on 2026-12-29: `validate-skills.py` validated 13 skills and local links across 40 Markdown files; 37 unit tests passed; installer tests passed; `audit_readme.py` passed; the hero rendered at 1200/900/360 px and the social preview at 1280x640 was visually inspected. Branch CI is reported by GitHub; check the exact PR head before merging.
+Local validation on 2026-12-29: `validate-skills.py` validated 13 skills and local links across 41 Markdown files; 37 unit tests passed; installer tests passed; `audit_readme.py` passed; the hero rendered at 1200/900/360 px and the social preview at 1280x640 was visually inspected.
+
+PR [#4](https://github.com/taxin404/arch-maintainer-skills/pull/4) is open for the launch work. Head `d127579` passed both CI events: [push 52500433485](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500433485) and [pull request 52500471827](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500471827), including `validate` and `dco`. The repo-setup audit reports every item `ok`. Check the exact final PR head before merging.
 
 ## Remaining work
 

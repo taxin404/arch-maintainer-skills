@@ -7,7 +7,7 @@ Last updated: 2026-12-29
 - Repository: https://github.com/taxin404/arch-maintainer-skills
 - Default branch: `main`, protected by active ruleset `protect-main` (id `30783876`): PR-only, squash merge, required checks `validate` and `dco`, branches not required up to date, no bypass actors.
 - Baseline `main` commit before the launch work: `7816155`.
-- Public-launch work for v1.0.0 is on the `promotion/launch-ready` topic branch. Pull-request state is maintained by GitHub, not this file.
+- Public-launch work for v1.0.0 is on the `promotion/launch-ready` topic branch in PR [#4](https://github.com/taxin404/arch-maintainer-skills/pull/4). Pull-request state is maintained by GitHub, not this file.
 - Do not merge, tag, release, upload the social preview, or post the launch copy without owner authorization.
 
 ## Objective and architecture
@@ -40,7 +40,7 @@ Local validation on 2026-12-29:
 - `python3 /home/taxin/.agents/skills/beautify-github-readme/scripts/audit_readme.py README.md`: passed.
 - `hero.svg` rendered at 1200/900/360 px and `social-preview.png` at 1280x640; inspected for clipping and legibility.
 
-Repository CI (including the new `dco` job) is tracked by GitHub for the exact PR head; confirm it is green before merging. No Arch package was built or published by this work.
+PR [#4](https://github.com/taxin404/arch-maintainer-skills/pull/4) is open. Head `d127579` passed both CI events: [push 52500433485](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500433485) and [pull request 52500471827](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52500471827), including `validate` and `dco`. Confirm the exact final PR head is green before merging. No Arch package was built or published by this work.
 
 ## Outstanding review and safety
 
