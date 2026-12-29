@@ -14,7 +14,7 @@ Append new entries at the top. Keep previous entries intact. Each entry should d
 
 **Validation:**
 - Existing parent commit `40e7ac4a6ea863519e3986f273ae34bab7e6900b` passed GitHub Actions runs 52466335119 (push) and 52466337353 (pull request).
-- This is a documentation-only change. The repository validator and test suite have not yet been rerun against the resulting commit; verify the new commit's Actions run before claiming it passed.
+- Both GitHub Actions runs for commit `9c53f1f3bad503fa8ec0d21b257fc9c96cf8c901` subsequently completed successfully: push run 52467299098 and pull-request run 52467294152. The workflow covers metadata/local-link validation, Python tests, shell syntax, and installer behavior.
 - No package was built, installed, or published.
 
 **Next action:** Verify CI for the final documentation commit, then continue the open content/security audit.
