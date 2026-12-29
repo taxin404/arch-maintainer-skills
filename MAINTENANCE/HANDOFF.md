@@ -9,7 +9,7 @@ Last updated: 2026-12-29
 - PR #1 was merged on 2026-12-29.
 - Merge commit: `3412de18cb43d9256a84cfa522b6a6c82b5e71be`.
 - Current follow-up branch: `fix/remote-build-template-and-status`.
-- The follow-up PR has not yet been opened.
+- Follow-up PR #2 is open as a draft: https://github.com/taxin404/arch-maintainer-skills/pull/2.
 - Keep changes on the follow-up branch. Do not merge another PR, tag, release, or publish without the appropriate owner authorization.
 
 ## Objective and architecture
