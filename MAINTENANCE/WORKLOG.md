@@ -17,7 +17,7 @@
 - No AUR package or official/custom package repository was changed.
 
 **Next actions:**
-- Review the complete follow-up diff, open a focused PR, and verify exact-head CI.
+- Review the complete PR #2 diff and verify both CI events on its exact latest head; do not merge without a fresh owner decision.
 - Obtain the independent Arch review before privileged official-repository procedures are used operationally.
 - Add the small agent-behavior evaluation suite from BACKLOG.md as a separate improvement.
 
