@@ -94,3 +94,12 @@ This file records durable project decisions. Add new entries; do not silently re
 **Reason:** Official repositories have different governance, review, and access rules from the AUR.
 
 **Consequences:** Agents may prepare evidence and local changes, but must not imply that an AUR package can self-promote. Official GitLab project creation and AUR/offical transitions remain authorization-gated.
+
+
+## 2026-12-29 — Keep orchestrators thin and publish worked patterns as references
+
+**Decision:** \`arch-maintainer\` remains the sole default full-lifecycle orchestrator; \`aur-workflow\` remains a subordinate AUR/local-PKGBUILD router. Specialist \`SKILL.md\` files give concise activation and execution guidance, while longer procedures and worked examples live in their owning \`references/\` directories.
+
+**Reason:** Repeating entire workflows across entry points creates policy drift and makes independent skill installation harder to reason about. Critical safety gates may be repeated at the action boundary, but detailed procedures should have one maintained home.
+
+**Consequences:** Add cross-links instead of copying full reference material. Keep repository-wide monitoring/release governance under \`MAINTENANCE/\`, not inside package-user skills. Mark hypothetical package examples visibly and never present placeholder sources or checksums as buildable inputs.
