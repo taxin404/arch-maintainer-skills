@@ -82,7 +82,7 @@ cd arch-maintainer-skills
 # Example: Claude Code skills directory
 ./install.sh ~/.claude/skills
 
-# Refresh symlinks managed in that target directory
+# Retarget existing symlinks with matching skill names (inspect first)
 ./install.sh --update ~/.agents/skills
 ~~~
 
