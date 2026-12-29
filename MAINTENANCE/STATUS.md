@@ -12,7 +12,7 @@ Build a provider-neutral set of Agent Skills that enables AI agents to maintain 
 - Active branch: feat/aur-skills-v2-overhaul
 - Pull request: #1, open as a draft; it has not been merged.
 - Main branch: untouched by this work; do not modify or merge without explicit authorization.
-- Current phase: internal implementation and documentation are complete; final CI must pass after the Skills CLI installation smoke test, then external promotion gates remain.
+- Current phase: implementation and repository CI are complete for the recorded feature head; real-package remote-build template validation has passed in the separate bclone mirror; independent Arch review and owner approval remain.
 
 ## Architecture
 
@@ -60,20 +60,20 @@ Longer details live in each skill's \`references/\` directory:
 
 ## Validation status
 
-- Current feature-branch head: `a2124566e1a1a069acfee6bd1f94f42e5f370811`.
-- Push run [52490214238](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52490214238) and pull-request run [52490219629](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52490219629) both passed on that exact head.
+- Current feature-branch head: `d7e5b34b5b188d7559728c14a11a9e2e445497fd`.
+- Push run [52490547330](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52490547330) and pull-request run [52490553463](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52490553463) both passed on that exact head.
 - CI covers Agent Skills metadata/local links, Python regression tests (including remote-build template safety tests), shell syntax, installer behavior, and Skills CLI file-placement tests for Claude Code and OpenCode. It does not prove every target client loads the skills.
 - Actual OpenCode discovery/invocation was tested separately: `arch-maintainer` loaded from the OpenCode `.agents/skills/` directory and routed a planning-only AUR review to the expected specialist skills. This does not establish package-build correctness.
-- Separate real-package mirror run [52488567547](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52488567547) retrieved and verified the bclone Git source, completed Go compilation, and created `bclone 1.76.2-1`. The archive audit then failed because the workflow passed `namcap -e depends`, which the installed Namcap 3.6.0 environment rejected with `Rule 'depends' does not exist`. The success-only package artifact was therefore not uploaded or inspected.
-- The template in this branch now forwards the container script on stdin, installs Git before VCS source retrieval, and runs Namcap with the installed version's default package rules. Regression tests cover those exact behaviors; both repository CI events pass on the current head.
+- The corrected remote-build template was run against the real `bclone 1.76.2-1` PKGBUILD in the separate GitHub mirror. Run [52492536529](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52492536529) completed successfully, including source checksum verification, compilation, archive creation, package inspection, Namcap audit, and artifact upload.
+- The remote build was a disposable `archlinux:base-devel` container on `x86_64`, not a `devtools` clean-chroot build. `aarch64` and `armv7h` were not tested. Namcap emitted non-fatal warnings; the audit was successful but not warning-free.
 - Independent human review of privileged official-repository creation/promotion/retirement remains outstanding.
-- No package was installed, runtime-tested, signed, or published as part of this skills-authoring pass. The separate mirror build is container-build evidence only, not a devtools clean-chroot build.
+- No package was installed or runtime-tested, signed, or published as part of this skills-authoring pass. The separate mirror build is container-build evidence only.
 
 ## Next actions
 
-1. Apply the corrected template to the separate bclone test mirror, rerun the workflow, and inspect the package archive plus audit/environment artifacts.
-2. Obtain an independent Arch packager/Package Maintainer review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`.
-3. Keep PR #1 in draft until those remaining gates and the owner's final review are satisfied.
+1. Obtain an independent Arch packager/Package Maintainer review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`.
+2. Complete the owner's final review.
+3. Keep PR #1 in draft until these remaining gates are satisfied.
 
 ## Safety and publication
 
