@@ -68,7 +68,7 @@ Detailed references:
 
 ## Validation status
 
-- Before the current documentation update, commit `40e7ac4a6ea863519e3986f273ae34bab7e6900b` passed both push and pull-request Actions runs (52466335119 and 52466337353). Recheck CI for the final documentation commit.
+- The README and continuity update at commit `9c53f1f3bad503fa8ec0d21b257fc9c96cf8c901` passed both GitHub Actions runs: push 52467299098 and pull request 52467294152.
 
 - Both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f completed successfully. Those runs covered metadata/local-link validation, Python regression tests (including inline-code link exclusion), shell syntax, and installer behavior.
 - Both runs for the official repository creation/retirement and AUR/VCS updates also completed successfully on their respective commits.
