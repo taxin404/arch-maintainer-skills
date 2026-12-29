@@ -211,6 +211,16 @@ class SkillValidatorTests(unittest.TestCase):
             validator.validate_links(path)
         self.assertTrue(any("escapes repository" in e for e in validator.ERRORS))
 
+
+    def test_links_inside_inline_code_spans_are_ignored(self) -> None:
+        path = self.root / "README.md"
+        path.write_text(
+            "Use the literal syntax `[missing](missing.md)` in this example.\n",
+            encoding="utf-8",
+        )
+        validator.validate_links(path)
+        self.assertEqual(validator.ERRORS, [])
+
     def test_links_inside_fenced_code_are_ignored(self) -> None:
         path = self.root / "README.md"
         path.write_text("Example:\n\n```md\n[missing](missing.md)\n```\n", encoding="utf-8")
