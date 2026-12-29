@@ -13,7 +13,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 - [ ] Audit every SKILL.md and reference for command correctness, obsolete policy, unsafe advice, conflicting instructions, and broken local links.
   - Acceptance: all findings are resolved or explicitly documented with severity and evidence.
 - [x] Complete a targeted factual/safety pass over AUR maintenance, pacman, AUR helpers, source research, VCS, troubleshooting, quality, build guidance, archive-audit ordering, and linked references.
-  - Evidence: current AUR submission guidance, PKGBUILD(5), makepkg(8), pacman(8), devtools/pkgctl documentation, Aura v4 guide, and paccache(8) checked on 2026-12-29; corrections and limitations recorded in MAINTENANCE/WORKLOG.md.
+  - Evidence: current AUR submission guidance, PKGBUILD(5), makepkg(8), pacman(8), devtools/pkgctl documentation, Aura v4 guide, paccache(8), namcap(1), and ldd(1) checked on 2026-12-29; corrections and limitations recorded in MAINTENANCE/WORKLOG.md.
 - [x] Review the build-system examples in aur-pkgbuild/references/build-systems.md against current Arch specialist package guidelines.
   - Evidence: Autotools, CMake, Meson, PEP 517 Python, Go, Rust, Node.js/npm, and Java examples were reviewed and their limitations documented. The guide explicitly routes specialized package classes to a separate decision guide.
 - [x] Review official repository and custom repository instructions against current devtools/pacman documentation.
