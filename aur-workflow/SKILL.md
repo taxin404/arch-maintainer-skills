@@ -27,7 +27,7 @@ Use this skill for AUR-centric and local PKGBUILD workflows. For a task spanning
 | Download sources, build, configure makepkg, or use clean chroots | [aur-build](../aur-build/SKILL.md) |
 | Review PKGBUILD/package security, lint, test, or validate | [aur-quality](../aur-quality/SKILL.md) |
 | Submit, update, adopt, disown, or handle AUR requests | [aur-maintenance](../aur-maintenance/SKILL.md) |
-| Track a Git/SVN/Hg/Bzr/Darcs development branch | [aur-vcs](../aur-vcs/SKILL.md) |
+| Track a Git/SVN/Hg/Bzr/Fossil development branch or manually retrieve another VCS source | [aur-vcs](../aur-vcs/SKILL.md) |
 | Install, upgrade, remove, query, or repair system packages | [arch-pacman](../arch-pacman/SKILL.md) |
 | Use yay, paru, pikaur, aura, or another AUR helper | [aur-helpers](../aur-helpers/SKILL.md) |
 | Diagnose failed builds, dependencies, signatures, or pacman errors | [aur-troubleshooting](../aur-troubleshooting/SKILL.md) |
