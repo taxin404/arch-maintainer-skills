@@ -85,3 +85,12 @@ This file records durable project decisions. Add new entries; do not silently re
 **Reason:** They create public GitLab projects, push to the AUR, disown an AUR package, or remove an official package. The operations require the correct maintainer roles and can affect public package availability.
 
 **Consequences:** Confirm role, target, and exact effects, then obtain explicit user authorization before execution. Never use force-push options as a generic conflict fix.
+
+
+## 2026-12-29 — Separate official package promotion from ordinary package build success
+
+**Decision:** A successful AUR build does not imply official repository eligibility or acceptance. Promotion is a distinct maintainer decision that requires the correct Arch staff role, package policy/source licensing compliance, no official duplicate, and the target project's contribution process.
+
+**Reason:** Official repositories have different governance, review, and access rules from the AUR.
+
+**Consequences:** Agents may prepare evidence and local changes, but must not imply that an AUR package can self-promote. Official GitLab project creation and AUR/offical transitions remain authorization-gated.
