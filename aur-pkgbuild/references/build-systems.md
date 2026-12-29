@@ -145,9 +145,14 @@ check() {
   cd "$pkgname-$pkgver"
   go test -mod=readonly ./...
 }
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm0755 "$pkgname" "$pkgdir/usr/bin/$pkgname"
+}
 ~~~
 
-Adapt the command path to upstream's actual main package and adapt the test command to the project's test layout. The sample check() assumes tests can run with dependencies fetched in prepare(). Add a package() function that installs the actual binary or binaries into the correct package paths; do not assume the output name equals pkgname. Projects without Go modules may need a go.mod generated during prepare(), but running go mod init/tidy can resolve changing dependencies and harm reproducibility; prefer fixing that upstream or document the compromise. If vendor/modules.txt exists and is current, -mod=vendor may be appropriate. Most upstream Makefiles overwrite GOFLAGS; patch them to respect packaging flags or invoke go build directly after verifying the intended build targets.
+This illustrative package() assumes the build command produces one executable named pkgname. Adapt it for the actual binary name, multiple executables, configuration, data files, and documentation. Adapt the command path to upstream's actual main package and adapt the test command to the project's test layout. The sample check() assumes tests can run with dependencies fetched in prepare(). Add a package() function that installs the actual binary or binaries into the correct package paths; do not assume the output name equals pkgname. Projects without Go modules may need a go.mod generated during prepare(), but running go mod init/tidy can resolve changing dependencies and harm reproducibility; prefer fixing that upstream or document the compromise. If vendor/modules.txt exists and is current, -mod=vendor may be appropriate. Most upstream Makefiles overwrite GOFLAGS; patch them to respect packaging flags or invoke go build directly after verifying the intended build targets.
 
 ## Rust / Cargo
 
