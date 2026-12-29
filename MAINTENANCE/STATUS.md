@@ -52,8 +52,9 @@ Cross-agent continuity:
 
 ## Validation status
 
-- Both GitHub Actions runs for commit aa5ea17b794dcae5a372e5fbc51f7151dce6a211 completed successfully. The workflow reported success for skill metadata/local links, Python validator tests, shell syntax checks, and installer behavior.
-- Changes made after that commit trigger new checks. Always fetch the current branch head and verify its exact Actions conclusion before making a green-CI claim.
+- Both GitHub Actions runs for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea completed successfully. The workflow reported success for skill metadata/local links, Python validator tests (including new string-type regression cases), shell syntax checks, and installer behavior.
+- Earlier intermediate commits exposed broken test fixtures; those fixtures were corrected and the subsequent checks passed. Do not treat those intermediate failures as current, but keep the history in WORKLOG.md.
+- Any commits made after 0d51f trigger new checks. Always fetch the current branch head and verify its exact Actions conclusion before making a green-CI claim.
 - No real PKGBUILD was built, installed, or runtime-tested during this documentation/skill-authoring pass.
 
 ## Immediate next actions
