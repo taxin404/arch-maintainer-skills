@@ -50,7 +50,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Manual GitHub action: Settings → General → Description. Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
   - Suggested topics: agent-skills, arch-linux, package-maintenance, aur, pkgbuild, ai-agents.
 - [ ] Finish the complete factual/security audit of AUR maintenance, pacman, AUR helpers, source research, VCS, troubleshooting, quality, and installer guidance; the recent changes are targeted corrections, not a full line-by-line approval.
-- [ ] Review official repository creation and official-to-AUR retirement steps with a second independent reviewer/current devtools source audit before treating those workflows as publication-ready.
+- [ ] Review official repository creation, AUR-to-official promotion, and official-to-AUR retirement steps with a second independent reviewer/current devtools source audit before treating those workflows as publication-ready.
 - [ ] Add a release checklist for publishing new versions of this skills collection.
 
 ## Deferred
