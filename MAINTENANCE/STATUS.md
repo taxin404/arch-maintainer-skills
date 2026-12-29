@@ -18,17 +18,24 @@ The project must work across skills-compatible agents and must not depend on one
 - Active development branch: feat/aur-skills-v2-overhaul
 - Pull request: #1, open as a draft at the last confirmed check.
 - Main branch: do not modify or merge without explicit authorization.
-- Current focus: full Arch package-maintenance architecture, cross-agent continuity, and technical validation.
+- Current focus: finish the full content/security audit, broaden validator coverage, and verify cross-agent installation behavior.
 
 ## Current architecture
 
-Existing specialist skills cover upstream research, PKGBUILD authoring, package standards, builds, quality review, AUR maintenance, VCS packaging, pacman, AUR helpers, troubleshooting, and AUR workflow coordination.
-
-New entry points:
+Main entry points:
 - arch-maintainer: end-to-end coordinator and default entry point.
 - arch-repository-maintenance: official Arch packaging repositories and custom pacman repositories.
+- aur-workflow: AUR/local-PKGBUILD router, subordinate to arch-maintainer.
 
-Cross-agent continuity:
+Specialist skills cover source research, PKGBUILD authoring, package standards, builds, quality review, AUR maintenance, VCS packaging, pacman, AUR helpers, troubleshooting, and official/custom repository maintenance.
+
+Detailed references:
+- aur-pkgbuild/references/build-systems.md: Autotools, CMake, Meson, PEP 517 Python, Go, Rust, Node.js/npm, Java.
+- aur-pkgbuild/references/specialized-packages.md: Electron, modern .NET vs Mono, DKMS, precompiled kernel modules, fonts, web applications, proprietary/non-free applications, and security-sensitive packages.
+- Other specialist references cover clean chroot builds, AUR policy/lifecycle, helper safety, packaging standards, audit playbooks, and VCS versioning.
+
+## Cross-agent continuity
+
 - AGENTS.md: provider-neutral instructions for any agent working in this repository.
 - MAINTENANCE/STATUS.md: current project state.
 - MAINTENANCE/DECISIONS.md: durable architecture and policy decisions.
@@ -40,30 +47,32 @@ Cross-agent continuity:
 
 ## Completed in the current development pass
 
-- Renamed the project/repository identity to arch-maintainer-skills; AUR-prefixed names remain where they describe AUR-specific capabilities.
+- Renamed the repository identity to arch-maintainer-skills; AUR-prefixed names remain where they describe AUR-specific capabilities.
 - Added the arch-maintainer orchestrator and official/custom repository maintenance skill.
 - Added provider-neutral repository instructions, durable state files, a provider-switch prompt, and a package-level continuity template.
-- Updated README.md, CONTRIBUTING.md, CHANGELOG.md, and main skill handoff guidance.
+- Updated README.md, CONTRIBUTING.md, CHANGELOG.md, the PR description, and main skill handoff guidance.
 - Scoped aur-workflow as an AUR/local-PKGBUILD router below the broader arch-maintainer entry point.
-- Hardened Agent Skills metadata validation to reject non-string YAML scalars; added regression tests.
-- Audited and expanded CMake, Meson, Python, Go, Rust, Node.js, and Java packaging examples against current Arch specialist guidance.
+- Hardened Agent Skills metadata validation to reject non-string YAML scalars; added regression tests. The parser remains a constrained YAML subset, not a full YAML parser.
+- Audited build-system examples and linked dedicated specialist package guidance.
 - Audited official Arch pkgctl clone/build/version/release behavior and custom repository signing instructions against current manuals.
-- Corrected the Go example with package staging, the Rust toolchain/target handling, npm cache caveats, pkgctl host-install mode, and optional repository database update behavior.
+- Updated AUR, pacman, and helper guidance for partial upgrades, AUR initial-clone branch handling, PKGBUILD evaluation safety, package-source licensing distinctions, and Aura v4.
+- Verified the Skills CLI command syntax and documented the current Node.js minimum requirement.
 
 ## Validation status
 
-- The previous metadata-validator baseline passed both GitHub Actions runs for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea.
-- GitHub Actions runs for commit 6c4f28c81254461b99a8527a731307f7c0ebac86 completed successfully.
-- Runs for the current latest branch commit must be checked against the exact SHA before making a green-CI claim.
-- This work has changed skill instructions and documentation; no real Arch package was built, installed, or runtime-tested.
+- Both GitHub Actions runs for commit 46b62961f70bb3f55a2cb256c662d0d120aad8b1 completed successfully. Those runs covered skill metadata/local links, Python tests, shell syntax, and installer behavior.
+- More commits have been added since that commit. Confirm CI for the exact latest branch head before making a current green-CI claim.
+- No real Arch package was built, installed, or runtime-tested during this documentation/skill-authoring work.
+- Cross-agent install/load behavior has not yet been demonstrated across multiple AI clients.
 
 ## Immediate next actions
 
-1. Confirm GitHub Actions for the exact latest branch head.
-2. Continue auditing every remaining SKILL.md and reference for command correctness, obsolete policy, unsafe advice, conflicting instructions, and broken links.
-3. Review all remaining specialized package topics (Electron, .NET, DKMS, kernel modules, web applications, fonts, proprietary software, and others) against their current Arch guidelines.
-4. Test skill discovery/installation with more than one compatible agent or CLI.
-5. Update this status, worklog, backlog, and handoff after each substantive task.
+1. Confirm GitHub Actions for the exact latest branch head after the current documentation updates.
+2. Improve validator coverage for reference-style links, inline links with balanced parentheses, and anchors, while keeping its supported scope explicit.
+3. Finish auditing every SKILL.md and reference for stale policy, unsafe commands, contradictions, and broken links.
+4. Test skill discovery/installation in at least two compatible agent clients or document the actual limitation.
+5. Add practical worked examples for stable source, VCS, binary, split, and service packages.
+6. Update this status, worklog, backlog, and handoff after each substantive task.
 
 ## Rules for the next agent
 
