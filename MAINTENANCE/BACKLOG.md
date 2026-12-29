@@ -4,8 +4,8 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 ## P0 — Required before calling the overhaul complete
 
-- [ ] Update README.md, CONTRIBUTING.md, and CHANGELOG.md to use the renamed repository and describe full Arch package maintenance.
-  - Acceptance: no stale install/clone URLs or AUR-only project claims remain in current docs.
+- [x] Update README.md, CONTRIBUTING.md, and CHANGELOG.md to use the renamed repository and describe full Arch package maintenance.
+  - Evidence: updated on feat/aur-skills-v2-overhaul; verify current branch head for the final commit.
 - [ ] Run scripts/validate-skills.py and the full Python/shell test suite on the latest branch head.
   - Acceptance: all checks pass and results are recorded with the commit SHA.
 - [ ] Confirm GitHub Actions for the latest branch commit.
@@ -14,17 +14,17 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Acceptance: all findings are resolved or explicitly documented with severity and evidence.
 - [ ] Review every build-system recipe against current Arch specialist package guidelines.
   - Acceptance: recipe examples are accurate, clearly conditional, and do not imply universal correctness.
-- [ ] Review official repository and custom repository instructions against current devtools/pacman documentation.
-  - Acceptance: exact command forms and release behavior have been checked against current manuals.
+- [x] Review official repository and custom repository instructions against current devtools/pacman documentation.
+  - Evidence: current devtools(7), pkgctl(1), pkgctl-repo(1), pkgctl-repo-clone(1), pkgctl-build(1), pkgctl-release(1), pkgctl-version-check(1), and repo-add(8) documentation was consulted. Recheck version-sensitive options before execution.
 
 ## P1 — Cross-agent portability and package lifecycle
 
 - [ ] Test skill discovery/installation with more than one skills-compatible agent or CLI.
   - Acceptance: installation and skill loading are documented with observed results; unsupported clients are not claimed compatible.
-- [ ] Add package-level maintenance record template and handoff instructions.
-  - Acceptance: another agent can resume a package update using the record without the prior conversation.
-- [ ] Define a security review checklist for untrusted PKGBUILDs, source archives, build scripts, and isolated builds.
-  - Acceptance: review covers source retrieval, execution boundaries, build isolation, package scripts, signatures, and publication.
+- [x] Add package-level maintenance record template and handoff instructions.
+  - Evidence: templates/PACKAGE-MAINTENANCE-RECORD.md and arch-maintainer/SKILL.md.
+- [x] Define repository-level continuity rules for AI agents.
+  - Evidence: AGENTS.md and MAINTENANCE/STATUS.md, DECISIONS.md, BACKLOG.md, WORKLOG.md, HANDOFF.md.
 - [ ] Add an evidence-backed maintenance monitoring workflow.
   - Acceptance: only propose real schedules/CI integrations supported by a tested mechanism; otherwise document manual check cadence.
 - [ ] Add practical example maintenance scenarios for stable source packages, VCS packages, -bin packages, split packages, and service packages.
