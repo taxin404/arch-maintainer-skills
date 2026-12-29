@@ -32,27 +32,31 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, handoff, and bootstrap prompt.
 - README.md, CONTRIBUTING.md, and CHANGELOG.md updated for broad scope and agent portability.
 - aur-workflow is explicitly AUR/local-PKGBUILD scoped, subordinate to arch-maintainer.
-- scripts/validate-skills.py now rejects invalid non-string metadata values; regression tests cover integer, float, null, quoted-number, and mapping cases.
+- scripts/validate-skills.py enforces string-valued Agent Skills metadata, with regression tests.
+- aur-pkgbuild/references/build-systems.md reviewed for CMake, Meson, Python, Go, Rust, Node.js, and Java examples.
+- arch-repository-maintenance/SKILL.md reviewed against current pkgctl/devtools and repo-add manuals, including build, version-check, release, and signature behavior.
 
 ## Validation baseline
 
-Both GitHub Actions runs for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea passed:
-- Skill metadata and repository-local link validation.
-- Python validator tests.
-- Shell syntax checks.
-- Installer behavior tests.
+GitHub Actions has completed successfully for the recent content-audit commits:
+- 87a10f7a14984382157b77116bedb91f97273868
+- a6003612089afb2c51f5eeeaa887828f63230b44
+- f0b7def85bf204077c8cc3c48d86d48c8189cfd9
+- 6c4f28c81254461b99a8527a731307f7c0ebac86
 
-Commits made after this baseline must be checked separately. Fetch the current branch head and latest Actions runs before making any validation claim. The constrained YAML parser is not a complete YAML parser and intentionally rejects unsupported forms.
+The latest Go package example and worklog/status changes require a fresh check. Fetch the actual branch head and confirm both Actions runs for that exact SHA before making a current green-CI claim.
 
-No real package build, installation, runtime test, or publication occurred in this skill-authoring pass.
+The metadata validator uses a constrained YAML subset, not a full YAML implementation. It rejects unsupported syntax.
+
+No real package build, installation, runtime test, or publication occurred in this skills-audit pass.
 
 ## Immediate next actions
 
-1. Fetch the actual branch head and Actions results.
-2. Continue the factual/security audit of every skill and reference.
-3. Review the remaining build-system examples against current Arch specialist guidelines.
-4. Test Agent Skills discovery/install in more than one compatible client.
-5. Complete remaining P0/P1/P2 backlog items.
+1. Fetch the actual branch head and check Actions for that exact SHA.
+2. Inspect any failed job details and fix them.
+3. Continue auditing remaining skills and references for factual accuracy, security, stale policy, and contradictions.
+4. Review remaining specialist topics (Electron, .NET, DKMS, kernel modules, web applications, fonts, proprietary software, and others).
+5. Test Agent Skills discovery/install in more than one compatible client.
 6. Update STATUS, BACKLOG, WORKLOG, and HANDOFF after substantive work.
 
 ## Safety
