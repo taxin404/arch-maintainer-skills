@@ -2,6 +2,32 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Correct VCS coverage and add official repository lifecycle transitions
+
+**Changes made:**
+- Updated aur-vcs/SKILL.md and aur-vcs/references/versioning-and-maintenance.md to reflect the native makepkg VCS handlers: Bazaar, Git, Subversion, Fossil, and Mercurial.
+- Clarified that other systems such as CVS and Darcs are not native PKGBUILD VCS source handlers and need a deliberate, pinned manual checkout in prepare(), with the required client in makedepends.
+- Added Fossil to the VCS package suffix list, documented native selector differences, and clarified when a pinned Git source may use content-checksum verification rather than defaulting automatically to SKIP.
+- Updated aur-workflow routing to mention Fossil and manual retrieval for non-native VCS clients.
+- Added official Arch repository creation guidance using pkgctl repo create --clone pkgbase, including the required GitLab authentication and explicit role/authorization gate.
+- Added the official-to-AUR retirement workflow using pkgctl aur drop-from-repo, documenting its default AUR disown behavior, --no-disown option, and destructive --force behavior.
+- Corrected the AUR initial submission example to stage LICENSE or REUSE.toml according to which file exists; added a guard against overwriting an existing SSH key.
+- Extended the Markdown validator to ignore links inside inline code spans and added regression coverage.
+
+**Validation and evidence:**
+- Both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f completed successfully. The workflow covered metadata/local-link validation, all Python tests, shell syntax, and installer behavior.
+- Both Actions runs for the official repo creation and retirement commits completed successfully at 4e96c1ace722bc36d8477f058e6204a74a6571a4 and dacd43ed4fa809976f166cb7337c8e36e140d02b.
+- Both Actions runs for the AUR LICENSE/REUSE and VCS corrections completed successfully at 616c4e869bd76d6d706f32e89f183e01796f13d4 and 7ef22a1ad574795e5660ca66cdb7fb23635202eb.
+- No real Arch package was built, installed, runtime-tested, or published.
+
+**Remaining work:**
+- Re-check exact command and permission semantics for pkgctl repo create and pkgctl aur drop-from-repo with current Arch project documentation before treating these workflows as fully audited.
+- The full line-by-line audit of all skills/references remains open.
+- Testing skill discovery/loading in a second AI client remains open.
+- GitHub repository description/topics still need manual update.
+
+**Next action:** Continue the full content/security audit; prioritize source/VCS correctness and the quality/build/installer execution boundaries, and keep the CI baseline tied to the exact branch head.
+
 ## 2026-12-29 — Harden package archive review and system-change gates
 
 **Changes made:**
@@ -29,10 +55,6 @@ Append new entries at the top. Keep previous entries intact. Each entry should d
 
 **Next action:** Verify CI for the newest commit, then continue the full skill audit and test compatibility in a second skills-aware client.
 
-# Work log
-
-Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
-
 ## 2026-12-29 — Expand Markdown link validation and regression coverage
 
 **Changes made:**
@@ -52,10 +74,6 @@ Append new entries at the top. Keep previous entries intact. Each entry should d
 - Some less common Markdown forms such as link references with unusual multiline formatting, complex title syntax, HTML-generated links, and autolinks are outside the checker’s scope. Those still require a compatible Markdown-aware lint tool or manual review.
 
 **Next action:** Add malformed-frontmatter regression tests, then continue the content/security audit of the remaining skills and references.
-
-# Work log
-
-Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
 ## 2026-12-29 — Add specialist packaging decision guide and tighten edge cases
 
@@ -92,10 +110,6 @@ Append new entries at the top. Keep previous entries intact. Each entry should d
 - Multi-client skills discovery and loading has not been tested.
 
 **Next action:** Check current CI, then improve Markdown link validation and complete the remaining safety/content audit.
-
-# Work log
-
-Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
 ## 2026-12-29 — Audit build-system recipes and official repository workflows
 
