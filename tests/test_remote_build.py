@@ -55,6 +55,24 @@ class RemoteBuildTemplateTests(unittest.TestCase):
                 self.assertIn(command, self.workflow)
         self.assertNotIn("namcap -e depends", self.workflow)
 
+    def test_template_uses_valid_github_expression_syntax(self) -> None:
+        self.assertNotIn("${${", self.workflow)
+        for expression in (
+            "arch-package-build-${{ github.workflow }}-${{ github.ref }}",
+            "arch-package-${{ github.run_id }}-${{ github.run_attempt }}",
+            "arch-build-log-${{ github.run_id }}-${{ github.run_attempt }}",
+        ):
+            with self.subTest(expression=expression):
+                self.assertIn(expression, self.workflow)
+
+    def test_template_triggers_for_all_package_repository_changes(self) -> None:
+        self.assertIn("on:\\n  push:\\n  pull_request:\\n  workflow_dispatch:", self.workflow)
+        self.assertNotIn("    paths:", self.workflow)
+
+    def test_template_fails_on_namcap_errors_but_not_warnings(self) -> None:
+        self.assertIn("grep -Eq '(^|[[:space:]])E:' package-audit.txt", self.workflow)
+        self.assertIn("Namcap reported one or more errors", self.workflow)
+
     def test_template_preserves_logs_and_limits_artifact_retention(self) -> None:
         self.assertIn("build.log", self.workflow)
         self.assertIn("remote-build-environment.txt", self.workflow)
