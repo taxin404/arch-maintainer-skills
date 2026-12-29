@@ -23,7 +23,7 @@ An installed official package is not the same as its packaging Git repository. D
 
 ### Access and authorization
 
-Official packaging repositories are hosted in the Arch Linux GitLab namespace. Each package has its own Git repository containing its PKGBUILD and packaging files; official binary packages are released separately to the binary repositories. Public read access and write/release access are separate. A public HTTPS clone does not grant permission to push or release. Maintaining an official package requires the relevant Arch project role (Package Maintainer or Developer, depending on the repository and package); having an AUR account or a GitLab login alone is not enough.
+Official packaging repositories are hosted in the Arch Linux GitLab namespace. Each package has its own Git repository containing its PKGBUILD and packaging files; official binary packages are released separately to the binary repositories. Public read access and write/release access are separate. A public HTTPS clone does not grant permission to push or release. Arch distinguishes Developers, who maintain the core repository, from Package Maintainers, who maintain extra and oversee AUR operations. The exact GitLab project role/permission must still be verified for the target repository. An AUR account or a GitLab login alone is not enough.
 
 Check the installed devtools version and command help before relying on options:
 
@@ -109,6 +109,19 @@ Before an authorized release:
 
 Do not run package database move/remove/update commands unless explicitly required, authorized, and reviewed for their exact impact.
 
+### Moving an AUR package into an official repository
+
+An AUR package does not become an official package merely because it builds successfully or has many votes. Promotion is a separate maintainer decision and requires an authorized Developer or Package Maintainer, a willingness to maintain the package, compliance with current Arch package guidelines, and use of the target repository's contribution/review process.
+
+Before a promotion is considered:
+- Confirm the package is not already present in an official repository and that no other maintainer is preparing the same package.
+- Review usefulness, upstream health, maintenance burden, security, architecture support, dependencies, and build/test evidence.
+- Ensure the package meets current official package-source licensing requirements, including the exact Arch 0BSD LICENSE and REUSE.toml.
+- Check the current Package Maintainer guidelines and target repository policy; AUR vote counts/popularity are only one part of the decision and do not create an entitlement to promotion.
+- Confirm the contributor has the appropriate staff role and target project permissions.
+
+Only after the package has been accepted into the official packaging workflow should the authorized maintainer create/clone its official Git packaging repository with pkgctl repo create/clone. Do not invent a universal promotion request command or automatically migrate an AUR Git repo into an official repository.
+
 ## 3. Retire an official package into the AUR
 
 If an official package is intentionally being removed from the official repositories but should remain available as a community-maintained package, current devtools provides:
@@ -188,6 +201,9 @@ Only claim continuous monitoring when a scheduled job, CI pipeline, or monitorin
 - [Arch build system](https://wiki.archlinux.org/title/Arch_Build_System)
 - [Arch package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
 - [Package maintainers](https://wiki.archlinux.org/title/Package_Maintainers)
+- [Package Maintainer guidelines](https://wiki.archlinux.org/title/Package_Maintainer_guidelines)
+- [Arch terminology](https://wiki.archlinux.org/title/Arch_terminology)
+- [DeveloperWiki: Staff Services](https://wiki.archlinux.org/title/DeveloperWiki:Staff_Services)
 - [Arch build system](https://wiki.archlinux.org/title/Arch_build_system)
 - [Building in a clean chroot](https://wiki.archlinux.org/title/DeveloperWiki:Building_in_a_clean_chroot)
 - [devtools(7)](https://man.archlinux.org/man/devtools.7)
