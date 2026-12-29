@@ -100,7 +100,7 @@ makepkg --nobuild
 makepkg --printsrcinfo > .SRCINFO
 ```
 
-These commands evaluate the reviewed PKGBUILD. `makepkg --syncdeps` is intentionally omitted because it can install missing dependencies on the host via pacman; use the approval-gated workflow in aur-build or prefer a clean chroot. Generate `.SRCINFO` only after reviewing the recipe and all referenced files.
+`makepkg --nobuild` still runs `prepare()`; it is not a metadata-only or side-effect-free inspection command. Review that function and all referenced files first. These commands evaluate the reviewed PKGBUILD. `makepkg --syncdeps` is intentionally omitted because it can install missing dependencies on the host via pacman; use the approval-gated workflow in aur-build or prefer a clean chroot. Generate `.SRCINFO` only after reviewing the recipe and all referenced files.
 
 Inspect the cloned revision and output of pkgver(). If pkgver() fails because tags or history are unavailable, fix the source checkout/version logic rather than hard-coding a guessed version.
 
