@@ -42,6 +42,7 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - Corrected the README build prerequisites to include `base-devel` for `makepkg` and `devtools` for `pkgctl`/clean chroots.
 - Documented that `paccache` is supplied by `pacman-contrib` and that `paccache -d` is a dry run.
 - Archive-level `namcap` is now ordered after safe first-contact inspection because its dependency rule invokes `ldd`; unknown/adversarial archives can use `namcap -e depends` for the initial pass.
+- Official repository role gates are repository-specific: Package Maintainer for `extra`, Developer for `core`; the `extra` promotion popularity/exception rules and `pkgrel +1` recommendation are documented in `arch-repository-maintenance/SKILL.md`.
 - Corrected a false statement about `makepkg --noprepare`: current makepkg supports it to skip `prepare()`. Clarified that `--nobuild` still runs `prepare()`.
 - Relevant primary sources and exact changes are recorded in the newest WORKLOG entry. Both push and PR Actions runs passed for commit `046af1aed2678366cfd855a70e8a250e173ef430` (52469519733 and 52469523420). Check CI for any newer branch head before relying on validation claims.
 
