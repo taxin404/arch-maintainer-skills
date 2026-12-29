@@ -68,3 +68,20 @@ This file records durable project decisions. Add new entries; do not silently re
 **Reason:** These operations alter public/shared resources and may require roles or credentials the agent does not possess.
 
 **Consequences:** Agents can research, prepare, review, and build locally, then stop at the publication gate.
+
+
+## 2026-12-29 — Distinguish native makepkg VCS handlers from manual VCS retrieval
+
+**Decision:** VCS skills list only the handlers supported natively by makepkg as native source types: Bazaar, Git, Subversion, Fossil, and Mercurial. Other systems such as CVS and Darcs require explicit manual retrieval in prepare().
+
+**Reason:** An AI agent must not invent unsupported source protocols and assume makepkg can retrieve them.
+
+**Consequences:** Manual VCS retrieval must declare its client dependency, pin a revision/tag or immutable source state, document verification, and avoid undeclared downloads in build/package stages.
+
+## 2026-12-29 — Treat official repository creation and retirement as privileged transitions
+
+**Decision:** pkgctl repo create and pkgctl aur drop-from-repo are explicit public lifecycle operations, not routine package commands.
+
+**Reason:** They create public GitLab projects, push to the AUR, disown an AUR package, or remove an official package. The operations require the correct maintainer roles and can affect public package availability.
+
+**Consequences:** Confirm role, target, and exact effects, then obtain explicit user authorization before execution. Never use force-push options as a generic conflict fix.
