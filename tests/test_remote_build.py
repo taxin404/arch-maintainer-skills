@@ -75,6 +75,9 @@ class RemoteBuildTemplateTests(unittest.TestCase):
         self.assertIn("namcap_errors=1", self.workflow)
         self.assertIn('if [[ "$namcap_errors" -ne 0 ]]', self.workflow)
         self.assertIn("Namcap reported one or more errors", self.workflow)
+        error_pattern = r"(^|[[:space:]])E:"
+        self.assertRegex("package E: missing license", error_pattern)
+        self.assertNotRegex("package W: optional cleanup", error_pattern)
 
     def test_template_preserves_logs_and_limits_artifact_retention(self) -> None:
         self.assertIn("build.log", self.workflow)
