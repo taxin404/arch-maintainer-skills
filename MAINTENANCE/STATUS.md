@@ -60,27 +60,20 @@ Longer details live in each skill's \`references/\` directory:
 
 ## Validation status
 
-- CI includes Agent Skills metadata/local-link validation, Python regression tests, shell syntax checks, installer behavior tests, and a Skills CLI copy/install smoke test using Node.js 22.20.
-- Push run 52473209322 and pull-request run 52473216074 both passed on commit `b811288cb6389352ffdb7d56bdd0be43ee728e93`, including the corrected Skills CLI smoke test. A subsequent continuity-file-only commit triggers fresh runs; verify those against the exact live branch head before promotion.
-- The CLI smoke test verifies Skills CLI installation to the documented directory layouts only. It does not launch Claude Code or OpenCode or prove their runtime skill discovery/behavior.
-- The local environment has no installed coding-agent clients, so actual skill discovery and invocation in OpenCode remain unverified.
-- The validator intentionally implements a constrained YAML/Markdown subset, not full YAML/CommonMark; renderer-specific heading fragment IDs are not validated.
-- An independent human Arch packager/Package Maintainer review of privileged official repository creation/promotion/retirement remains outstanding.
-- GitHub About description/topics are updated and verified through the GitHub API; the old `omarchy` topic is absent.
-- No Arch package was built, installed, runtime-tested, or published in this skills-authoring pass.
+- Current feature-branch head: `a2124566e1a1a069acfee6bd1f94f42e5f370811`.
+- Push run [52490214238](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52490214238) and pull-request run [52490219629](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52490219629) both passed on that exact head.
+- CI covers Agent Skills metadata/local links, Python regression tests (including remote-build template safety tests), shell syntax, installer behavior, and Skills CLI file-placement tests for Claude Code and OpenCode. It does not prove every target client loads the skills.
+- Actual OpenCode discovery/invocation was tested separately: `arch-maintainer` loaded from the OpenCode `.agents/skills/` directory and routed a planning-only AUR review to the expected specialist skills. This does not establish package-build correctness.
+- Separate real-package mirror run [52488567547](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52488567547) retrieved and verified the bclone Git source, completed Go compilation, and created `bclone 1.76.2-1`. The archive audit then failed because the workflow passed `namcap -e depends`, which the installed Namcap 3.6.0 environment rejected with `Rule 'depends' does not exist`. The success-only package artifact was therefore not uploaded or inspected.
+- The template in this branch now forwards the container script on stdin, installs Git before VCS source retrieval, and runs Namcap with the installed version's default package rules. Regression tests cover those exact behaviors; both repository CI events pass on the current head.
+- Independent human review of privileged official-repository creation/promotion/retirement remains outstanding.
+- No package was installed, runtime-tested, signed, or published as part of this skills-authoring pass. The separate mirror build is container-build evidence only, not a devtools clean-chroot build.
 
 ## Next actions
 
-1. Verify push and pull-request CI against the exact latest branch head, including the new remote-build template safety tests.
-2. Run the template end-to-end from a separate GitHub repository/mirror containing a real package recipe and inspect its logs and artifacts; repository CI only tests the template's safety markers.
-3. Complete actual skill discovery/invocation in OpenCode.
-4. Obtain independent review of pkgctl repository creation, AUR-to-official promotion, and official-to-AUR retirement.
-5. Only after the external gates and PR review are satisfied, decide whether to merge and publish a tagged collection release.
-
-1. Verify push and pull-request CI against the exact latest branch head after this continuity update, including the CLI smoke test.
-2. Obtain actual skill discovery/invocation evidence from OpenCode, the owner's active client.
-3. Obtain independent review of pkgctl repository creation, AUR-to-official promotion, and official-to-AUR retirement.
-4. Only after the external gates and PR review are satisfied, decide whether to merge and publish a tagged collection release.
+1. Apply the corrected template to the separate bclone test mirror, rerun the workflow, and inspect the package archive plus audit/environment artifacts.
+2. Obtain an independent Arch packager/Package Maintainer review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`.
+3. Keep PR #1 in draft until those remaining gates and the owner's final review are satisfied.
 
 ## Safety and publication
 

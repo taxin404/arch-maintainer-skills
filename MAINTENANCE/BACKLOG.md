@@ -18,15 +18,14 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 - [x] Add an evidence-backed monitoring process without claiming a monitor is running.
   - Evidence: MAINTENANCE/MONITORING.md defines manual source review and package review cadence, evidence capture, and the boundary between manual review and real automation. No scheduler or package monitor is configured.
 - [x] Verify GitHub Actions for the implemented workflow, including the Skills CLI smoke test.
-  - Evidence: push run 52473209322 and pull-request run 52473216074 both completed successfully for commit `b811288cb6389352ffdb7d56bdd0be43ee728e93`. The final continuity-only commit created after this recorded run must also be checked on its exact head before promotion.
+  - Evidence: push run 52490214238 and pull-request run 52490219629 both completed successfully for the exact current head `a2124566e1a1a069acfee6bd1f94f42e5f370811`.
 - [x] Add and pass a Skills CLI installation smoke test for Claude Code and OpenCode directory layouts.
   - Evidence: `.github/workflows/validate.yml` runs Skills CLI on Node.js 22.20, targets Claude Code/OpenCode, and checks copied skill frontmatter plus a bundled reference. Push run 52473209322 and PR run 52473216074 passed this test on `b811288cb6389352ffdb7d56bdd0be43ee728e93`. This verifies CLI file placement only, not that either actual client loads or follows the skill.
 
 ## P1 — Cross-agent portability and public workflow assurance
 
-- [ ] Verify actual skill loading and invocation in OpenCode, the owner's active AI client.
-  - Completed portion: GitHub Actions smoke test uses Skills CLI on Node.js 22.20 and copies skills to Claude Code `.claude/skills/` and OpenCode `.agents/skills/`; it validates the installed files and one bundled reference.
-  - Remaining blocker: no Claude Code or OpenCode client is installed in this environment, so actual client discovery, prompt invocation, and behavior remain unverified.
+- [x] Verify actual skill loading and invocation in OpenCode, the owner's active AI client.
+  - Evidence: the skill was loaded from the OpenCode `.agents/skills/arch-maintainer` directory. A planning-only AUR PKGBUILD review correctly routed to the expected specialists. This validates the tested OpenCode installation and routing scenario, not every model behavior or client.
 - [x] Add package-level maintenance record template and handoff instructions.
   - Evidence: arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md and arch-maintainer/SKILL.md.
 - [x] Define repository-level continuity rules and a provider-neutral bootstrap prompt.
@@ -46,7 +45,8 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 - [ ] Complete low-resource/remote-build support with an end-to-end run.
   - Implementation added: local-vs-remote build selection guidance, a trusted remote Arch host route, an optional GitHub Actions Arch-container template, artifact-evidence requirements, security boundaries, and regression tests.
-  - Acceptance: repository CI passes the new template safety tests; a maintainer successfully runs the template from a separate GitHub package mirror and inspects the generated artifacts. The latter is a separate real-package workflow test and is not claimed complete by repository CI.
+  - Partial evidence: separate mirror run 52488567547 fetched and checksum-verified the bclone Git source, completed compilation, and created `bclone 1.76.2-1`. It failed afterward at the legacy `namcap -e depends` invocation, so the archive artifact was not uploaded or inspected. The PR template and regression tests now use stdin forwarding, install Git, and invoke Namcap's configured default archive rules. The corrected template still needs a new mirror run and artifact inspection before this item is complete.
+  - Acceptance: repository CI passes the template safety tests; a fresh run from the separate GitHub package mirror succeeds through archive audit and artifact upload; the package archive, audit report, and environment record are inspected.
 - [ ] Expand the real-client compatibility matrix as additional clients are tested.
 - [ ] Add concrete package monitoring adapters only when a scheduler/source API is available, tested, and explicitly configured.
 - [ ] Add provider-specific adapters only when a real client requirement is demonstrated; keep the core skills provider-neutral.

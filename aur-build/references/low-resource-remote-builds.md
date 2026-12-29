@@ -61,7 +61,7 @@ Important limitations:
 
 - The AUR Git host does not run GitHub Actions. A package stored only on aur.archlinux.org needs a separate GitHub mirror or another repository containing the same reviewed PKGBUILD and related files.
 - Copy the template into that repository as .github/workflows/arch-package-build.yml, review it, and enable Actions. It targets x86_64 using a GitHub-hosted Ubuntu runner and the official archlinux:base-devel container image.
-- The job updates the Arch container, checks PKGBUILD syntax, runs namcap on the recipe, compares generated .SRCINFO with the committed file, verifies sources, and runs makepkg. It uploads package archives, build logs, environment information, and static archive reports as workflow artifacts.
+- The job updates the Arch container, installs Git for makepkg's Git VCS source handler, checks PKGBUILD syntax, runs namcap on the recipe and built archive using the installed version's configured rules, compares generated .SRCINFO with the committed file, verifies sources, and runs makepkg. It uploads package archives, build logs, environment information, and static archive reports as workflow artifacts.
 - This is an isolated Arch Linux container build, not a devtools clean-chroot build. Do not report it as a clean chroot.
 - The workflow never pushes to the AUR, does not install the package on the runner, sign packages, publish packages, or modify Git refs.
 - The runner and container have finite time, RAM, and disk. Very large packages may exceed them. Check current GitHub runner specifications and service limits before relying on a particular capacity.
@@ -86,7 +86,7 @@ A successful remote job is build evidence only. Before using its result:
 2. Download artifacts from that same successful run. Do not use artifacts from another branch or older run.
 3. Record a SHA-256 digest for each downloaded archive and preserve the build log/environment report.
 4. Inspect package metadata and archive paths as an unprivileged user. Review permissions, symlinks, dependencies, and file placement.
-5. Run appropriate namcap checks. Its depends rule may invoke ldd; follow the audit playbook and statically inspect unknown ELF files before running that rule.
+5. Run namcap on the PKGBUILD and built archive using rules supported by the installed version. Do not assume a legacy rule name is available in every version. Dependency analysis may invoke ldd on packaged ELF files; statically inspect unknown ELF files in isolation before enabling or running that analysis.
 6. Perform functional tests in a disposable Arch environment when required. CI build success does not prove installation, runtime behavior, upgrade/removal behavior, security, or reproducibility.
 7. Rebuild if the package recipe or relevant source input changes.
 

@@ -539,3 +539,24 @@ Append new entries at the top. Keep previous entries intact. Each entry should d
 - Continue factual review of every skill and reference.
 
 **Next concrete action:** Finish the continuity files and package maintenance template, then update the public-facing project documentation.
+
+
+## 2026-12-29 — Fix remote Arch build template after real-package run
+
+**Changes made on `feat/aur-skills-v2-overhaul`:**
+- Forwarded the embedded build script to Docker with `docker run --rm -i`; without `-i`, the container could exit without executing the stdin script.
+- Added Git to the Arch container's package installation and environment record so makepkg can retrieve Git VCS sources.
+- Replaced the unsupported `namcap -e depends` invocation with `namcap "$package"`, using the installed Namcap version's configured default archive rules.
+- Expanded `tests/test_remote_build.py` to assert stdin forwarding, Git installation/version recording, and the supported archive-audit command.
+- Updated the remote-build guide to avoid assuming that a legacy Namcap rule name is available in every version.
+
+**Validation evidence:**
+- The separate bclone mirror run 52488567547 retrieved the Git source and passed the declared SHA-256 validation.
+- The same run completed Go compilation, package(), makepkg archive creation, and produced `bclone 1.76.2-1`.
+- The run failed only after packaging, when Namcap 3.6.0 rejected `-e depends` with `Rule 'depends' does not exist`. Because the audit step failed, the success-only archive artifact was not uploaded or inspected.
+- Push run 52490214238 and PR run 52490219629 both passed for feature head `a2124566e1a1a069acfee6bd1f94f42e5f370811`, including the updated remote-build regression tests.
+
+**Remaining gates:**
+- Apply the corrected PR template to the separate bclone mirror, run it again, and inspect the uploaded package, audit, and environment artifacts.
+- Obtain the independent Arch packager/Package Maintainer review of privileged official repository workflows. Internal review and CI are not substitutes for that external review.
+- PR #1 remains a draft; `main` has not been changed, and no release or package publication has occurred.

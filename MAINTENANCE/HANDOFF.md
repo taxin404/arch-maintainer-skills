@@ -53,31 +53,33 @@ The continuity updates and workflow test fix advance the branch. Always query th
 - Both push and pull-request Actions must complete successfully for the exact same current head.
 - The workflow checks skill metadata/local links, Python tests, shell syntax, installer behavior, and Skills CLI copied-file smoke tests for Claude Code/OpenCode paths.
 
+## Latest validation and remaining gates
+
+- Current feature head: `a2124566e1a1a069acfee6bd1f94f42e5f370811`.
+- Push run 52490214238 and pull-request run 52490219629 both passed on that exact SHA.
+- OpenCode runtime discovery was exercised: `arch-maintainer` loaded from `.agents/skills/` and routed a planning-only AUR review to the expected specialists.
+- The separate bclone mirror run 52488567547 passed source retrieval/checksum verification, compilation, and package creation for `bclone 1.76.2-1`, but failed at the old `namcap -e depends` command before archive-artifact upload.
+- The PR template now includes Docker stdin forwarding, installs Git, and uses `namcap "$package"`. The regression tests passed on the current feature head. The corrected template still needs a fresh real-package mirror run and artifact inspection.
+
 ## Remaining external gates
 
-1. **Actual OpenCode runtime loading:** install the skills into OpenCode and record a successful discovery/invocation of `arch-maintainer` and a relevant specialist. The CLI smoke test only verifies installation layout.
-2. **Independent Arch reviewer:** obtain review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`, including roles, permissions, public side effects, disown semantics, and force-push risk.
-3. **Remote-build end-to-end check:** repository CI can validate the template's safety properties but does not run a real package build. Copy the template into a separate GitHub repository/mirror containing a reviewed real PKGBUILD, run it, and inspect the artifacts.
+1. **Remote-build artifact confirmation:** apply the corrected template to the bclone mirror, rerun it, and inspect the package archive, audit report, and environment record.
+2. **Independent Arch reviewer:** obtain an independent review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`, including roles, permissions, public side effects, disown semantics, and force-push risk.
 
 ## Validation limits
 
-- CI covers metadata/local links, Python regression tests, shell syntax, installer behavior, and CLI file-copy layouts after final pass.
+- Repository CI validates metadata/local links, Python tests, shell syntax, installer behavior, and Skills CLI file placement. It does not itself build Arch packages.
+- The separate mirror test was a disposable Arch container build, not a devtools clean-chroot build.
+- The bclone package was built but was not installed or runtime-tested, and its archive audit artifact has not yet been inspected.
+- OpenCode behavior was tested only for the recorded discovery/routing scenario; Claude Code runtime loading remains unverified.
 - The validator intentionally supports a constrained YAML/Markdown subset, not the full YAML or CommonMark specifications.
-- No real Arch package was built, installed, runtime-tested, or published during this skills-authoring work.
-- No AUR package, official Arch repository, custom repository, Git tag, or GitHub release was changed.
 - No automated monitoring is configured.
 
 ## Next exact actions
 
-1. Query the live feature branch head and verify push plus pull-request CI on that exact SHA, including the remote-build template tests.
-2. Exercise the GitHub Actions template from a separate GitHub package mirror and inspect the build logs and package artifact; this end-to-end test is not performed by the skills repository CI.
-3. Complete OpenCode runtime skill discovery/invocation and obtain the independent Arch packager review.
-4. Keep PR #1 draft until external gates and owner review are satisfied.
-
-1. Query live branch and PR state; confirm push and pull-request Actions both pass on that exact head.
-2. Update PR description with final CI run IDs and the scope of the CLI smoke test. Keep PR draft until external gates and owner review are satisfied.
-3. Complete actual client runtime loading and independent Arch maintainer review.
-4. Only after those gates, review PR #1 and request owner authorization for merge/release.
+1. Complete the corrected bclone mirror run and inspect the resulting artifacts.
+2. Obtain the independent Arch packager review.
+3. Keep PR #1 draft until those gates are complete; then re-check exact-head CI and request final owner authorization before any merge.
 
 ## Safety
 
