@@ -7,7 +7,7 @@ This repository is an agent-independent Arch Linux package-maintenance toolkit. 
 At the beginning of a task in this repository:
 
 1. Read README.md and this file.
-2. Read MAINTENANCE/STATUS.md, MAINTENANCE/DECISIONS.md, and MAINTENANCE/BACKLOG.md.
+2. Read MAINTENANCE/NEW-AGENT-PROMPT.md when entering from another provider/session; then read MAINTENANCE/STATUS.md, MAINTENANCE/DECISIONS.md, and MAINTENANCE/BACKLOG.md.
 3. Read the newest entries in MAINTENANCE/WORKLOG.md and the current MAINTENANCE/HANDOFF.md.
 4. Read the relevant skill(s), beginning with arch-maintainer/SKILL.md for broad package-maintenance work.
 5. Inspect the current Git branch, remote, working-tree status, recent commits, and the exact files involved.
