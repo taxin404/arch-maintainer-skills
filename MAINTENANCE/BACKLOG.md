@@ -12,8 +12,8 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Acceptance: required workflow checks are completed and successful, or failures are documented and fixed.
 - [ ] Audit every SKILL.md and reference for command correctness, obsolete policy, unsafe advice, conflicting instructions, and broken local links.
   - Acceptance: all findings are resolved or explicitly documented with severity and evidence.
-- [ ] Review every build-system recipe against current Arch specialist package guidelines.
-  - Acceptance: recipe examples are accurate, clearly conditional, and do not imply universal correctness.
+- [x] Review the build-system examples in aur-pkgbuild/references/build-systems.md against current Arch specialist package guidelines.
+  - Evidence: Autotools, CMake, Meson, PEP 517 Python, Go, Rust, Node.js/npm, and Java examples were reviewed and their limitations documented. The guide explicitly routes specialized package classes to a separate decision guide.
 - [x] Review official repository and custom repository instructions against current devtools/pacman documentation.
   - Evidence: current devtools(7), pkgctl(1), pkgctl-repo(1), pkgctl-repo-clone(1), pkgctl-build(1), pkgctl-release(1), pkgctl-version-check(1), and repo-add(8) documentation was consulted. Recheck version-sensitive options before execution.
 
@@ -36,10 +36,14 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 - [x] Enforce Agent Skills metadata string types, including rejection of unquoted null/boolean/numeric values and invalid empty metadata mappings.
   - Evidence: scripts/validate-skills.py and tests/test_validator.py; GitHub Actions passed for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea.
+- [x] Add a specialized package decision guide for high-risk/commonly mishandled package types.
+  - Evidence: aur-pkgbuild/references/specialized-packages.md covers Electron, modern .NET vs Mono, DKMS, precompiled kernel modules, fonts, web apps, non-free software, and security-sensitive packages; linked from core packaging skills.
 - [ ] Improve validator coverage for broader Markdown link forms without pretending to implement all YAML/Markdown.
-- [ ] Add test fixtures for path traversal, symlink escapes, reference-style Markdown links, anchors, malformed frontmatter, and metadata types.
-- [ ] Verify installer behavior and CLI syntax against current official Skills CLI documentation.
+- [ ] Add test fixtures for symlink escapes, reference-style Markdown links, anchors, nested-parenthesis inline links, and malformed frontmatter. Existing tests already cover simple path traversal and metadata scalar types.
+- [x] Verify Skills CLI command syntax and Node.js prerequisite against the current official CLI documentation.
+  - Evidence: README.md records --all, --skill, -g/--global, list/update commands, and Node.js >=22.20; this verifies documented syntax, not installation in every agent client.
 - [ ] Review skill boundaries and progressive disclosure to avoid duplicated or conflicting rules.
+- [ ] Finish the complete factual/security audit of AUR maintenance, pacman, AUR helpers, source research, VCS, troubleshooting, quality, and installer guidance; the recent changes are targeted corrections, not a full line-by-line approval.
 - [ ] Add a release checklist for publishing new versions of this skills collection.
 
 ## Deferred
