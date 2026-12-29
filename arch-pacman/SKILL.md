@@ -25,8 +25,6 @@ sudo pacman -Syu
 # Install package while performing a full upgrade
 sudo pacman -Syu package-name
 
-# Reinstall a package while completing a full system upgrade
-sudo pacman -Syu package-name
 
 # Install a local package archive (only after the system is fully upgraded)
 sudo pacman -U ./package.pkg.tar.zst
