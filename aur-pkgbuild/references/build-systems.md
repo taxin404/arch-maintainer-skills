@@ -10,7 +10,8 @@ These are informed starting points, not universal recipes. Inspect upstream buil
 - Preserve makepkg's compiler/linker flags. Build systems can override them, so inspect generated build commands.
 - Ensure every dependency needed for an offline build is included in the source/cache preparation workflow.
 - Do not access the user's home directory, system configuration, or host package files as build inputs.
-- Do not download software in package(). Network fetching belongs in source retrieval or a clearly controlled prepare() workflow.
+- Do not fetch arbitrary source archives or run undocumented download commands in package(). Acquire declared sources through makepkg and use prepare() to stage explicitly pinned inputs.
+- Some language-specific Arch workflows, notably npm packaging, document package-manager installation steps. Treat these as exceptions: inspect their exact inputs, lockfiles, cache behavior, lifecycle scripts, and network access.
 - Run tests only when they are supported and meaningful. If tests are skipped, state why.
 
 ## Autotools
@@ -55,7 +56,8 @@ package() {
 ~~~
 
 - CMake's default build type is None, but projects may set their own Release flags. Explicitly setting None can avoid unwanted defaults, but inspect the project's CMake files and resulting compile commands. Some projects intentionally set required Release flags.
-- Review FetchContent and custom ExternalProject declarations. Make all sources explicit and ensure the build does not download untracked content.
+- The check() example only works when upstream registers tests using enable_testing() and/or add_test(). Inspect the project before adding it.
+- Review FetchContent and ExternalProject declarations. Prefer adding each required source archive to the PKGBUILD source array with a verified checksum. Point CMake at staged sources with the appropriate FETCHCONTENT_SOURCE_DIR_<NAME> option, or use FETCHCONTENT_FULLY_DISCONNECTED=ON after all dependencies are staged. Do not allow undeclared configure/build-time downloads.
 - Choose the generator/build tool deliberately and declare it in makedepends.
 
 ## Meson
@@ -64,7 +66,7 @@ Preferred Arch-oriented wrapper:
 
 ~~~
 build() {
-  arch-meson build "$pkgname-$pkgver"
+  arch-meson "$pkgname-$pkgver" build
   meson compile -C build
 }
 
@@ -73,13 +75,21 @@ check() {
 }
 
 package() {
-  DESTDIR="$pkgdir" meson install -C build
+  meson install -C build --destdir "$pkgdir"
 }
 ~~~
 
 If using Meson directly, pass --prefix=/usr and normally --buildtype=plain. arch-meson is a wrapper included with Meson that applies Arch-oriented options. Prefer meson setup explicitly over the ambiguous bare meson invocation.
 
-If upstream uses downloadable Meson subprojects, inspect them and fetch all needed content during preparation using a controlled workflow. Do not bundle subprojects that should be provided by system libraries.
+If upstream uses downloadable Meson subprojects, inspect the wrap definitions and fetch only the required subprojects in prepare(), for example:
+
+~~~
+prepare() {
+  meson subprojects download --sourcedir="$srcdir/$pkgname-$pkgver"
+}
+~~~
+
+This is only needed when the project actually uses downloadable subprojects. Do not bundle a subproject that should be provided by a system library.
 
 ## Python (PEP 517)
 
@@ -130,43 +140,83 @@ build() {
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
   go build -o "$pkgname" ./cmd/example
 }
+
+check() {
+  cd "$pkgname-$pkgver"
+  go test -mod=readonly ./...
+}
 ~~~
 
-Adapt the command path to upstream's actual main package. Projects without Go modules may need a go.mod generated during prepare(), but running go mod init/tidy can resolve changing dependencies and harm reproducibility; prefer fixing that upstream or document the compromise. If vendor/modules.txt exists and is current, -mod=vendor may be appropriate.
+Adapt the command path to upstream's actual main package and adapt the test command to the project's test layout. The sample check() assumes tests can run with dependencies fetched in prepare(). Projects without Go modules may need a go.mod generated during prepare(), but running go mod init/tidy can resolve changing dependencies and harm reproducibility; prefer fixing that upstream or document the compromise. If vendor/modules.txt exists and is current, -mod=vendor may be appropriate.
 
 ## Rust / Cargo
 
 ~~~
+The following is a starting point for a stable-toolchain project with a valid Cargo.lock and a single executable whose package name matches its binary name. Adapt package() for libraries, multiple binaries, assets, and other installable files.
+
+~~~
 prepare() {
-  cd "$pkgname-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
-  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+  cd "$srcdir/$pkgname-$pkgver"
+  if [[ ! -f rust-toolchain && ! -f rust-toolchain.toml ]]; then
+    export RUSTUP_TOOLCHAIN=stable
+  fi
+  local host_triple
+  host_triple="$(rustc -vV | sed -n 's/^host: //p')"
+  [[ -n "$host_triple" ]] || return 1
+  cargo fetch --locked --target "$host_triple"
 }
 
 build() {
-  cd "$pkgname-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
+  cd "$srcdir/$pkgname-$pkgver"
+  if [[ ! -f rust-toolchain && ! -f rust-toolchain.toml ]]; then
+    export RUSTUP_TOOLCHAIN=stable
+  fi
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  cargo test --frozen
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  install -Dm0755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
 }
 ~~~
 
 - The target triple in cargo fetch must match the build host/target; the example derives the host triple from the installed rustc. Cross-compilation requires the intended target triple instead.
-- Follow upstream's rust-toolchain or rust-toolchain.toml if it specifies a toolchain; do not force stable when nightly is required.
-- --locked preserves Cargo.lock; --frozen additionally prevents network access during later cargo commands.
+- Cargo.lock must exist and be consistent with Cargo.toml for --locked/--frozen. Do not invent or silently regenerate a lockfile for a release package.
+- The conditional RUSTUP_TOOLCHAIN assignment avoids overriding an upstream rust-toolchain or rust-toolchain.toml file. If upstream requires nightly and has no toolchain file, set RUSTUP_TOOLCHAIN=nightly deliberately.
+- The target triple in cargo fetch must match the build host/target; the example derives the host triple from the active rustc. Cross-compilation requires the intended target triple instead.
+- --locked prevents Cargo.lock changes. --frozen additionally prevents network access during later Cargo commands, using the cache populated in prepare().
 - Use --all-features only if that is the intended package configuration. Feature selection changes dependencies and resulting behavior.
 - Cargo fetch should be in prepare() so later phases can run offline.
 
 ## Node.js
 
-Arch's Node.js guideline recommends:
+Arch's Node.js package guideline documents these common conventions:
 - Prefix library packages with nodejs-; standalone applications generally use the application name.
-- Prefer a versioned upstream or npm registry tarball source. For an unscoped package, the registry pattern is https://registry.npmjs.org/NAME/-/NAME-VERSION.tgz; use npm view NAME@VERSION dist.tarball for more complex/scoped packages.
+- Prefer a versioned upstream or npm registry tarball source. For an unscoped package, the registry pattern is https://registry.npmjs.org/NAME/-/NAME-VERSION.tgz; use npm view NAME@VERSION dist.tarball for complex/scoped packages.
 - Declare npm in makedepends if it is used.
-- Use noextract for an npm tarball when it should be handled directly by npm.
-- Keep npm cache under $srcdir rather than polluting a user's home cache.
+- Use noextract for an npm tarball when npm should process the archive directly.
+- Keep npm's cache under $srcdir rather than polluting a user's $HOME cache.
 
-Inspect package.json scripts, lockfiles, native addons, bundled dependencies, and runtime behavior. npm can fetch transitive dependencies when processing a tarball; make those dependencies and network behavior explicit, keep the build reproducible where possible, and do not let package() unexpectedly resolve mutable dependencies from the network. Use a controlled, lockfile-respecting workflow and verify the output paths after npm's global-prefix install. Do not blindly run third-party lifecycle scripts.
+A simple registry-tarball install follows this documented shape (use the exact source filename from the PKGBUILD):
+
+~~~
+makedepends=('npm')
+noextract=("$_pkgname-$pkgver.tgz")
+
+package() {
+  npm install -g --prefix "$pkgdir/usr" "$srcdir/$_pkgname-$pkgver.tgz"
+}
+~~~
+
+This is not a complete template for every Node project. npm may resolve and fetch transitive dependencies while processing a tarball. For packages with a dependency tree or project-specific build step, inspect package.json, package-lock.json/npm-shrinkwrap.json, npm scripts, native addons, and lifecycle scripts. The Arch guideline documents using npm install --cache "$srcdir/npm-cache" when a project workflow needs to populate npm's cache and then running its packager script. This cache location prevents writes to the maintainer's home directory; by itself it does not prove dependencies are pinned or later steps are offline. Confirm the precise behavior and stage every required input before building.
+
+After packaging, inspect files for references to $srcdir or $pkgdir and inappropriate npm install metadata. Do not blindly delete underscore-prefixed JSON fields: review output and use narrowly targeted cleanup only when a field is confirmed to be build-time metadata. Never execute third-party lifecycle scripts without reviewing what they do.
 
 ## Java
 
