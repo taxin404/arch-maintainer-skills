@@ -1,3 +1,28 @@
+## 2026-12-29 — Fix remote-build workflow template after post-merge review
+
+**Changes made:**
+- Confirmed PR #1 was merged into `main` as `3412de18cb43d9256a84cfa522b6a6c82b5e71be`.
+- Corrected the invalid `${${ ... }}` GitHub Actions expressions in concurrency and artifact names.
+- Removed path filters from push and pull-request triggers so changes to local sources and helper files such as `.service`, `.sh`, and `.desktop` files are not missed.
+- Added explicit detection of Namcap `E:` findings. The audit output is still retained; warnings remain non-fatal.
+- Added regression tests for valid GitHub expression syntax, all-change workflow triggers, and Namcap error detection.
+- Updated STATUS and HANDOFF to reflect the actual merged state. Kept the independent Arch review explicitly open because no independent review was recorded before PR #1 merged.
+- Added bounded agent-behavior evaluations to the backlog.
+
+**Evidence and validation:**
+- The post-merge review identified malformed GitHub expression syntax in all three locations: concurrency group, package artifact name, and log artifact name.
+- Current follow-up branch: `fix/remote-build-template-and-status`.
+- Repository CI has not yet been confirmed for the completed follow-up branch; do not mark the changes validated until both push and pull-request runs pass on the exact final head.
+- The independent Arch packager/Package Maintainer review remains outstanding. The owner explicitly authorized PR #1 to merge before that review; this does not count as independent review completion.
+- No AUR package or official/custom package repository was changed.
+
+**Next actions:**
+- Review the complete follow-up diff, open a focused PR, and verify exact-head CI.
+- Obtain the independent Arch review before privileged official-repository procedures are used operationally.
+- Add the small agent-behavior evaluation suite from BACKLOG.md as a separate improvement.
+
+---
+
 ## 2026-12-29 — Pass corrected real-package remote-build workflow
 
 **Changes made:**
