@@ -55,7 +55,13 @@ Regression tests were added for valid expression syntax, unfiltered triggers, an
 - Push: [52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807).
 - Pull request: [52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984).
 - Validation covered 13 skills and local links across 37 Markdown files, all 36 Python tests, shell syntax, installer behavior, and Skills CLI file-placement smoke tests for Claude Code and OpenCode.
-A fresh end-to-end run of the corrected template against the real bclone mirror is currently running: [52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970). Do not mark that package run passed until the build, archive audit, and artifact uploads complete.
+The corrected template was also applied to the separate bclone mirror and passed an end-to-end real-package run:
+- Run [52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970) completed source verification, compilation, package archive creation/inspection, Namcap audit, and both artifact uploads.
+- The package artifact contains `bclone-1.76.2-1-x86_64.pkg.tar.zst`, its file listing, package metadata, `package-audit.txt`, and the environment record. [Package/audit artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132689262); [build logs](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132664235).
+- Namcap reported four warnings (FULL RELRO, PIE, empty debug directory, and possibly unnecessary `glibc` dependency) and no `E:` findings. Makepkg also emitted a `$srcdir` reference warning and a libfakeroot message, but completed package creation.
+- This was a disposable `archlinux:base-devel` container build on x86_64, not a `devtools` clean-chroot build. aarch64/armv7h were not tested; the package was not installed or runtime-tested.
+
+The latest continuity-updated PR #2 head `c6d08a718d7fb93dace566af58019f0822a69fb0` passed both repository CI events: [push 52495665044](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495665044) and [PR 52495672378](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495672378).
 
 ## Remaining work
 

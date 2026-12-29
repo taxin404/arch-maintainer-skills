@@ -1,3 +1,22 @@
+## 2026-12-29 — Verify corrected remote-build template with a real package
+
+**Validation and evidence:**
+- Applied the corrected template to the separate `taxin404/bclone-remote-build-test` mirror; workflow run [52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970) completed successfully.
+- The job passed source verification, Go compilation, package archive creation/inspection, Namcap audit, package/audit artifact upload, and build-log/environment artifact upload.
+- Inspected the package/audit artifact [18132689262](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132689262): it contains `bclone-1.76.2-1-x86_64.pkg.tar.zst`, the archive contents listing, package metadata, Namcap output, and build environment.
+- Inspected the logs artifact [18132664235](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132664235): it contains `build.log` and the environment record.
+- Namcap reported four warnings (missing FULL RELRO, missing PIE, empty debug directory, and possibly unnecessary `glibc` dependency) and no `E:` findings. The new Namcap error gate therefore accepted the warning-only report.
+- Makepkg emitted a warning about a `$srcdir` reference and printed a libfakeroot message, but finished creating the package archive. These warnings are retained for follow-up, not represented as clean output.
+- This was a disposable `archlinux:base-devel` container build on x86_64, not a devtools clean-chroot build. aarch64/armv7h were not tested. The package was not installed or runtime-tested.
+- The latest continuity-updated PR #2 head `c6d08a718d7fb93dace566af58019f0822a69fb0` passed both repository CI events: [push 52495665044](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495665044) and [PR 52495672378](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495672378).
+
+**Next actions:**
+- Keep PR #2 in draft until the owner reviews it and explicitly authorizes merging.
+- Obtain the independent Arch packager/Package Maintainer review before any privileged official-repository procedure is used operationally.
+- Add the bounded agent-behavior evaluation suite from BACKLOG.md as a separate follow-up.
+
+---
+
 ## 2026-12-29 — Fix remote-build workflow template after post-merge review
 
 **Changes made:**

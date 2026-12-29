@@ -41,7 +41,10 @@ Files changed so far:
 
 - Follow-up template/test commit `16dcd475cab6ba979bb29ebdc9d095ef566dc185` passed both push and pull-request CI events: [push 52495035807](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495035807) and [PR 52495040984](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495040984).
 - The suite validated 13 skills and local links across 37 Markdown files, all 36 Python tests, shell syntax, installer behavior, and Skills CLI placement checks.
-- A fresh run applying the corrected template to the bclone test mirror is in progress: https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970. Do not call it successful until build, archive audit, and artifact upload finish.
+- The corrected template passed an end-to-end real-package run in the bclone test mirror: [run 52495209970](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970). Build, archive inspection, Namcap audit, and both artifact uploads succeeded.
+- Inspected [package/audit artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132689262) and [logs artifact](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52495209970/artifacts/18132664235). Four Namcap warnings, no E findings; makepkg logged a `$srcdir` warning and a libfakeroot message but created the archive.
+- The test used a disposable Arch container on x86_64, not a devtools clean-chroot build. aarch64/armv7h were not tested; the package was not installed or runtime-tested.
+- The continuity-updated PR #2 head `c6d08a718d7fb93dace566af58019f0822a69fb0` passed both CI events: [push 52495665044](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495665044) and [PR 52495672378](https://github.com/taxin404/arch-maintainer-skills/actions/runs/52495672378).
 
 ## Prior validation evidence
 
@@ -61,7 +64,6 @@ Files changed so far:
 
 ## Next exact actions
 
-1. Verify bclone mirror run 52495209970; inspect the audit and artifact uploads if it succeeds.
-2. Review PR #2 and re-check its live CI state after the continuity-only update.
-3. Obtain the independent Arch review before the privileged procedures are used operationally.
-4. Later, add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.
+1. Review PR #2 and get a fresh owner decision before merging; it remains a draft.
+2. Obtain the independent Arch review before the privileged procedures are used operationally.
+3. Later, add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.
