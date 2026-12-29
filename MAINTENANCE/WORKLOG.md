@@ -2,6 +2,24 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Document the devtools build prerequisite
+
+**Changes made:**
+- Added an Arch Linux build-tools section to README.md with the installation command `sudo pacman -Syu devtools`.
+- Clarified that `devtools` provides `pkgctl` and clean-chroot build utilities, and is optional for installing/reading the skills or doing simpler direct `makepkg` workflows.
+
+**Sources checked:**
+- Current `devtools(7)` documentation describes the package as the Arch Linux developer toolset and lists `pkgctl` and clean-chroot tools.
+- Current `pkgctl(1)` documentation identifies `pkgctl` as the unified frontend for devtools.
+
+**Validation:**
+- Existing parent commit `40e7ac4a6ea863519e3986f273ae34bab7e6900b` passed GitHub Actions runs 52466335119 (push) and 52466337353 (pull request).
+- This is a documentation-only change. The repository validator and test suite have not yet been rerun against the resulting commit; verify the new commit's Actions run before claiming it passed.
+- No package was built, installed, or published.
+
+**Next action:** Verify CI for the final documentation commit, then continue the open content/security audit.
+
+
 ## 2026-12-29 — Verify current baseline and synchronize PR/handoff
 
 **Changes made:**
