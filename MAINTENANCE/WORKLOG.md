@@ -2,6 +2,27 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Correct archive audit ordering around namcap and ldd
+
+**Changes made:**
+- Reordered `aur-quality/SKILL.md` so a built archive is listed and its metadata inspected before archive-level namcap dependency analysis.
+- Added a specific warning that namcap's `depends` rule runs `ldd` on executables. Arch's ldd manual warns that unusual ELF interpreters can cause code execution.
+- Added a safe initial-analysis option, `namcap -e depends`, for unknown archives; full dependency analysis must wait until static ELF review or run in a disposable isolated environment.
+- Reworked the audit playbook to extract into a fresh temporary directory using bsdtar's default path protections, inspect file types and ELF program interpreters with readelf, and only then run archive-level namcap.
+- Updated the AUR workflow router so it no longer implies running archive namcap before first-contact archive inspection.
+
+**Primary sources checked:**
+- https://man.archlinux.org/man/namcap/namcap.1
+- https://man.archlinux.org/man/ldd.1
+- https://wiki.archlinux.org/title/Creating_packages
+
+**Validation:**
+- Documentation corrections are based on current namcap, ldd, and Arch package-building documentation. CI has not yet been run for these latest edits.
+- No package archive was executed or installed.
+
+**Next action:** Verify repository CI for the final branch commit and continue the remaining consistency audit.
+
+
 ## 2026-12-29 — Finish small pacman and AUR SSH usability corrections
 
 **Changes made:**
