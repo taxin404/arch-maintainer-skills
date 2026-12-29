@@ -62,7 +62,7 @@ Use [aur-build](../aur-build/SKILL.md). Review makepkg configuration, verify sou
 
 ### 5. Audit and test
 
-Use [aur-quality](../aur-quality/SKILL.md). Review the PKGBUILD before executing it, run ShellCheck and namcap, inspect the package archive, test installation/removal in a disposable environment, and verify dependencies and packaged paths.
+Use [aur-quality](../aur-quality/SKILL.md). Review the PKGBUILD before executing it and run ShellCheck plus `namcap PKGBUILD`. First inspect the built archive with safe listing/metadata tools and review extracted file types and ELF interpreters; only then run archive-level namcap dependency analysis, which invokes `ldd`. Test installation/removal in a disposable environment and verify dependencies and packaged paths.
 
 ### 6. Prepare AUR metadata and submission
 
