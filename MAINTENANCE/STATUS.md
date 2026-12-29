@@ -64,7 +64,7 @@ Detailed references:
 - Updated package auditing to use safe, unprivileged bsdtar extraction defaults and added warnings against disabling libarchive path/symlink protections.
 - Added explicit approval gates for makepkg --syncdeps (host dependency installation) and installing ShellCheck/namcap audit tools.
 - Verified the Skills CLI command syntax and documented the current Node.js minimum requirement.
-- Documented the optional Arch `devtools` installation prerequisite for `pkgctl` and clean-chroot workflows in README.md.
+- Documented the Arch `devtools` prerequisite for `pkgctl` and clean-chroot workflows prominently near the top of README.md, before the skills/install instructions.
 
 ## Validation status
 
