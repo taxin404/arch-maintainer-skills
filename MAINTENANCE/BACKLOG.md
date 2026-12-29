@@ -51,6 +51,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Evidence: README.md records --all, --skill, -g/--global, list/update commands, and Node.js >=22.20; this verifies documented syntax, not installation in every agent client.
 - [ ] Review skill boundaries and progressive disclosure to avoid duplicated or conflicting rules.
 - [ ] Complete independent review of pkgctl repo creation and pkgctl aur drop-from-repo authorization/side-effects before treating these public transition workflows as production-ready.
+  - Progress: role gates are now explicit (Package Maintainer for `extra`, Developer for `core`, plus actual project permission and AUR write access); full authorization/side-effect review remains open.
 - [ ] Update GitHub repository description and topics to match the full Arch package-maintenance scope.
   - Manual GitHub action: Settings → General → Description. Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
   - Suggested topics: agent-skills, arch-linux, package-maintenance, aur, pkgbuild, ai-agents.
