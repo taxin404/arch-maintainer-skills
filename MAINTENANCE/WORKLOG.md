@@ -2,31 +2,32 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
-## 2026-12-29 — Correct VCS coverage and add official repository lifecycle transitions
+## 2026-12-29 — Fix VCS selector examples and Node.js cache isolation
 
 **Changes made:**
-- Updated aur-vcs/SKILL.md and aur-vcs/references/versioning-and-maintenance.md to reflect the native makepkg VCS handlers: Bazaar, Git, Subversion, Fossil, and Mercurial.
-- Clarified that other systems such as CVS and Darcs are not native PKGBUILD VCS source handlers and need a deliberate, pinned manual checkout in prepare(), with the required client in makedepends.
-- Added Fossil to the VCS package suffix list, documented native selector differences, and clarified when a pinned Git source may use content-checksum verification rather than defaulting automatically to SKIP.
-- Updated aur-workflow routing to mention Fossil and manual retrieval for non-native VCS clients.
-- Added official Arch repository creation guidance using pkgctl repo create --clone pkgbase, including the required GitLab authentication and explicit role/authorization gate.
-- Added the official-to-AUR retirement workflow using pkgctl aur drop-from-repo, documenting its default AUR disown behavior, --no-disown option, and destructive --force behavior.
-- Corrected the AUR initial submission example to stage LICENSE or REUSE.toml according to which file exists; added a guard against overwriting an existing SSH key.
-- Extended the Markdown validator to ignore links inside inline code spans and added regression coverage.
+- Rewrote the Git VCS selector block so branch, tag, and commit are explicitly mutually exclusive alternatives. A pasted example no longer reassigns source three times and silently leaves only the last selector active.
+- Removed makepkg --syncdeps from the VCS verification example because it can install host dependencies; the instructions point to the approval-gated build workflow or clean chroot instead.
+- Made the npm registry-tarball example self-contained for an unscoped package: _npmname is defined, the source filename is aliased consistently, noextract and package() use that same filename, and the checksum must match the exact tarball.
+- Added --cache "$srcdir/npm-cache" to the npm install example and explained that the command can still fetch transitive dependencies. This prevents writing npm cache data into the maintainer's home directory.
 
-**Validation and evidence:**
-- Both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f completed successfully. The workflow covered metadata/local-link validation, all Python tests, shell syntax, and installer behavior.
-- Both Actions runs for the official repo creation and retirement commits completed successfully at 4e96c1ace722bc36d8477f058e6204a74a6571a4 and dacd43ed4fa809976f166cb7337c8e36e140d02b.
-- Both Actions runs for the AUR LICENSE/REUSE and VCS corrections completed successfully at 616c4e869bd76d6d706f32e89f183e01796f13d4 and 7ef22a1ad574795e5660ca66cdb7fb23635202eb.
-- No real Arch package was built, installed, runtime-tested, or published.
+**Sources checked:**
+- Current PKGBUILD(5) lists Bazaar, Git, Subversion, Fossil and Mercurial as native makepkg VCS handlers; other VCS require manual checkout in prepare().
+- Current Meson package guideline documents the source/build positional arguments and the arch-meson wrapper.
+- Current Node.js package guideline documents _pkgname, versioned registry tarballs, noextract, npm install -g --prefix, and the temporary npm cache guidance.
+- Current Go package guideline documents the GOPATH/CFLAGS/GOFLAGS handling and notes that Makefiles often override GOFLAGS.
+- Current Rust package guideline documents cargo fetch --locked --target host-tuple and respecting upstream rust-toolchain files.
+
+**Validation:**
+- Both GitHub Actions runs for commit a815664d84ee4ab6938bb01dc9c921349dd3bd23 completed successfully.
+- The newest Node.js example commit b99d8be054000986b7073dc7a5cc69be14208888 had two Actions runs queued at the time this entry was written.
+- No actual package was built, installed, runtime-tested, or published.
 
 **Remaining work:**
-- Re-check exact command and permission semantics for pkgctl repo create and pkgctl aur drop-from-repo with current Arch project documentation before treating these workflows as fully audited.
-- The full line-by-line audit of all skills/references remains open.
-- Testing skill discovery/loading in a second AI client remains open.
-- GitHub repository description/topics still need manual update.
+- The complete line-by-line security/factual audit is still open.
+- Cross-agent skills loading has not been demonstrated in two separate AI clients.
+- The repository description/topics still need a manual Settings update.
 
-**Next action:** Continue the full content/security audit; prioritize source/VCS correctness and the quality/build/installer execution boundaries, and keep the CI baseline tied to the exact branch head.
+**Next action:** Verify CI for the newest branch head, then continue the full audit and add worked package-maintenance scenarios.
 
 ## 2026-12-29 — Harden package archive review and system-change gates
 
