@@ -62,7 +62,7 @@ cd aur-skills
 ./install.sh --update ~/.agents/skills
 ```
 
-The installer discovers every direct child directory containing `SKILL.md`; there is no separate list to keep in sync. It creates symlinks and does not replace real files or directories. `--update` only retargets existing symlinks; it still leaves real paths untouched.
+The installer discovers every direct child directory containing `SKILL.md`; there is no separate list to keep in sync. It creates symlinks and does not replace real files or directories. `--update` only retargets existing symlinks; it still leaves real paths untouched. It does not delete stale links or files.
 
 ### Migration from the original skill names
 
@@ -119,7 +119,9 @@ Run the repository checks before submitting changes:
 
 ```sh
 python3 scripts/validate-skills.py
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 bash -n install.sh
+bash -n tests/test-installer.sh
 bash tests/test-installer.sh
 ```
 
