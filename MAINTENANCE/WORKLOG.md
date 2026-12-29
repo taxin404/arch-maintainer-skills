@@ -8,7 +8,7 @@ Append new entries at the top. Keep previous entries intact. Each entry should d
 - Reordered `aur-quality/SKILL.md` so a built archive is listed and its metadata inspected before archive-level namcap dependency analysis.
 - Added a specific warning that namcap's `depends` rule runs `ldd` on executables. Arch's ldd manual warns that unusual ELF interpreters can cause code execution.
 - Added a safe initial-analysis option, `namcap -e depends`, for unknown archives; full dependency analysis must wait until static ELF review or run in a disposable isolated environment.
-- Reworked the audit playbook to extract into a fresh temporary directory using bsdtar's default path protections, inspect file types and ELF program interpreters with readelf, and only then run archive-level namcap.
+- Reworked the audit playbook to extract into a fresh temporary directory using bsdtar's default path protections, inspect file types and ELF program interpreters with readelf, and only then run archive-level namcap. Added direct namcap(1) and ldd(1) references and clarified that split-package archives must be inspected individually.
 - Updated the AUR workflow router so it no longer implies running archive namcap before first-contact archive inspection.
 
 **Primary sources checked:**
@@ -17,8 +17,9 @@ Append new entries at the top. Keep previous entries intact. Each entry should d
 - https://wiki.archlinux.org/title/Creating_packages
 
 **Validation:**
-- Documentation corrections are based on current namcap, ldd, and Arch package-building documentation. CI has not yet been run for these latest edits.
-- No package archive was executed or installed.
+- Both GitHub Actions runs for commit `046af1aed2678366cfd855a70e8a250e173ef430` passed: push run 52469519733 and pull-request run 52469523420. They cover metadata/local-link validation, Python regression tests, shell syntax, and installer behavior.
+- The archive review commands use one explicit package archive at a time; repeat the first-contact review for every archive in a split package.
+- No package archive was executed or installed as part of this documentation audit.
 
 **Next action:** Verify repository CI for the final branch commit and continue the remaining consistency audit.
 
