@@ -34,16 +34,14 @@ namcap reports:
 
 Do not hide findings with || true in CI.
 
-## Phase 3: Build and archive review
+## Phase 3: Build and first-contact archive review
 
-Build as a normal user, preferably in a clean chroot. Before running any binary from the result, inspect the archive and metadata:
+Build as a normal user, preferably in a clean chroot. Before running binary-analysis tools or any binary from the result, inspect the archive and metadata:
 
 ~~~
 bsdtar -tf ./package.pkg.tar.zst
 pacman -Qip ./package.pkg.tar.zst
 ~~~
-
-Then run namcap on the PKGBUILD and the reviewed package archive. Namcap provides valuable dependency and hierarchy hints, but some dependency checks use ELF inspection; do not use it as a first-contact tool on an adversarial archive containing unknown executables.
 
 Extract only after reviewing the archive listing, into a newly created temporary directory, as an unprivileged user, never over the live root filesystem. bsdtar protects against absolute paths, `..` path components, and symlink traversal by default. Keep those safeguards enabled: never use `-P`/`--absolute-paths` or `-U`/`--unlink` for an untrusted package archive. Use `-k` to keep any existing file rather than overwriting it, and remove only the exact temporary directory created for the audit.
 
@@ -55,9 +53,12 @@ find "$tmpdir" -perm /6000 -ls
 find "$tmpdir" -type f -exec file {} +
 ~~~
 
-Review paths, permissions, ownership, symlinks, desktop entries, services, and binaries. Clean up only the exact temporary directory created by the audit.
+Review paths, permissions, ownership, symlinks, desktop entries, services, and binaries. For each ELF executable, inspect its program interpreter and headers with `readelf -l` before dependency-analysis tools. Clean up only the exact temporary directory created by the audit.
 
 ## Phase 4: Dependency correctness
+
+Only after the first-contact archive review, run `namcap PKGBUILD` and then `namcap ./package.pkg.tar.zst` as appropriate. Namcap provides useful dependency and hierarchy hints, but its `depends` rule invokes `ldd` on executables. Arch warns that `ldd` may execute code for unusual ELF interpreters. For an unknown or adversarial archive, use `namcap -e depends ./package.pkg.tar.zst` during initial analysis or run full dependency analysis in an isolated disposable environment.
+
 
 - List every direct runtime dependency; do not rely on transitive dependencies.
 - Compare PKGBUILD metadata with build manifests, scripts, ELF NEEDED entries, plugins, and runtime-loaded components.
