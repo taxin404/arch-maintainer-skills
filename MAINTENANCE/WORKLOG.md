@@ -2,6 +2,17 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Fix remote-build regression test syntax
+
+**Changes made:**
+- Corrected a hyphen in a Python unittest method name to an underscore after the first CI run caught a syntax error.
+
+**Validation:**
+- The first push and pull-request CI runs both failed at the Python test-import stage; the skill metadata/link validator passed.
+- The corrected test is queued for validation on the next exact feature-branch head.
+- No package was built or published.
+
+
 ## 2026-12-29 — Add low-resource and remote build support
 
 **Changes made:**

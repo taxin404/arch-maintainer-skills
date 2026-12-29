@@ -56,7 +56,7 @@ class RemoteBuildTemplateTests(unittest.TestCase):
         self.assertIn("retention-days: 7", self.workflow)
         self.assertIn("if: always()", self.workflow)
 
-    def test_guide_explains_remote-build_boundaries(self) -> None:
+    def test_guide_explains_remote_build_boundaries(self) -> None:
         self.assertIn("not a devtools clean-chroot build", self.guide)
         self.assertIn("never pushes to the AUR", self.guide)
         self.assertIn("not a general remote-build service", self.guide)
