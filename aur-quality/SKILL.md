@@ -124,6 +124,27 @@ CI should fail when required checks fail. A minimal lint job can run bash -n, Sh
 
 Use [the audit playbook](references/audit-playbook.md) for staged static review, archive inspection, safe dependency analysis, functional transaction testing, licensing checks, and a structured finding format.
 
+## Validation levels and approval language
+
+Never collapse source verification, static review, building, archive inspection, and runtime testing into one "passed" result. State the highest level actually completed.
+
+| Level | Evidence required | Permitted status wording |
+|---|---|---|
+| Source verification | Exact source URLs and integrity checks completed | "Sources verified"; package build not tested |
+| Static review | PKGBUILD and referenced files reviewed; syntax/lint checks reported | "PKGBUILD review passed" or "approved for a build"; package not yet built |
+| Build | makepkg completed successfully in the stated environment | "Build passed"; runtime behavior not yet proven |
+| Archive audit | Built archive metadata, paths, permissions, and namcap findings inspected | "Package archive audit passed"; installation/runtime not yet proven |
+| Functional test | Installation, primary behavior, upgrade/removal as relevant tested in a disposable environment | "Functional tests passed" with exact scope |
+
+Use "approved" only with a qualifier that identifies what was approved. A read-only review may approve a recipe for the next build stage, but must not imply that a package was built, installed, or proven to work. If a check could not run because a tool or environment was unavailable, mark it "not run" rather than passing it by inference.
+
+For every final report, separate:
+- Confirmed defects.
+- Warnings or risks that need judgment.
+- Recommendations that are not blockers.
+- Checks completed and checks not run.
+- The next safest action.
+
 ## Audit report
 
 Report each finding with severity, evidence, impact, and a suggested correction. Separate definite defects from warnings and questions. Never claim a package is secure or fully validated based solely on namcap or a successful makepkg run.
