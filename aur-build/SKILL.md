@@ -45,6 +45,14 @@ makepkg --syncdeps
 
 Check `makepkg --help` and `makepkg(8)` for current flags. Flags are easy to misremember; do not invent options such as a separate --noprepare switch.
 
+## Keep the workflow manageable for the user
+
+- Do not make the user run a sequence of technical commands when the agent can safely inspect or execute the steps with available tools.
+- If the user must run something locally, give one copy-and-paste command at a time and explain what it does and what output to expect.
+- Do not combine cleanup, package installation, building, and publishing into one opaque command.
+- Never ask the user to run a command as root just because it is convenient. Explain which step needs elevated privileges and why.
+- After each stage, report whether it actually passed before moving to the next stage.
+
 ## Build stages
 
 1. Parse and validate the PKGBUILD.
