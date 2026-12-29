@@ -1,3 +1,25 @@
+## 2026-12-29 — Add recipe-level Namcap error gate and reconcile PR #2 handoff
+
+**Changes made:**
+- Confirmed PR #2 is merged into `main` as `e44ab75c0ce4eb80683850fa4212401e2ba3bcdd`.
+- Removed stale draft/open PR #2 wording from STATUS.md and HANDOFF.md. Both files now record the merged baseline and explicitly leave PR lifecycle state to GitHub.
+- Added an explicit check for `E:` findings from `namcap PKGBUILD`; warnings remain non-fatal.
+- Added a separate regression test for recipe-level Namcap errors and warning-only output.
+- Updated the remote-build guide and backlog to distinguish recipe-level and archive-level Namcap checks.
+
+**Validation status:**
+- The patch is on a new topic branch and has not yet been validated by repository CI.
+- No package was built, installed, signed, or published by this documentation/template change.
+- No AUR package or official/custom Arch repository was modified.
+- The independent Arch packager/Package Maintainer review remains outstanding.
+
+**Next actions:**
+- Run repository CI against the exact topic-branch head and inspect the results.
+- Review and merge the change only with the appropriate owner authorization.
+- Continue with the bounded agent-behavior evaluation suite after this audit gap is closed.
+
+---
+
 ## 2026-12-29 — Verify corrected remote-build template with a real package
 
 **Validation and evidence:**
