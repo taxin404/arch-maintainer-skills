@@ -130,7 +130,7 @@ Before an `extra` promotion:
 - Follow the current target repository's contribution/review process. These `extra` criteria must not be assumed to define the separate `core` admission process.
 - When promoting from the AUR to `extra`, the current Package Maintainer guidelines recommend increasing `pkgrel` by one to support smooth upgrades for users of the AUR package.
 
-Only after the package has been accepted into the official packaging workflow should the authorized maintainer create/clone its official Git packaging repository with `pkgctl repo create/clone`. Do not invent a universal promotion request command or automatically migrate an AUR Git repo into an official repository.
+Only after the package has been accepted into the official packaging workflow should the authorized maintainer create/clone its official Git packaging repository with `pkgctl repo create/clone`. `pkgctl repo create` creates a new package repository in the canonical GitLab namespace and requires valid GitLab API authentication; `--clone` clones it after creation. With no package-base argument, it attempts to create a repository from the PKGBUILD in the current working directory. This command creates a Git packaging repository; it does not itself approve a package for an official binary repository or grant the caller maintainer authority. Verify the target, staff role, project permissions, authentication scope, and acceptance decision before running it. Do not invent a universal promotion request command or automatically migrate an AUR Git repo into an official repository.
 
 ## 3. Retire an official package into the AUR
 
