@@ -14,7 +14,7 @@ This skill covers the AUR Git workflow and maintainer responsibilities. It does 
 3. Confirm the package is useful to other Arch users.
 4. Review the current AUR submission guidelines.
 5. Complete PKGBUILD review, build, and audit before upload.
-6. If installing prebuilt deliverables while upstream source is available, use the `-bin` suffix (except the Java case noted in the AUR guide). Never commit a makepkg-built binary archive or package file list.
+6. If installing prebuilt deliverables while upstream source is available, the general AUR convention commonly uses the `-bin` suffix (except the Java case noted in the AUR guide). For non-free applications whose source is unavailable, follow the specific Arch nonfree guideline, which says not to use `-bin`. Never commit a makepkg-built binary archive or package file list.
 
 Do not create a duplicate. If a package exists, contact the maintainer or use the documented request/adoption process instead.
 
