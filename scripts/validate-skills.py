@@ -263,6 +263,9 @@ def validate_links(markdown_file: Path) -> None:
 
     # Ignore fenced code examples; links inside them are not navigational links.
     content = re.sub(r"(?ms)^\s*(\x60{3,}|~~~+).*?^\s*\1\s*$", "", content)
+    # Inline code spans are not links. This common-case scanner is not a full
+    # CommonMark parser, but handles single- and multi-backtick delimiters.
+    content = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", content, flags=re.DOTALL)
     for raw_target in markdown_link_targets(content):
         target = unquote(raw_target.strip())
         parsed = urlsplit(target)
