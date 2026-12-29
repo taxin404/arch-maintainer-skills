@@ -206,14 +206,18 @@ Arch's Node.js package guideline documents these common conventions:
 - Use noextract for an npm tarball when npm should process the archive directly.
 - Keep npm's cache under $srcdir rather than polluting a user's $HOME cache.
 
-A simple registry-tarball install follows this documented shape (use the exact source filename from the PKGBUILD):
+A simple unscoped registry-tarball install follows this documented shape. Define the upstream npm package name and alias the downloaded filename in the source array so noextract and package() use the exact same name:
 
 ~~~
+_npmname='upstream-npm-package-name'
+source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
+noextract=("${_npmname}-${pkgver}.tgz")
 makedepends=('npm')
-noextract=("$_pkgname-$pkgver.tgz")
+
+# Add the SHA-256 checksum for this exact tarball in sha256sums.
 
 package() {
-  npm install -g --prefix "$pkgdir/usr" "$srcdir/$_pkgname-$pkgver.tgz"
+  npm install -g --prefix "$pkgdir/usr" "$srcdir/${_npmname}-${pkgver}.tgz"
 }
 ~~~
 
