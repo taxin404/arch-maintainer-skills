@@ -78,19 +78,24 @@ jobs:
 
           : > package-audit.txt
           found_package=0
+          namcap_errors=0
           for package in *.pkg.tar.*; do
             [[ -f "$package" ]] || continue
             found_package=1
             printf '\n===== %s =====\n' "$package" >> package-audit.txt
             bsdtar -tf "$package" > "$package.contents.txt"
             pacman -Qip "$package" >> package-audit.txt
-            namcap "$package" 2>&1 | tee -a package-audit.txt
+            namcap_output="$(namcap "$package" 2>&1)"
+            printf '%s\n' "$namcap_output" | tee -a package-audit.txt
+            if grep -Eq '(^|[[:space:]])E:' <<< "$namcap_output"; then
+              namcap_errors=1
+            fi
           done
           [[ "$found_package" -eq 1 ]] || {
             echo "makepkg completed but no package archive was found." >&2
             exit 1
           }
-          if grep -Eq '(^|[[:space:]])E:' package-audit.txt; then
+          if [[ "$namcap_errors" -ne 0 ]]; then
             echo "Namcap reported one or more errors; review package-audit.txt." >&2
             exit 1
           fi
