@@ -48,15 +48,15 @@ Build as an unprivileged user, preferably in a clean chroot. After the build, pe
 
 ```sh
 # List archive paths without extracting anything
-bsdtar -tf ./*.pkg.tar.zst
+bsdtar -tf ./package.pkg.tar.zst
 
 # Read package metadata
-pacman -Qip ./*.pkg.tar.zst
+pacman -Qip ./package.pkg.tar.zst
 ```
 
-Then extract the reviewed archive into a new temporary directory as an unprivileged user, following the safe extraction procedure in the [audit playbook](references/audit-playbook.md). Review file types, permissions, symlinks, and ELF program interpreters (with `readelf -l`) before running `namcap` on the archive.
+Then extract the reviewed archive into a new temporary directory as an unprivileged user, following the safe extraction procedure in the [audit playbook](references/audit-playbook.md). Review file types, permissions, symlinks, and ELF program interpreters (with `readelf -l`) before running `namcap` on the archive. Repeat the inspection for each archive produced by a split package.
 
-**Important:** namcap's `depends` rule invokes `ldd` on executables. Arch warns that `ldd` can execute code for unusual ELF interpreters. Do not run the full archive analysis on an unknown or adversarial archive before static inspection. For an initial pass, use `namcap -e depends ./*.pkg.tar.zst` to exclude that rule; run full dependency analysis only after the executable contents have been reviewed or inside an isolated disposable environment.
+**Important:** namcap's `depends` rule invokes `ldd` on executables. Arch warns that `ldd` can execute code for unusual ELF interpreters. Do not run the full archive analysis on an unknown or adversarial archive before static inspection. For an initial pass, use `namcap -e depends ./package.pkg.tar.zst` to exclude that rule; run full dependency analysis only after the executable contents have been reviewed or inside an isolated disposable environment.
 
 Check for:
 
@@ -153,6 +153,8 @@ Report each finding with severity, evidence, impact, and a suggested correction.
 ## Primary references
 
 - [namcap](https://wiki.archlinux.org/title/Namcap)
+- [namcap(1)](https://man.archlinux.org/man/namcap.1)
+- [ldd(1)](https://man.archlinux.org/man/ldd.1)
 - [Creating packages](https://wiki.archlinux.org/title/Creating_packages)
 - [Package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
 - [Reproducible builds](https://reproducible-builds.org/)
