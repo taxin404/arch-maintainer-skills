@@ -2,6 +2,30 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Expand Markdown link validation and regression coverage
+
+**Changes made:**
+- Replaced the simple inline-link regex with a small destination scanner supporting inline links/images, balanced parentheses in local paths, and angle-bracket destinations containing spaces.
+- Added validation of reference-style Markdown link definitions such as [guide]: references/guide.md.
+- Preserved URL fragment parsing while validating the underlying local file path. Heading IDs themselves are not validated because slug generation and explicit-anchor behavior vary between Markdown renderers.
+- The validator continues to ignore fenced code examples, reject path escapes after resolving symlinks, and report missing local files.
+- Added tests for valid/broken reference definitions, nested parentheses, angle-bracket paths with spaces, fragments, and symlink escapes.
+
+**Validation:**
+- Both GitHub Actions runs for commit 26ea9d8dd8913b5f128435c5e106c26bbb93dcc8 completed successfully.
+- The workflow confirmed metadata and local-link validation, all Python regression tests, shell syntax checks, and installer behavior.
+- The parser remains a deliberately constrained YAML subset and the link scanner is not a complete CommonMark parser.
+
+**Remaining limitations:**
+- Renderer-specific heading IDs are not verified.
+- Some less common Markdown forms such as link references with unusual multiline formatting, complex title syntax, HTML-generated links, and autolinks are outside the checker’s scope. Those still require a compatible Markdown-aware lint tool or manual review.
+
+**Next action:** Add malformed-frontmatter regression tests, then continue the content/security audit of the remaining skills and references.
+
+# Work log
+
+Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
+
 ## 2026-12-29 — Add specialist packaging decision guide and tighten edge cases
 
 **Changes made:**
