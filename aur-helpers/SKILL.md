@@ -21,8 +21,8 @@ Common operations (confirm flags with the installed version's `yay --help` and m
 # Search
 yay -Ss keyword
 
-# Install package
-yay -S package-name
+# Install package as part of a full system upgrade
+yay -Syu package-name
 
 # Upgrade official and AUR packages
 yay -Syu
@@ -42,8 +42,8 @@ Common operations (confirm flags with `paru --help` and its man page):
 # Search
 paru -Ss keyword
 
-# Install
-paru -S package-name
+# Install as part of a full system upgrade
+paru -Syu package-name
 
 # Upgrade
 paru -Syu
@@ -58,12 +58,12 @@ paru -Rns package-name
 ## Other helpers
 
 - **pikaur** is implemented in Python. Check the current project documentation for its option syntax.
-- **aura** distinguishes official-repository operations from AUR operations; its AUR mode uses `-A`, not pacman's `-S`. Verify its current man page before using less familiar flags.
+- **aura** distinguishes official-repository operations (`-S`) from AUR operations (`-A`). For example, `aura -A package-name` installs an AUR package and `aura -Au` updates AUR packages. Aura 4.x handles privilege escalation internally, so do not prefix it with `sudo`; confirm `aura --version` because older major versions differ. See the current [Aura usage guide](https://fosskers.github.io/aura/aur.html).
 - Helper names and behavior can change. Do not copy old config keys or flags without verifying them against current upstream documentation.
 
 ## Review before installation
 
-Use the helper's print/download PKGBUILD feature or clone the AUR Git repository. Inspect:
+Use a helper's PKGBUILD print/review feature when available, but do not assume every helper provides complete review or diffs. For a reliable manual review, clone/download the AUR Git repository directly and inspect:
 
 - The full PKGBUILD and every referenced local file.
 - Source URLs, checksums, PGP keys, and VCS selectors.
@@ -71,7 +71,7 @@ Use the helper's print/download PKGBUILD feature or clone the AUR Git repository
 - Runtime/build/test dependencies.
 - Package archive contents and transaction summary.
 
-Do not pass `--noconfirm` in an ordinary interactive workflow. Never use options that skip checksums, signatures, or dependency checks merely to force installation.
+Do not pass `--noconfirm` in an ordinary interactive workflow. Never use options that skip checksums, signatures, or dependency checks merely to force installation. AUR helper commands do not make partial system upgrades safe: do not run database-only sync and then selectively install packages.
 
 ## Search scope
 
@@ -97,3 +97,5 @@ See [helper safety and selection](references/helper-safety.md) for review policy
 - [paru](https://github.com/Morganamilo/paru)
 - [pikaur](https://github.com/actionless/pikaur)
 - [aura](https://github.com/fosskers/aura)
+- [Aura User Guide: installing AUR packages](https://fosskers.github.io/aura/aur.html)
+- [Aura User Guide: v3 to v4 migration](https://fosskers.github.io/aura/migration.html)
