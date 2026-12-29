@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Validate Agent Skills metadata and local Markdown links without dependencies."""
+"""Validate Agent Skills metadata and repository-local Markdown links.
+
+This intentionally supports the YAML subset used by Agent Skills frontmatter,
+without adding a runtime dependency. It accepts quoted/plain scalars and YAML
+literal/folded block scalars; it rejects unsupported frontmatter constructs
+rather than silently misreading them.
+"""
 
 from __future__ import annotations
 
@@ -7,10 +13,12 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+KEY_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):(?:[ \t]*(.*))?$")
+LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\s*\)")
 ERRORS: list[str] = []
 
 
@@ -18,69 +26,160 @@ def fail(message: str) -> None:
     ERRORS.append(message)
 
 
-def validate_skill(skill_file: Path) -> None:
-    directory = skill_file.parent.name
-    text = skill_file.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
-        fail(f"{skill_file.relative_to(ROOT)}: missing YAML frontmatter")
-        return
-
-    end = text.find("\n---\n", 4)
-    if end < 0:
-        fail(f"{skill_file.relative_to(ROOT)}: unterminated YAML frontmatter")
-        return
-
-    frontmatter = text[4:end]
-    body = text[end + 5 :].strip()
-    if len(text.splitlines()) > 500:
-        fail(f"{skill_file.relative_to(ROOT)}: SKILL.md exceeds the 500-line recommendation")
-    name_matches = re.findall(r"(?m)^name:\s*(.*?)\s*$", frontmatter)
-    desc_matches = re.findall(r"(?m)^description:\s*(.*?)\s*$", frontmatter)
-    if len(name_matches) > 1:
-        fail(f"{skill_file.relative_to(ROOT)}: duplicate name fields")
-    if len(desc_matches) > 1:
-        fail(f"{skill_file.relative_to(ROOT)}: duplicate description fields")
-    name_match = re.search(r"(?m)^name:\s*(.*?)\s*$", frontmatter)
-    desc_match = re.search(r"(?m)^description:\s*(.*?)\s*$", frontmatter)
-
-    if not name_match:
-        fail(f"{skill_file.relative_to(ROOT)}: missing name field")
-    else:
-        name = name_match.group(1)
-        if not 1 <= len(name) <= 64 or not NAME_RE.fullmatch(name):
-            fail(f"{skill_file.relative_to(ROOT)}: invalid Agent Skills name {name!r}")
-        if name != directory:
-            fail(f"{skill_file.relative_to(ROOT)}: name {name!r} does not match directory {directory!r}")
-
-    if not desc_match:
-        fail(f"{skill_file.relative_to(ROOT)}: missing description field")
-    else:
-        raw_description = desc_match.group(1)
+def scalar_value(raw: str, location: str) -> str:
+    """Decode a YAML scalar used by the supported frontmatter subset."""
+    value = raw.strip()
+    if value.startswith('"'):
         try:
-            description = json.loads(raw_description)
-        except json.JSONDecodeError:
-            fail(
-                f"{skill_file.relative_to(ROOT)}: quote description as a YAML-compatible "
-                "double-quoted string"
-            )
-        else:
-            if not isinstance(description, str) or not 1 <= len(description) <= 1024:
-                fail(f"{skill_file.relative_to(ROOT)}: description must be 1-1024 characters")
+            decoded = json.loads(value)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid double-quoted scalar: {exc.msg}") from exc
+        if not isinstance(decoded, str):
+            raise ValueError("expected a string scalar")
+        return decoded
+    if value.startswith("'"):
+        if len(value) < 2 or not value.endswith("'"):
+            raise ValueError("unterminated single-quoted scalar")
+        return value[1:-1].replace("''", "'")
+    # YAML comments start with # when preceded by whitespace.
+    value = re.sub(r"\s+#.*$", "", value).rstrip()
+    if value in {"", "null", "Null", "NULL", "~"}:
+        return ""
+    if value.startswith(("[", "{", "&", "*", "!", "|", ">", "}", "]")):
+        raise ValueError("unsupported YAML scalar syntax; use a quoted string")
+    return value
+
+
+def parse_frontmatter(frontmatter: str, location: str) -> dict[str, object]:
+    """Parse the constrained frontmatter shape used by this repository."""
+    lines = frontmatter.splitlines()
+    fields: dict[str, object] = {}
+    index = 0
+
+    while index < len(lines):
+        line = lines[index]
+        index += 1
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line[0].isspace():
+            raise ValueError(f"unexpected indentation on frontmatter line {index}")
+        match = KEY_RE.fullmatch(line)
+        if not match:
+            raise ValueError(f"invalid frontmatter syntax on line {index}")
+        key, raw_value = match.group(1), (match.group(2) or "").strip()
+        if key in fields:
+            raise ValueError(f"duplicate frontmatter field {key!r}")
+
+        if raw_value in {"|", "|-", "|+", ">", ">-", ">+"}:
+            block: list[str] = []
+            while index < len(lines) and (not lines[index].strip() or lines[index][0].isspace()):
+                block.append(lines[index][2:] if lines[index].startswith("  ") else lines[index].lstrip())
+                index += 1
+            if raw_value.startswith(">"):
+                fields[key] = " ".join(part.strip() for part in block).strip()
+            else:
+                fields[key] = "\n".join(block).strip()
+            continue
+
+        if not raw_value:
+            # Empty values are only accepted for a nested metadata mapping.
+            nested: dict[str, str] = {}
+            while index < len(lines) and (not lines[index].strip() or lines[index][0].isspace()):
+                nested_line = lines[index]
+                index += 1
+                if not nested_line.strip():
+                    continue
+                nested_match = re.fullmatch(r"  ([A-Za-z][A-Za-z0-9_-]*):[ \t]*(.*)", nested_line)
+                if not nested_match:
+                    raise ValueError(f"unsupported nested YAML syntax on line {index}")
+                nested_key, nested_raw = nested_match.groups()
+                if nested_key in nested:
+                    raise ValueError(f"duplicate nested metadata field {nested_key!r}")
+                nested[nested_key] = scalar_value(nested_raw, location)
+            fields[key] = nested
+            continue
+
+        fields[key] = scalar_value(raw_value, location)
+
+    return fields
+
+
+def validate_skill(skill_file: Path) -> None:
+    relative = skill_file.relative_to(ROOT)
+    try:
+        text = skill_file.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        fail(f"{relative}: cannot read UTF-8 file: {exc}")
+        return
+
+    if text.startswith("\ufeff"):
+        fail(f"{relative}: UTF-8 BOM is not allowed")
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not normalized.startswith("---\n"):
+        fail(f"{relative}: missing YAML frontmatter")
+        return
+
+    end = re.search(r"(?m)^---[ \t]*$", normalized[4:])
+    if not end:
+        fail(f"{relative}: unterminated YAML frontmatter")
+        return
+    frontmatter = normalized[4 : 4 + end.start()]
+    body = normalized[4 + end.end() :].strip()
+
+    if len(normalized.splitlines()) > 500:
+        fail(f"{relative}: SKILL.md exceeds the 500-line recommendation")
+
+    try:
+        fields = parse_frontmatter(frontmatter, str(relative))
+    except ValueError as exc:
+        fail(f"{relative}: invalid frontmatter: {exc}")
+        return
+
+    name = fields.get("name")
+    if not isinstance(name, str) or not 1 <= len(name) <= 64 or not NAME_RE.fullmatch(name):
+        fail(f"{relative}: name must be 1-64 lowercase letters/digits separated by single hyphens")
+    elif name != skill_file.parent.name:
+        fail(f"{relative}: name {name!r} does not match directory {skill_file.parent.name!r}")
+
+    description = fields.get("description")
+    if not isinstance(description, str) or not 1 <= len(description) <= 1024:
+        fail(f"{relative}: description must be a non-empty string of at most 1024 characters")
+
+    compatibility = fields.get("compatibility")
+    if compatibility is not None and (
+        not isinstance(compatibility, str) or len(compatibility) > 500
+    ):
+        fail(f"{relative}: compatibility must be a string of at most 500 characters")
+
+    metadata = fields.get("metadata")
+    if metadata is not None and not isinstance(metadata, dict):
+        fail(f"{relative}: metadata must be a YAML mapping")
 
     if not body:
-        fail(f"{skill_file.relative_to(ROOT)}: Markdown body is empty")
+        fail(f"{relative}: Markdown body is empty")
 
 
 def validate_links(markdown_file: Path) -> None:
-    text = markdown_file.read_text(encoding="utf-8")
-    for raw_target in LINK_RE.findall(text):
-        target = raw_target.strip()
-        if not target or target.startswith(("#", "http://", "https://", "mailto:", "tel:")):
+    try:
+        content = markdown_file.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        fail(f"{markdown_file.relative_to(ROOT)}: cannot read Markdown: {exc}")
+        return
+
+    # Ignore fenced code examples; links inside them are not navigational links.
+    content = re.sub(r"(?ms)^\s*(```+|~~~+).*?^\s*\1\s*$", "", content)
+    for angle_target, plain_target in LINK_RE.findall(content):
+        raw_target = angle_target or plain_target
+        target = unquote(raw_target.strip())
+        parsed = urlsplit(target)
+        if parsed.scheme or parsed.netloc or not parsed.path:
             continue
-        target = target.split("#", 1)[0].split("?", 1)[0]
-        if not target:
+        resolved = (markdown_file.parent / parsed.path).resolve()
+        try:
+            resolved.relative_to(ROOT.resolve())
+        except ValueError:
+            fail(f"{markdown_file.relative_to(ROOT)}: local link escapes repository: {raw_target!r}")
             continue
-        resolved = (markdown_file.parent / target).resolve()
         if not resolved.exists():
             fail(f"{markdown_file.relative_to(ROOT)}: broken local link {raw_target!r}")
 
@@ -103,7 +202,10 @@ def main() -> int:
         print(f"Validation failed with {len(ERRORS)} error(s).", file=sys.stderr)
         return 1
 
-    print(f"Validated {len(skill_files)} skills and local links in {len(markdown_files)} Markdown files.")
+    print(
+        f"Validated {len(skill_files)} skills and repository-local links "
+        f"across {len(markdown_files)} Markdown files."
+    )
     return 0
 
 
