@@ -27,15 +27,15 @@ A normal AUR package repository contains:
 - Any required .install files, patches, local source files, and helper files.
 - A license for the packaging source materials.
 
-The package's `license=()` field describes upstream software licensing; it is not the same thing as the license for the PKGBUILD and local packaging materials. Current AUR guidance asks for a LICENSE file and/or REUSE.toml and encourages the Arch package-source policy: 0BSD for packaging-source files. For promotion eligibility, follow the current Arch package guidelines and use the Arch-specific 0BSD LICENSE plus REUSE.toml; run `pkgctl license setup` as a starting point and `pkgctl license check` to verify. Third-party patches, icons, fonts, and assets retain their real upstream licenses. Never change the software's PKGBUILD license field to 0BSD unless the upstream software itself is 0BSD.
+The package's `license=()` field describes upstream software licensing; it is not the license for the PKGBUILD and local packaging materials. For AUR submission, current guidance asks for a `LICENSE` file and/or `REUSE.toml` and encourages using 0BSD for packaging-source files. If preparing the package for possible promotion to an official Arch repository, follow the stricter Arch package-source policy: include the exact Arch 0BSD `LICENSE`, include `REUSE.toml`, and run `pkgctl license check`. `pkgctl license setup` is a starting point, not a substitute for reviewing generated annotations. Third-party patches, icons, fonts, and assets retain their real upstream licenses. Never change the packaged software's `license=()` field to 0BSD unless the upstream software itself is 0BSD.
 
-Regenerate .SRCINFO whenever PKGBUILD metadata changes:
+After reviewing the PKGBUILD and referenced files, regenerate .SRCINFO whenever PKGBUILD metadata changes:
 
 ```sh
 makepkg --printsrcinfo > .SRCINFO
 ```
 
-Review the generated diff before committing.
+`makepkg --printsrcinfo` evaluates the PKGBUILD, so do not use it as a safe way to inspect an unreviewed recipe. Review the generated diff before committing.
 
 ## SSH setup
 
@@ -67,7 +67,7 @@ Do not paste or expose the private key. Use a user-identifying key comment, not 
 After reviewing the package and receiving explicit authorization to publish:
 
 ```sh
-git clone ssh://aur@aur.archlinux.org/pkgname.git
+git -c init.defaultBranch=master clone ssh://aur@aur.archlinux.org/pkgname.git
 cd pkgname
 # Add the reviewed PKGBUILD, .SRCINFO, license, and required local files.
 git add PKGBUILD .SRCINFO LICENSE
@@ -75,7 +75,7 @@ git commit -m "Initial package release"
 git push origin master
 ```
 
-The remote package repository is expected to use the AUR's supported branch workflow; current AUR guidance specifies pushes to `master`. Confirm this in current AUR documentation if the service changes.
+The AUR only accepts pushes to `master`. Setting `init.defaultBranch=master` for the empty initial clone avoids inheriting a local Git default of `main`, which would otherwise require a branch correction before the first push. Confirm current AUR guidance if the server workflow changes.
 
 ## Updating an existing package
 
