@@ -111,16 +111,26 @@ Do not run package database move/remove/update commands unless explicitly requir
 
 ### Moving an AUR package into an official repository
 
-An AUR package does not become an official package merely because it builds successfully or has many votes. Promotion is a separate maintainer decision and requires an authorized Developer or Package Maintainer, a willingness to maintain the package, compliance with current Arch package guidelines, and use of the target repository's contribution/review process.
+An AUR package does not become an official package merely because it builds successfully or receives enough votes. Promotion is a separate maintainer decision, and the destination repository determines the responsible Arch staff role:
 
-Before a promotion is considered:
-- Confirm the package is not already present in an official repository and that no other maintainer is preparing the same package.
-- Review usefulness, upstream health, maintenance burden, security, architecture support, dependencies, and build/test evidence.
-- Ensure the package meets current official package-source licensing requirements, including the exact Arch 0BSD LICENSE and REUSE.toml.
-- Check the current Package Maintainer guidelines and target repository policy; AUR vote counts/popularity are only one part of the decision and do not create an entitlement to promotion.
-- Confirm the contributor has the appropriate staff role and target project permissions.
+- Package Maintainers maintain `extra` and oversee the AUR.
+- Developers maintain `core`.
+- Do not treat these roles as interchangeable. Verify both the user's staff role and their actual GitLab project permissions for the target repository.
 
-Only after the package has been accepted into the official packaging workflow should the authorized maintainer create/clone its official Git packaging repository with pkgctl repo create/clone. Do not invent a universal promotion request command or automatically migrate an AUR Git repo into an official repository.
+For a package proposed for `extra`, follow the current [Package Maintainer guidelines](https://wiki.archlinux.org/title/Package_Maintainer_guidelines). The currently documented entry criteria include:
+- The package must not already exist in any official Arch repository, and no other packager should already be preparing the same promotion.
+- The package must meet the popularity threshold: at least 1% usage in pkgstats or 10 AUR votes.
+- The documented automatic exceptions cover i18n packages, accessibility packages, drivers, dependencies (including makedepends and optdepends) of popular packages, and related packages in a collection where at least one member is popular.
+- An addition outside those criteria must first be proposed on the `aur-general` mailing list, with the reason for the exception; agreement from three other Package Maintainers is required.
+- A Package Maintainer is not obligated to promote a package even when it has many votes. Popularity is an eligibility criterion, not an entitlement.
+
+Before an `extra` promotion:
+- Review usefulness, upstream health, maintenance burden, security, architecture support, dependencies, and clean-chroot build/test evidence.
+- Ensure the package meets official package-source licensing requirements, including the exact Arch 0BSD LICENSE and REUSE.toml. Rewrite AUR packaging files that are not appropriately licensed; do not relabel third-party files.
+- Follow the current target repository's contribution/review process. These `extra` criteria must not be assumed to define the separate `core` admission process.
+- When promoting from the AUR to `extra`, the current Package Maintainer guidelines recommend increasing `pkgrel` by one to support smooth upgrades for users of the AUR package.
+
+Only after the package has been accepted into the official packaging workflow should the authorized maintainer create/clone its official Git packaging repository with `pkgctl repo create/clone`. Do not invent a universal promotion request command or automatically migrate an AUR Git repo into an official repository.
 
 ## 3. Retire an official package into the AUR
 
@@ -133,7 +143,8 @@ pkgctl aur drop-from-repo
 This command requires a local Git clone of the official package repository. It reconfigures the checkout for AUR compatibility, pushes it to the AUR, and then removes the package from the official repositories. By default it also disowns the AUR package; `--no-disown` suppresses that behavior. `--force` force-pushes and overwrites the remote AUR repository.
 
 This is a combined public transition across two repositories, not a diagnostic or build command. Before invoking it:
-- Confirm the user's official Arch maintainer role and AUR authority.
+- Confirm the role that controls the source repository: a Package Maintainer for a package in `extra`, or a Developer for a package in `core`. Verify actual GitLab project permissions as well; do not infer write access from an AUR account or a generic login.
+- Confirm the user's AUR write authority for the destination package.
 - Confirm the retirement/transfer decision and target pkgbase.
 - Inspect the AUR target and remote history; do not assume it is empty.
 - Review the local package recipe and ensure the AUR-compatible packaging source includes the required AUR files and source licensing.
