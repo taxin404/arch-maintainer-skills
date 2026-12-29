@@ -103,14 +103,14 @@ A service package should install its unit but should not automatically start or 
 
 ## 7. .SRCINFO consistency
 
-Regenerate metadata after changing PKGBUILD metadata:
+After reviewing the PKGBUILD and every referenced file, regenerate metadata after changing PKGBUILD metadata:
 
 ```sh
 makepkg --printsrcinfo > .SRCINFO
 git diff -- PKGBUILD .SRCINFO
 ```
 
-The .SRCINFO diff should reflect the intended metadata changes. A stale .SRCINFO makes AUR metadata inconsistent with the PKGBUILD.
+`makepkg --printsrcinfo` evaluates the PKGBUILD. Never use it as a safe way to inspect an unreviewed recipe. The .SRCINFO diff should reflect the intended metadata changes. A stale .SRCINFO makes AUR metadata inconsistent with the PKGBUILD.
 
 ## 8. Reproducibility
 
