@@ -64,6 +64,29 @@ cd aur-skills
 
 The installer discovers every direct child directory containing `SKILL.md`; there is no separate list to keep in sync. It creates symlinks and does not replace real files or directories. `--update` only retargets existing symlinks; it still leaves real paths untouched.
 
+### Migration from the original skill names
+
+The redesigned collection renames several skills. The installer intentionally never deletes existing files, directories, or unrelated symlinks, so a previous installation may leave stale links behind. Before reinstalling, inspect old links in your agent's skills directory and remove only those that point to the old aur-skills checkout.
+
+| Previous name | New name |
+|---|---|
+| `aur-guides` | `aur-workflow` |
+| `aur-audit` | `aur-quality` |
+| `aur-makepkg` | `aur-build` |
+| `aur-package-guidelines` | `aur-package-standards` |
+| `aur-pacman` | `arch-pacman` |
+| `aur-submission` | `aur-maintenance` |
+| `aur-vcs-packages` | `aur-vcs` |
+
+For example, inspect a link before removing it:
+
+```sh
+ls -l ~/.agents/skills/aur-guides
+readlink ~/.agents/skills/aur-guides
+```
+
+Do not remove a real directory or a symlink owned by another project. After cleaning up only confirmed stale links, run the installer again. Skills CLI users should install the new names from the repository; their existing lockfile may still refer to the previous skill names.
+
 ## How to use the collection
 
 Start with `aur-workflow` for broad or multi-stage tasks. For a focused request, invoke the relevant skill directly. Examples:
