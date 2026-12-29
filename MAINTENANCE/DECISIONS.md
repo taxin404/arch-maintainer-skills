@@ -1,5 +1,14 @@
 # Architecture and maintenance decisions
 
+## 2026-12-29 — Enforce string types in Agent Skills metadata
+
+**Decision:** The repository validator rejects YAML booleans, nulls, and numbers where the Agent Skills format requires strings, including values inside metadata.
+
+**Reason:** A constrained parser must not silently reinterpret typed YAML values as strings and report invalid metadata as valid.
+
+**Consequences:** The validator intentionally supports a documented YAML subset and rejects unsupported syntax. A complete YAML parser may be considered later, but must not be simulated by permissive heuristics.
+
+
 ## 2026-12-29 — Provide a provider-neutral agent bootstrap prompt
 
 **Decision:** Maintain a copy-paste bootstrap prompt in MAINTENANCE/NEW-AGENT-PROMPT.md.
