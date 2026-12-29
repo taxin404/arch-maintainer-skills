@@ -63,7 +63,7 @@ Start with [DKMS package guidelines](https://wiki.archlinux.org/title/DKMS_packa
 - The package normally ships source for DKMS to compile when a kernel is installed or upgraded. Do not compile/install the .ko module in package(); do not manually call dkms add, dkms build, dkms install, or dkms remove from package hooks when the DKMS pacman hooks already perform this work.
 - Do not load or unload modules from a .install script. Loading is a user/system operation; a module can fail or destabilize the running kernel.
 - Do not assume DKMS can build for every kernel. Test against supported kernels and document missing headers, API breakage, Secure Boot/signature requirements, and custom-kernel limitations.
-- Determine arch from the source and any bundled architecture-specific code; do not blindly mark every DKMS package as any.
+- A DKMS package that ships only source files is normally architecture-independent and should use arch=('any'). If it includes architecture-specific helper binaries or other prebuilt payloads, determine the correct architecture from those actual files and follow the current Arch guideline.
 
 Kernel headers are installed by users for the kernel variants they actually run. A DKMS package should not force the default linux-headers package onto users of another kernel.
 
@@ -118,7 +118,7 @@ Start with [non-free applications package guidelines](https://wiki.archlinux.org
 - Read the EULA and license terms before packaging. Determine whether the license permits redistribution of the installer, archive, extracted binaries, bundled libraries, fonts, and update metadata.
 - Do not upload or mirror vendor files that may not legally be redistributed. If redistribution is prohibited but the AUR/package workflow permits user-supplied files, reference the exact expected filename and instruct the user to obtain it from the vendor and place it in the build source directory.
 - Never bypass authentication, DRM, license checks, regional restrictions, or vendor access controls to obtain a source.
-- Use -bin naming when distributing prebuilt deliverables while upstream source is available, subject to the AUR naming guidance and any nonfree-specific rules.
+- Apply the current nonfree naming rule rather than blindly adding -bin: when distributing prebuilt deliverables while upstream source is available, the general AUR guidance commonly uses -bin; for non-free software whose source is unavailable, the Arch nonfree guideline specifically says not to use -bin. Check existing package names and the live guideline.
 - Inspect vendor installers without executing them where possible. If execution is necessary for extraction, use a disposable unprivileged environment and understand the script before running it.
 - Do not assume a proprietary installer can be safely run in prepare() or package(). Prefer extracting files in a controlled build step and staging only the intended paths.
 - Include required license notices and attribution in the package. Do not include secrets, user-specific activation data, or embedded credentials.
