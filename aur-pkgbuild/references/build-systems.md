@@ -147,11 +147,10 @@ check() {
 }
 ~~~
 
-Adapt the command path to upstream's actual main package and adapt the test command to the project's test layout. The sample check() assumes tests can run with dependencies fetched in prepare(). Projects without Go modules may need a go.mod generated during prepare(), but running go mod init/tidy can resolve changing dependencies and harm reproducibility; prefer fixing that upstream or document the compromise. If vendor/modules.txt exists and is current, -mod=vendor may be appropriate.
+Adapt the command path to upstream's actual main package and adapt the test command to the project's test layout. The sample check() assumes tests can run with dependencies fetched in prepare(). Add a package() function that installs the actual binary or binaries into the correct package paths; do not assume the output name equals pkgname. Projects without Go modules may need a go.mod generated during prepare(), but running go mod init/tidy can resolve changing dependencies and harm reproducibility; prefer fixing that upstream or document the compromise. If vendor/modules.txt exists and is current, -mod=vendor may be appropriate. Most upstream Makefiles overwrite GOFLAGS; patch them to respect packaging flags or invoke go build directly after verifying the intended build targets.
 
 ## Rust / Cargo
 
-~~~
 The following is a starting point for a stable-toolchain project with a valid Cargo.lock and a single executable whose package name matches its binary name. Adapt package() for libraries, multiple binaries, assets, and other installable files.
 
 ~~~
@@ -186,10 +185,9 @@ package() {
 }
 ~~~
 
-- The target triple in cargo fetch must match the build host/target; the example derives the host triple from the installed rustc. Cross-compilation requires the intended target triple instead.
 - Cargo.lock must exist and be consistent with Cargo.toml for --locked/--frozen. Do not invent or silently regenerate a lockfile for a release package.
-- The conditional RUSTUP_TOOLCHAIN assignment avoids overriding an upstream rust-toolchain or rust-toolchain.toml file. If upstream requires nightly and has no toolchain file, set RUSTUP_TOOLCHAIN=nightly deliberately.
 - The target triple in cargo fetch must match the build host/target; the example derives the host triple from the active rustc. Cross-compilation requires the intended target triple instead.
+- The conditional RUSTUP_TOOLCHAIN assignment avoids overriding an upstream rust-toolchain or rust-toolchain.toml file. If upstream requires nightly and has no toolchain file, set RUSTUP_TOOLCHAIN=nightly deliberately.
 - --locked prevents Cargo.lock changes. --frozen additionally prevents network access during later Cargo commands, using the cache populated in prepare().
 - Use --all-features only if that is the intended package configuration. Feature selection changes dependencies and resulting behavior.
 - Cargo fetch should be in prepare() so later phases can run offline.
