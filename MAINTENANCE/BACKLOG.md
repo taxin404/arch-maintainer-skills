@@ -42,6 +42,9 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Evidence: inline links with balanced parentheses, angle destinations, reference definitions, local path/fragment resolution, traversal and symlink escapes; inline/fenced code are ignored. Heading slug IDs are not validated because renderers differ.
 - [x] Add regression tests for reference-style links, nested parentheses, angle paths with spaces, fragments, traversal/symlink escapes, inline/fenced code, malformed/unterminated frontmatter, and metadata types.
   - Evidence: both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f passed.
+- [x] Document the Arch `devtools` prerequisite for `pkgctl` and clean-chroot workflows.
+  - Evidence: README.md; current devtools(7) and pkgctl(1) documentation.
+
 - [x] Verify Skills CLI command syntax and Node.js prerequisite against the current official CLI documentation.
   - Evidence: README.md records --all, --skill, -g/--global, list/update commands, and Node.js >=22.20; this verifies documented syntax, not installation in every agent client.
 - [ ] Review skill boundaries and progressive disclosure to avoid duplicated or conflicting rules.
