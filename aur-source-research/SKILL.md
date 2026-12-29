@@ -47,13 +47,13 @@ Important distinctions:
 - VCS sources normally use `SKIP` because the fetched checkout changes; pin a branch, tag, or commit when the packaging goal requires it.
 - Put upstream-published signing keys in `validpgpkeys` only after verifying their full fingerprints through an independent trusted channel.
 
-Generate candidate checksum fields with:
+After an existing PKGBUILD and its referenced files have been reviewed, generate candidate checksum fields with:
 
 ```sh
 makepkg -g
 ```
 
-Then compare the generated values with upstream's published values where available.
+`makepkg -g` evaluates the PKGBUILD and fetches its declared sources, so it is not a safe way to inspect an unreviewed recipe. Then compare generated values with upstream-published values where available; a locally generated checksum proves byte identity for that download, not publisher authenticity.
 
 ## 4. Inspect licensing and redistribution
 
