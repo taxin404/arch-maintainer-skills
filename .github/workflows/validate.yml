@@ -23,6 +23,9 @@ jobs:
       - name: Validate skill metadata and local links
         run: python3 scripts/validate-skills.py
 
+      - name: Test validator
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+
       - name: Check shell syntax
         run: |
           bash -n install.sh
