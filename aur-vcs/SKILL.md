@@ -1,15 +1,17 @@
 ---
 name: aur-vcs
-description: "Creates and maintains Arch Linux development packages that track Git, Subversion, Mercurial, Bazaar, or Darcs sources, including source selectors, pkgver(), submodules, and update policy. Use for -git and other VCS-tracking PKGBUILDs."
+description: "Creates and maintains Arch Linux development packages that track Git, Subversion, Mercurial, Bazaar, Fossil, and other VCS sources, including native makepkg selectors, manual prepare() checkouts, pkgver(), submodules, and update policy. Use for -git and other VCS-tracking PKGBUILDs."
 ---
 
 # VCS packages
 
 VCS packages track a moving upstream revision. Use them for development snapshots, not as a substitute for a normal stable-release package.
 
+Current makepkg natively supports Git, Subversion, Mercurial, Bazaar, and Fossil VCS sources. Other systems, such as CVS or Darcs, are not native VCS source types in PKGBUILD(5); their repositories must be retrieved manually in prepare() with an explicitly reviewed, reproducible process. Do not invent source protocols such as darcs+https:// or cvs+https:// and assume makepkg understands them.
+
 ## Naming and metadata
 
-Use a suffix that identifies the VCS source when appropriate, such as `-git`, `-svn`, `-hg`, `-bzr`, or `-darcs`. The VCS guideline recommends a `RELEASE.rREVISION` version shape when a release/revision model exists, or `rREVISION` when upstream has no public release or tags. The pacman package also ships `/usr/share/pacman/PKGBUILD-vcs.proto`. Confirm source handling with the installed makepkg version.
+Use a suffix that identifies the VCS source when appropriate, such as `-git`, `-svn`, `-hg`, `-bzr`, `-fossil`, `-cvs`, or `-darcs`. The VCS guideline recommends a `RELEASE.rREVISION` version shape when a release/revision model exists, or `rREVISION` when upstream has no public release or tags. The pacman package also ships `/usr/share/pacman/PKGBUILD-vcs.proto`. Confirm source handling with the installed makepkg version.
 
 Use `provides` and `conflicts` only when the development package is intended to satisfy or replace the stable package. A versioned provides value may be needed when consumers require versioned dependency satisfaction.
 
@@ -27,7 +29,8 @@ sha256sums=('SKIP')
 - A branch selector follows moving development.
 - A tag selector follows a named tag and is not the same as a branch.
 - A commit selector pins a specific revision.
-- VCS source checksums normally use `SKIP` because the checkout changes over time; explain why if asked.
+- Moving VCS checkouts commonly use `SKIP` because the checkout changes over time; explain why if asked. For immutable/pinned Git sources, makepkg supports deterministic export/checksum use in suitable cases; verify the current PKGBUILD(5) behavior before choosing `SKIP` automatically.
+- Git also supports the `?signed` query for checking signed revisions; use it only when the upstream signing model and trusted keys are understood.
 - Verify any signed revision/key details against upstream.
 
 ## pkgver()
