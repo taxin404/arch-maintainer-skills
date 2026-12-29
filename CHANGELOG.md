@@ -2,6 +2,10 @@
 
 ## Unreleased — full Arch package maintenance and cross-agent continuity
 
+- Added worked package-maintenance scenarios for stable source, VCS, prebuilt binary, split, and service packages; all examples are explicitly illustrative and non-buildable until verified for a real upstream project.
+- Added a manual project/package monitoring cadence and a release/promotion-readiness checklist without claiming that automated monitoring is configured.
+- Clarified `pkgctl repo create` authentication and side effects, and tightened Skills CLI installation documentation for all-agent and client-specific targeting.
+
 - Renamed the project identity from aur-skills to arch-maintainer-skills to reflect its broader scope.
 - Added arch-maintainer as the default end-to-end coordinator for local PKGBUILDs, AUR, official Arch packaging repositories, and custom pacman repositories.
 - Added arch-repository-maintenance for official Arch Git packaging workflows and independently operated custom binary repositories.
