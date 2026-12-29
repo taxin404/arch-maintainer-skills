@@ -1,11 +1,11 @@
 ---
 name: aur-workflow
-description: "Coordinates Arch Linux and AUR packaging tasks from upstream research through PKGBUILD creation, building, auditing, submission, and maintenance. Use for broad or multi-stage packaging requests that need the right specialist workflow."
+description: "Coordinates AUR-focused and local PKGBUILD tasks from upstream research through authoring, building, auditing, submission, and maintenance. Use for multi-stage AUR work; use arch-maintainer for workflows spanning official or custom repositories."
 ---
 
 # AUR workflow coordinator
 
-Use this skill as the entry point for broad Arch Linux packaging and AUR tasks. It is a router and quality gate; specialist skills contain the detailed procedures. For the AUR-relevant ArchWiki article map and specialist-guide catalogue, consult [the ArchWiki coverage map](references/archwiki-coverage.md). Load only the specialist references relevant to the current task.
+Use this skill for AUR-centric and local PKGBUILD workflows. For a task spanning local recipes, AUR, official Arch packaging repositories, or custom repositories, start with the broader arch-maintainer skill. This skill remains an AUR-specific router and quality gate; specialist skills contain the detailed procedures. For the AUR-relevant ArchWiki article map and specialist-guide catalogue, consult [the ArchWiki coverage map](references/archwiki-coverage.md). Load only the specialist references relevant to the current task.
 
 ## Operating principles
 
