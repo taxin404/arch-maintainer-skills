@@ -1,3 +1,25 @@
+## 2026-12-29 — Pass corrected real-package remote-build workflow
+
+**Changes made:**
+- Applied the corrected archive-audit invocation to the separate `taxin404/bclone-remote-build-test` mirror.
+- Updated PR #1's validation section with the successful real-package run and its limits.
+
+**Validation:**
+- Git source retrieval and SHA-256 verification passed for `bclone 1.76.2-1`.
+- Go compilation and package archive creation passed.
+- Package archive inspection and metadata checks passed.
+- Namcap archive audit passed using `namcap "$package"`; the tool reported non-fatal warnings.
+- Package and audit/environment artifacts were uploaded successfully.
+- Successful run: https://github.com/taxin404/bclone-remote-build-test/actions/runs/52492536529
+- The run used a disposable Arch Linux container on x86_64. It was not a devtools clean-chroot build and did not test aarch64 or armv7h.
+- No package was installed, runtime-tested, signed, or published.
+
+**Remaining gates:**
+- Obtain independent Arch packager/Package Maintainer review of privileged official-repository creation, promotion, and retirement procedures.
+- Complete the owner's final review; PR #1 remains draft.
+
+---
+
 # Work log
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
