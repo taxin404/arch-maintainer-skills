@@ -1,0 +1,94 @@
+---
+name: aur-workflow
+description: "Coordinates Arch Linux and AUR packaging tasks from upstream research through PKGBUILD creation, building, auditing, submission, and maintenance. Use for broad or multi-stage packaging requests that need the right specialist workflow."
+---
+
+# AUR workflow coordinator
+
+Use this skill as the entry point for broad Arch Linux packaging and AUR tasks. It is a router and quality gate; specialist skills contain the detailed procedures.
+
+## Operating principles
+
+1. Inspect the repository, upstream project, current PKGBUILD, and user goal before proposing changes.
+2. Separate verified facts from assumptions. Never invent package metadata, checksums, fingerprints, dependencies, release versions, or AUR state.
+3. Prefer current primary sources: upstream release pages and source repositories, ArchWiki, Arch man pages, official Arch project documentation, and the AUR package page.
+4. Use the narrowest specialist skills needed. Do not load every skill for a simple question.
+5. Preserve user changes. Do not overwrite an existing PKGBUILD, patch, .install file, or repository state without inspecting it first.
+6. Never run makepkg as root. Treat package scripts and upstream build instructions as untrusted code until reviewed.
+7. Report checks actually run, checks not run, and any remaining uncertainty.
+
+## Route the task
+
+| User task | Skill |
+|---|---|
+| Identify upstream project, releases, sources, dependencies, or license | [aur-source-research](../aur-source-research/SKILL.md) |
+| Create, explain, or refactor a PKGBUILD | [aur-pkgbuild](../aur-pkgbuild/SKILL.md) |
+| Check package naming, fields, filesystem layout, or AUR rules | [aur-package-standards](../aur-package-standards/SKILL.md) |
+| Download sources, build, configure makepkg, or use clean chroots | [aur-build](../aur-build/SKILL.md) |
+| Review PKGBUILD/package security, lint, test, or validate | [aur-quality](../aur-quality/SKILL.md) |
+| Submit, update, adopt, disown, or handle AUR requests | [aur-maintenance](../aur-maintenance/SKILL.md) |
+| Track a Git/SVN/Hg/Bzr/Darcs development branch | [aur-vcs](../aur-vcs/SKILL.md) |
+| Install, upgrade, remove, query, or repair system packages | [arch-pacman](../arch-pacman/SKILL.md) |
+| Use yay, paru, pikaur, aura, or another AUR helper | [aur-helpers](../aur-helpers/SKILL.md) |
+| Diagnose failed builds, dependencies, signatures, or pacman errors | [aur-troubleshooting](../aur-troubleshooting/SKILL.md) |
+
+## Standard package lifecycle
+
+### 1. Establish the target
+
+Record:
+
+- Upstream project and canonical repository/site.
+- Intended package name and whether it is a stable release, VCS build, or prebuilt binary.
+- Target architecture and whether the output is architecture-independent.
+- Existing official-repository and AUR packages.
+- Required files, services, desktop integration, and runtime behavior.
+
+Ask only for missing information that blocks a correct package. Otherwise state reasonable assumptions and continue with research.
+
+### 2. Research upstream
+
+Use [aur-source-research](../aur-source-research/SKILL.md) to identify a stable source archive or pinned VCS source, verify release provenance, locate authoritative checksums/signatures, inspect license terms, and map dependencies. Record the exact upstream release/tag/commit used.
+
+### 3. Design the PKGBUILD
+
+Use [aur-pkgbuild](../aur-pkgbuild/SKILL.md) and [aur-package-standards](../aur-package-standards/SKILL.md). Keep functions minimal, use standard install paths, quote variables, and separate runtime dependencies from build/check dependencies.
+
+Do not copy an upstream install script blindly. Understand what it changes and translate it into packaging operations where possible.
+
+### 4. Build
+
+Use [aur-build](../aur-build/SKILL.md). Review makepkg configuration, verify source integrity, build as an unprivileged user, and prefer a clean chroot for final validation. Never use `sudo makepkg`.
+
+### 5. Audit and test
+
+Use [aur-quality](../aur-quality/SKILL.md). Review the PKGBUILD before executing it, run ShellCheck and namcap, inspect the package archive, test installation/removal in a disposable environment, and verify dependencies and packaged paths.
+
+### 6. Prepare AUR metadata and submission
+
+Use [aur-maintenance](../aur-maintenance/SKILL.md). Regenerate .SRCINFO after every metadata change, confirm no official/AUR duplicate, review the final diff, and push only with explicit authorization.
+
+### 7. Maintain
+
+Monitor upstream changes and user reports. For VCS packages, do not create commits solely to publish new pkgver output when no package recipe change is needed. When maintenance is no longer possible, use the AUR's supported disown/request workflow rather than abandoning the package.
+
+## Safe command policy
+
+- Read a command's man page when flags or behavior are uncertain.
+- Prefer inspection and dry-run commands before mutation.
+- Never add `--noconfirm`, `--nodeps`, `--skipchecksums`, or `--skippgpcheck` to a normal workflow.
+- Avoid partial package database upgrades such as `pacman -Sy package`; use a full system upgrade with installation.
+- Do not delete package caches, lock files, or build directories until their contents and ownership are understood.
+- Ask before pushing to AUR, deleting branches/files, disowning/adopting packages, or submitting package merge/deletion requests.
+
+## Final response checklist
+
+For a completed packaging task, report:
+
+- Files created or changed.
+- Upstream version/tag/commit and source provenance.
+- Dependencies added and why.
+- Validation/build commands run and their results.
+- Whether .SRCINFO was regenerated.
+- Any manual tests not performed.
+- Exact next step, including whether a remote AUR push is still pending.

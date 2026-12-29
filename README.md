@@ -1,77 +1,123 @@
 # aur-skills
 
-A collection of AI agent skills covering diverse topics for enhanced productivity and better adherence to requirements.
+A practical, agent-agnostic skill collection for **Arch Linux packaging, AUR maintenance, pacman, and AUR helpers**.
+
+Each top-level skill is independently installable and follows the [Agent Skills specification](https://agentskills.io/specification). The collection favors verified Arch guidance, safe defaults, reproducible workflows, and explicit uncertainty over invented packaging facts.
 
 ## Skills
 
-### AUR (Arch User Repository)
-- **aur-guides** - Master dispatcher for AUR package development
-- **aur-pkgbuild** - PKGBUILD creation and syntax
-- **aur-package-guidelines** - Arch Linux packaging standards
-- **aur-submission** - AUR submission and maintenance
-- **aur-audit** - Package auditing and validation
-- **aur-makepkg** - Build process configuration
-- **aur-vcs-packages** - Version Control System packages
-- **aur-pacman** - Pacman usage guide
-- **aur-helpers** - AUR helper tools (yay, paru, etc.)
+| Skill | Use it for |
+|---|---|
+| [aur-workflow](aur-workflow/SKILL.md) | Route an end-to-end Arch/AUR task to the right specialist skill |
+| [aur-source-research](aur-source-research/SKILL.md) | Research upstream releases, source archives, licenses, checksums, and dependencies |
+| [aur-pkgbuild](aur-pkgbuild/SKILL.md) | Create and modify PKGBUILDs |
+| [aur-package-standards](aur-package-standards/SKILL.md) | Apply Arch packaging conventions and AUR submission policy |
+| [aur-build](aur-build/SKILL.md) | Configure and run makepkg builds, including clean builds |
+| [aur-quality](aur-quality/SKILL.md) | Review, test, audit, and security-check PKGBUILDs and package archives |
+| [aur-maintenance](aur-maintenance/SKILL.md) | Submit, update, adopt, and maintain AUR packages |
+| [aur-vcs](aur-vcs/SKILL.md) | Package software from Git and other version-control systems |
+| [aur-troubleshooting](aur-troubleshooting/SKILL.md) | Diagnose packaging, build, dependency, and package-manager failures |
+| [arch-pacman](arch-pacman/SKILL.md) | Use pacman safely for system package management |
+| [aur-helpers](aur-helpers/SKILL.md) | Use yay, paru, pikaur, and other AUR helpers responsibly |
 
-## Installation
+## Install
 
-### Easy Way:
-```shell
-npx skills add https://github.com/taxin-404/aur-skills
+### Install with the Skills CLI
+
+Install all skills into the current project:
+
+```sh
+npx skills add taxin404/aur-skills --all
 ```
 
-Each skill (`aur-guides` and the 8 specialized skills) is its own top-level
-directory in this repo, and needs its own symlink. Most agent tools
-(including Claude Code) only scan the *top level* of the skills directory -
-they don't discover skills nested inside another skill's folder - so linking
-just `aur-guides` will register the dispatcher but leave the specialized
-skills invisible to `@aur-pkgbuild`, `@aur-makepkg`, etc.
+Install globally for the current user:
 
-Symlink every skill directory into your tool's skills path:
-
-```bash
-for skill in aur-guides aur-audit aur-helpers aur-makepkg \
-             aur-package-guidelines aur-pacman aur-pkgbuild \
-             aur-submission aur-vcs-packages; do
-  ln -s "/path/to/aur-skills/$skill" "/tool/install/path/$skill"
-done
+```sh
+npx skills add taxin404/aur-skills --all -g
 ```
 
-Replace `/path/to/aur-skills` with the actual path to this repository on your machine, and `/tool/install/path` with your tool's specific path (see table below). A ready-made `install.sh` that does this for you is included in the repo root.
+Install selected skills only:
 
-## Supported Tools
+```sh
+npx skills add taxin404/aur-skills --skill aur-pkgbuild --skill aur-quality
+```
 
-| Tool | Install Path | How to Invoke |
-| :--- | :--- | :--- |
-| Claude Code | `~/.claude/skills/` | `Use @aur-guides to help me create...` |
-| Gemini CLI | `~/.gemini/skills/` | `Use aur-guides to help me create...` |
-| Codex | `~/.agents/skills/` | `Use aur-guides to help me create...` |
-| OpenCode | `~/.config/opencode/skills/` | `Use aur-guides to help me create...` |
-| Cursor | `~/.cursor/skills/` | `@aur-guides help me create...` |
-| Windsurf | `~/.codeium/windsurf/skills/` | `@aur-guides help me create...` |
-| Antigravity | `~/.gemini/antigravity/skills/` | `Use @aur-guides to help me create...` |
+The CLI can discover the individual top-level skills in this repository. Use `npx skills list` to inspect installed skills and `npx skills update` to update them.
 
-## Usage
+### Install with symlinks
 
-After installation, simply ask the AI agent about AUR-related tasks:
+Clone the repository, then point the installer at the skills directory used by your agent:
 
-> "Use @aur-guides to help me create a PKGBUILD for my project"
-> "Use @aur-makepkg to build this package"
-> "Use @aur-submission to submit my package to the AUR"
+```sh
+git clone https://github.com/taxin404/aur-skills.git
+cd aur-skills
 
-The aur-guides skill is the main/router skill that will dispatch to the appropriate specialized skill based on your query.
-The other skills are specialized in specific isolated tasks, intended for more fine-grained work and higher token efficiency.
+# Example: Codex / shared agent skills directory
+./install.sh ~/.agents/skills
 
-## Credits
+# Example: Claude Code
+./install.sh ~/.claude/skills
 
-Based on [Pahheb/pahheb-skills](https://github.com/Pahheb/pahheb-skills).
-This version restructures the skills so every specialized skill is
-independently discoverable (see `CHANGELOG.md`) and corrects several
-inaccurate commands/config examples across the AUR helper and pacman
-guides.
+# Refresh symlinks managed in that target directory
+./install.sh --update ~/.agents/skills
+```
+
+The installer discovers every direct child directory containing `SKILL.md`; there is no separate list to keep in sync. It creates symlinks and does not replace real files or directories. `--update` only retargets existing symlinks; it still leaves real paths untouched.
+
+## How to use the collection
+
+Start with `aur-workflow` for broad or multi-stage tasks. For a focused request, invoke the relevant skill directly. Examples:
+
+- "Use aur-source-research to identify the correct upstream release archive and verify its checksum."
+- "Use aur-pkgbuild to write a PKGBUILD for this project."
+- "Use aur-quality to review this PKGBUILD and the built package."
+- "Use aur-maintenance to prepare an AUR update and regenerate .SRCINFO."
+- "Use aur-troubleshooting to diagnose this makepkg failure."
+
+Skills are instructions, not a substitute for judgment. Agents should inspect the actual project, confirm current upstream facts, and explain any checks they could not run.
+
+## Safety model
+
+- Never run `makepkg` as root.
+- Treat PKGBUILDs, source archives, install scripts, patches, and helper output as untrusted until reviewed.
+- Do not fabricate source URLs, checksums, PGP fingerprints, dependency names, or release versions.
+- Do not disable checksum or signature verification to make a build pass.
+- Do not use `pacman -Sy` as a standalone update pattern on a rolling-release system.
+- Do not push to the AUR, adopt/disown a package, or submit deletion/merge requests without clear user authorization.
+- Show destructive commands and explain their impact before asking the user to run them.
+
+## Compatibility
+
+The skills use the open Agent Skills format and are intended for compatible coding agents. Agent discovery and installation paths vary by client; use the client's documented skill installation mechanism when available.
+
+## Development and validation
+
+Run the repository checks before submitting changes:
+
+```sh
+python3 scripts/validate-skills.py
+bash -n install.sh
+bash tests/test-installer.sh
+```
+
+The GitHub Actions workflow runs these checks on pushes and pull requests.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for authoring conventions and review expectations.
+
+## Sources
+
+Packaging guidance should be checked against primary documentation, especially:
+
+- [ArchWiki: AUR submission guidelines](https://wiki.archlinux.org/title/AUR_submission_guidelines)
+- [ArchWiki: PKGBUILD](https://wiki.archlinux.org/title/PKGBUILD)
+- [ArchWiki: Creating packages](https://wiki.archlinux.org/title/Creating_packages)
+- [ArchWiki: makepkg](https://wiki.archlinux.org/title/Makepkg)
+- [ArchWiki: .SRCINFO](https://wiki.archlinux.org/title/.SRCINFO)
+- [ArchWiki: namcap](https://wiki.archlinux.org/title/Namcap)
+- [Agent Skills specification](https://agentskills.io/specification)
+
+ArchWiki is community-maintained documentation. When behavior is version-sensitive, confirm it against the installed man page and current Arch project documentation.
 
 ## License
 
-MIT License. Feel free to contribute.
+This repository's skill instructions, scripts, and documentation are distributed under the MIT License. See [LICENSE](LICENSE). This license does not change the license of software packaged by an individual PKGBUILD.

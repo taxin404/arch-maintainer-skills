@@ -1,0 +1,120 @@
+---
+name: aur-build
+description: "Builds Arch Linux packages with makepkg, configures build environments, verifies sources, manages caches and logs, and uses clean build environments. Use when running or debugging a package build."
+---
+
+# Building packages with makepkg
+
+Use makepkg from an ordinary user account. A PKGBUILD is executable shell code; running it as root gives that code unnecessary system-wide authority.
+
+## Preflight
+
+1. Review the PKGBUILD and all referenced install files, patches, and scripts.
+2. Ensure `base-devel` is installed.
+3. Confirm the package is being built as a non-root user.
+4. Review `/etc/makepkg.conf`, user makepkg configuration, and relevant environment variables.
+5. Check disk space and available memory.
+6. Verify that source URLs and integrity fields are intentional.
+
+Never use `sudo makepkg`. Do not run a build copied from an unknown source without reviewing it first.
+
+## Core commands
+
+```sh
+# Verify that sources can be retrieved and integrity checks pass
+makepkg --verifysource
+
+# Download and extract sources without building
+makepkg --nobuild
+
+# Build, installing missing dependencies through pacman when configured
+makepkg --syncdeps
+
+# Clean package files after a successful build
+makepkg --clean
+
+# Clean build directories before the build
+makepkg --cleanbuild --syncdeps
+
+# Regenerate repository metadata
+makepkg --printsrcinfo > .SRCINFO
+
+# Build without cleaning the working tree
+makepkg --syncdeps
+```
+
+Check `makepkg --help` and `makepkg(8)` for current flags. Flags are easy to misremember; do not invent options such as a separate --noprepare switch.
+
+## Build stages
+
+1. Parse and validate the PKGBUILD.
+2. Acquire source files and perform integrity checks.
+3. Extract sources and run `prepare()`.
+4. Resolve build dependencies when requested.
+5. Run `build()` and optional `check()`.
+6. Run `package()` to stage files under `$pkgdir`.
+7. Generate package metadata and archive.
+
+When a build fails, identify the exact stage and first meaningful error. Later messages are often consequences rather than the root cause.
+
+## Clean and isolated builds
+
+A clean chroot is the preferred final test because it avoids accidentally relying on undeclared packages already installed on the host.
+
+Use current Arch `devtools` documentation and the installed man page for tools such as `extra-x86_64-build` or `pkgctl build`. Their interfaces can change; confirm the syntax available on the target system rather than copying an old command blindly.
+
+If a clean chroot cannot be used, record that limitation and perform a clean local build after reviewing the host environment. Do not describe a host build as a clean chroot build.
+
+## Configuration
+
+Review these configuration locations:
+
+- `/etc/makepkg.conf`
+- `/etc/makepkg.conf.d/*.conf`
+- `$XDG_CONFIG_HOME/pacman/makepkg.conf` when supported by the installed version
+- `~/.makepkg.conf` where still used
+
+Relevant settings include:
+
+- `MAKEFLAGS` for parallel compilation.
+- `BUILDDIR` for build directory placement.
+- `PKGDEST` for package output.
+- `SRCDEST` for downloaded source cache.
+- `LOGDEST` for logs.
+- `PKGEXT` for package archive format.
+- `OPTIONS` and `BUILDENV` for makepkg behavior.
+
+Do not disable signature verification or strip integrity checks as a convenience. Prefer user-level drop-ins over modifying system-wide defaults without permission.
+
+## Logs and diagnosis
+
+Capture output when needed:
+
+```sh
+set -o pipefail
+makepkg --syncdeps 2>&1 | tee build.log
+```
+
+Use `set -o pipefail` so a failing makepkg process is not hidden by tee. Preserve the first error and enough context to reproduce the issue.
+
+For a failed stage, inspect:
+
+- The exact command and working directory.
+- Whether the dependency belongs in depends, makedepends, or checkdepends.
+- Whether source files are stale or incomplete.
+- Whether a build directory was reused unexpectedly.
+- Whether the build relies on network access during compilation.
+- Whether the upstream build system changed.
+
+## Output and cleanup
+
+Inspect generated packages before installation. Do not install a package merely because makepkg completed. Confirm the package name/version, architecture, dependency metadata, and archive contents first.
+
+Avoid deleting the entire source cache or package cache as a generic fix. Remove only the specific stale build output when its contents are understood. See [aur-troubleshooting](../aur-troubleshooting/SKILL.md) for targeted recovery.
+
+## Primary references
+
+- [makepkg](https://wiki.archlinux.org/title/Makepkg)
+- [makepkg(8)](https://man.archlinux.org/man/makepkg.8)
+- [makepkg.conf(5)](https://man.archlinux.org/man/makepkg.conf.5)
+- [devtools](https://gitlab.archlinux.org/archlinux/devtools)

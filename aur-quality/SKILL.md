@@ -1,0 +1,131 @@
+---
+name: aur-quality
+description: "Reviews and validates Arch PKGBUILDs and built package archives for correctness, security, dependencies, filesystem layout, and policy compliance. Use before AUR submission, after recipe changes, or when a package needs a thorough audit."
+---
+
+# PKGBUILD and package quality assurance
+
+A successful build does not prove a package is correct or safe. Review the recipe before execution, then validate the generated archive and test behavior in a disposable environment.
+
+## 1. Review before running
+
+Read the entire PKGBUILD and every referenced local file, including .install scripts, patches, desktop files, and helper scripts.
+
+Look for:
+
+- Commands with side effects outside the build directory.
+- Network access inside package(), unexpected downloads, or self-updating installers.
+- `sudo`, root checks, user/group creation, service activation, or host configuration changes.
+- Unpinned or unexpected sources and weak integrity handling.
+- Shell constructs that expand untrusted input or write outside `$srcdir`/`$pkgdir`.
+- Vendored libraries, bundled binaries, license conflicts, and unnecessary permissions.
+- Commands that disable signature/checksum verification or suppress failures.
+
+Do not execute a suspicious PKGBUILD merely to see what happens.
+
+## 2. Static checks
+
+Install tools from the official repositories and run:
+
+```sh
+bash -n PKGBUILD
+shellcheck --shell=bash --exclude=SC2034,SC2154,SC2164 PKGBUILD
+namcap PKGBUILD
+```
+
+The ShellCheck exclusions are common for PKGBUILD metadata and makepkg-provided variables; do not suppress unrelated warnings globally. Prefer inline, narrow suppressions with an explanation if a warning is genuinely unavoidable.
+
+Namcap uses:
+- `E:` for errors that should be fixed.
+- `W:` for warnings that need investigation.
+- `I:` for optional information.
+
+Do not add `|| true` to CI just to make the audit step green. Investigate the output and document any justified exception.
+
+## 3. Build and inspect
+
+Build as an unprivileged user, preferably in a clean chroot. Then run:
+
+```sh
+namcap PKGBUILD
+namcap ./*.pkg.tar.zst
+
+# Inspect archive paths without extracting to the live filesystem
+bsdtar -tf package.pkg.tar.zst
+
+# Inspect metadata from the built archive
+pacman -Qip package.pkg.tar.zst
+```
+
+Check for:
+
+- Expected files only; no source tree, build cache, or temporary artifacts.
+- Correct executable/library/data paths.
+- No world-writable files or unexpected SUID/SGID bits.
+- Correct ownership metadata and file modes.
+- No accidental files under /home, /root, /tmp, or arbitrary root paths.
+- Correct package architecture and dependency metadata.
+- Correct licenses and packaged license files.
+
+Use read-only inspection first. Do not extract an untrusted package archive over the host filesystem.
+
+## 4. Dependency validation
+
+- Compare PKGBUILD dependencies with build-system manifests and actual runtime needs.
+- Inspect ELF metadata with `readelf -d` and `readelf -l`.
+- Use namcap as a source of hints, not as proof of completeness.
+- Review dynamically loaded plugins and optional features that static ELF metadata cannot reveal.
+- Test the package in a clean environment so undeclared host dependencies are not masked.
+
+Do not run untrusted binaries as root. Avoid using `ldd` on unknown executables; use static inspection tools first.
+
+## 5. Functional tests
+
+Where appropriate, test in a disposable Arch VM or container:
+
+1. Install the generated package.
+2. Run the primary executable and basic health check.
+3. Verify expected desktop files, icons, MIME entries, services, or libraries.
+4. Check logs and runtime errors.
+5. Remove the package and confirm user data is not unexpectedly deleted.
+6. Test upgrade behavior when configuration files or service units are involved.
+
+A service package should install its unit but should not automatically start or enable it during installation.
+
+## 6. Source and supply-chain checks
+
+- Verify source checksums for the exact version being built.
+- Verify upstream signatures when available and validate key fingerprints independently.
+- Inspect submodules, vendored dependencies, GitHub release attachments, and binary blobs.
+- Confirm package build steps do not silently fetch changing dependencies.
+- Avoid mutable upstream URLs for release packages where versioned URLs are available.
+
+## 7. .SRCINFO consistency
+
+Regenerate metadata after changing PKGBUILD metadata:
+
+```sh
+makepkg --printsrcinfo > .SRCINFO
+git diff -- PKGBUILD .SRCINFO
+```
+
+The .SRCINFO diff should reflect the intended metadata changes. A stale .SRCINFO makes AUR metadata inconsistent with the PKGBUILD.
+
+## 8. Reproducibility
+
+Prefer deterministic upstream build modes and stable source inputs. Do not set `SOURCE_DATE_EPOCH` to the current time inside the PKGBUILD; it must be derived from stable source metadata when applicable. Use the current Arch reproducible-build tooling and document any known non-reproducible inputs.
+
+## CI guidance
+
+CI should fail when required checks fail. A minimal lint job can run bash -n, ShellCheck, metadata validation, and namcap. A full package build belongs in a controlled Arch environment with explicit dependency setup; do not pretend an Ubuntu-only metadata job verifies an Arch package build.
+
+## Audit report
+
+Report each finding with severity, evidence, impact, and a suggested correction. Separate definite defects from warnings and questions. Never claim a package is secure or fully validated based solely on namcap or a successful makepkg run.
+
+## Primary references
+
+- [namcap](https://wiki.archlinux.org/title/Namcap)
+- [Creating packages](https://wiki.archlinux.org/title/Creating_packages)
+- [Package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
+- [Reproducible builds](https://reproducible-builds.org/)
