@@ -1,494 +1,149 @@
 ---
 name: aur-pkgbuild
-description: Comprehensive guide for creating and editing PKGBUILD files - the core build scripts used by makepkg to create Arch Linux packages.
+description: "Creates, explains, and refactors Arch Linux PKGBUILD files, including metadata, dependencies, sources, integrity checks, package functions, split packages, and language-specific build patterns. Use when authoring or changing a PKGBUILD."
 ---
 
-# Skill: aur-pkgbuild
+# PKGBUILD authoring
 
-## Purpose
+A PKGBUILD is executable Bash input to makepkg. Design it as a small, auditable recipe that downloads verified source, builds without privileged side effects, and stages files under the package root.
 
-Comprehensive guide for creating and editing PKGBUILD files - the core build scripts used by makepkg to create Arch Linux packages. This skill covers all PKGBUILD variables, functions, and best practices for building packages for Arch Linux and the AUR.
+## Before editing
 
-## When to Use This Skill
+1. Inspect the upstream build system and project tree.
+2. Use [aur-source-research](../aur-source-research/SKILL.md) to establish version, source URL, license, dependencies, architecture, and integrity data.
+3. Read an existing PKGBUILD and preserve intentional local conventions unless they are incorrect.
+4. Check the current `PKGBUILD(5)` and `makepkg(8)` man pages when a field or function is uncertain.
 
-This skill should be used when:
-- Creating a new PKGBUILD from scratch
-- Editing or updating an existing PKGBUILD
-- Understanding PKGBUILD syntax and variables
-- Building split packages
-- Working with package functions (prepare, build, check, package)
-- Creating install scripts (.install files)
+For detailed CMake, Meson, Python, Go, Rust, Node.js, and Java patterns, consult [the build-system reference](references/build-systems.md). For Electron, modern .NET versus Mono, DKMS, precompiled kernel modules, fonts, web applications, proprietary software, and security-sensitive packages, consult [the specialized package decision guide](references/specialized-packages.md) and the matching current Arch guideline.
 
-## When NOT to Use This Skill
+Never invent a checksum, PGP fingerprint, dependency, URL, or version. Never execute a PKGBUILD as root.
 
-- For packages that will be submitted to official Arch repos (use different guidelines)
-- For non-Arch Linux distributions
-- For binary-only packages (use -bin suffix instead)
+## Canonical structure
 
-## PKGBUILD Variables Overview
-
-### Required Variables
+Use the conventional order below; omit fields that do not apply.
 
 ```bash
-pkgname=packagename        # Package name (lowercase, alphanumeric + @._+-)
-pkgver=1.0.0              # Upstream version (no hyphens, use _ instead)
-pkgrel=1                   # Release number (resets on new upstream version)
-arch=('x86_64')            # Target architecture(s)
-```
-
-### Optional but Recommended
-
-```bash
-pkgdesc="Description"     # Max ~80 chars, no self-referencing
-url="https://example.com"  # Official project URL
-license=('GPL-3.0-or-later')  # SPDX license identifier
-groups=()                  # Package groups (e.g., 'plasma')
-```
-
-## Package Naming
-
-### Rules
-- Only lowercase alphanumeric characters and: `@ . _ + -`
-- Cannot start with hyphen (`-`) or dot (`.`)
-- Should match upstream source tarball name when possible
-
-### Suffixes (AUR specific)
-- `-git`, `-svn`, `-hg`, `-bzr`, `-darcs` for VCS packages
-- `-bin` for prebuilt binaries (when source available)
-- Never use version numbers as suffix (e.g., not `libfoo2`)
-
-### Examples
-```bash
-pkgname=firefox            # Good: matches upstream
-pkgname=gtk3               # Good: version suffix for compatibility
-pkgname=screen-sidebar     # Good: alternate version with patch
-pkgname=code-git           # Good: VCS package
-pkgname=vim-bin           # Good: prebuilt binary
-```
-
-## Version Management
-
-### pkgver
-- Must match upstream version exactly
-- Can contain: letters, numbers, periods, underscores
-- **Cannot contain hyphens** - replace with underscore
-- Use `pkgver()` function for VCS packages
-
-```bash
-# If upstream is "v1.0.0", use:
-pkgver=1.0.0
-
-# If upstream is "release-1_0", use:
-pkgver=1_0
-```
-
-### pkgrel (Release)
-- Starts at 1 for each new upstream version
-- Increments for package-only fixes (PKGBUILD changes)
-- Resets to 1 when upstream releases new version
-
-### epoch
-- Used to force package to be "newer" than any previous version
-- Default is 0, rarely needed
-- Example: `epoch=1` makes `1:1.0.0-1` newer than any `0:x.x.x-x`
-
-## Dependencies
-
-### depends
-Runtime dependencies required to build AND run the package.
-```bash
-depends=('glibc>=2.20' 'gtk3')
-```
-
-### makedepends
-Dependencies only needed for building.
-```bash
-makedepends=('cmake' 'ninja')
-```
-**Note:** Do NOT include packages from `base-devel` (gcc, make, etc.)
-
-### checkdepends
-Dependencies only needed for running test suites.
-```bash
-checkdepends=('python-pytest')
-```
-
-### optdepends
-Optional features, not required for basic functionality.
-```bash
-optdepends=('cups: printing support'
-            'sane: scanner support')
-```
-
-### Architecture-specific dependencies
-```bash
-depends_x86_64=('lib32-glibc')
-```
-
-### Best Practices
-- **Never rely on transitive dependencies** - list ALL direct deps
-- Use `ldd` or `readelf` on binaries to find library deps
-- Use `namcap` to detect missing deps
-- Check scripts for required tools
-
-## Package Relations
-
-### provides
-What the package provides (libraries, virtual packages).
-```bash
-provides=('libfoo.so' 'qt5')
-provides=('qt=5.15.0')  # With version
-```
-**Note:** Do NOT include `$pkgname` - it's implicit.
-
-### conflicts
-Packages that cannot be installed alongside this one.
-```bash
-conflicts=('old-package' 'another-package')
-```
-
-### replaces
-Obsolete packages replaced by this one.
-```bash
-replaces=('wireshark-qt')  # For official repo packages
-```
-**Note:** Avoid in AUR - use `conflicts` and `provides` instead.
-
-## Sources and Integrity
-
-### source array
-```bash
-source=("${pkgname}-${pkgver}.tar.gz::https://example.com/download")
-source=('localfile.patch')
-source=('git+https://github.com/user/repo.git')
-```
-
-### Integrity variables
-```bash
-sha256sums=('abc123...')    # Recommended
-sha512sums=('def456...')    # Stronger
-b2sums=('ghi789...')        # Strongest
-md5sums=('xyz...')         # Legacy, avoid
-sha1sums=('old...')         # Legacy, avoid
-cksums=('crc...')           # CRC32, minimal security
-```
-
-Generate with:
-```bash
-makepkg -g >> PKGBUILD        # Generate new checksums
-updpkgsums PKGBUILD           # Update existing (preferred)
-```
-
-### Special source handling
-```bash
-# Custom filename to avoid conflicts
-source=('unique-name.tar.gz::https://example.com/download')
-
-# PGP signature verification
-source=('file.tar.gz'
-        'file.tar.gz.sig')
-validpgpkeys=('KEYFINGERPRINT')
-
-# Git sources
-source=('name::git+https://repo.git#branch=main')
-
-# Skip extraction (filename only, not full path)
-noextract=('file.tar.gz')
-```
-
-### Security
-- Always use HTTPS URLs
-- Prefer b2 or sha512 checksums
-- Use PGP signatures when available
-- Use `SKIP` only for VCS sources
-
-## Package Functions
-
-### prepare()
-Run before build - apply patches, modify sources.
-```bash
-prepare() {
-    cd "$pkgname-$pkgver"
-    patch -p1 -i "$srcdir/fix.patch"
-}
-```
-
-### build()
-Compile the software.
-```bash
-build() {
-    cd "$pkgname-$pkgver"
-    ./configure --prefix=/usr
-    make
-}
-```
-
-### check()
-Run test suite (optional).
-```bash
-check() {
-    cd "$pkgname-$pkgver"
-    make test
-}
-```
-
-### package()
-Install into fake root for packaging.
-```bash
-package() {
-    cd "$pkgname-$pkgver"
-    make DESTDIR="$pkgdir" install
-}
-```
-
-## Split Packages
-
-### pkgbase
-```bash
-pkgbase="project-name"  # Used when multiple packages from one source
-pkgname=(package1 package2)
-```
-
-### Per-package functions
-```bash
-package_package1() {
-    # Install files for package1
-    install -Dm644 file1 "$pkgdir/usr/bin/app1"
-}
-
-package_package2() {
-    # Install files for package2
-    install -Dm644 file2 "$pkgdir/usr/bin/app2"
-}
-```
-
-**Note:** All packages required to build the entire set must be in the **global makedepends** array. makepkg does not check split package dependencies before the build begins.
-
-## Install Scripts (.install)
-
-**CRITICAL:** .install scripts do NOT have access to $pkgdir or $srcdir. These scripts run on the user's system during pacman operations, not during the build process. They reference the actual system paths, not build directories.
-
-### Script functions
-```bash
-pre_install() {
-    echo "Running before installation"
-}
-
-post_install() {
-    echo "Package installed!"
-}
-
-pre_upgrade() {
-    echo "Before upgrade"
-}
-
-post_upgrade() {
-    echo "After upgrade"
-}
-
-pre_remove() {
-    echo "Before removal"
-}
-
-post_remove() {
-    echo "After removal"
-}
-```
-
-### Example install file
-```bash
-post_install() {
-    # Show message to user - system paths only
-    echo "Please run systemctl daemon-reload"
-}
-```
-
-**Do NOT use $pkgdir or $srcdir in .install files.**
-
-## Options
-
-### Common options
-```bash
-options=('!emptydirs'    # Remove empty directories (default: keep them)
-         '!libtool'      # Remove .la libtool files (default: keep them)
-         '!ccache'       # Don't use ccache
-         '!strip'        # Don't strip binaries (default: strip them)
-         'upx'           # Compress binaries
-         'zipman'      # Compress man pages
-)
-```
-
-## Directory Structure
-
-### Standard paths
-| Path | Purpose |
-|------|---------|
-| `/usr/bin` | Executables |
-| `/usr/lib` | Libraries |
-| `/usr/include` | Headers |
-| `/usr/share/doc` | Documentation |
-| `/usr/share/licenses` | License files |
-| `/usr/share/man` | Man pages |
-| `/etc` | Configuration files |
-| `/etc/package` | Package config (recommended) |
-| `/opt/package` | Large self-contained apps |
-| `/var/lib/package` | Persistent data |
-
-### Forbidden paths
-Do NOT include: `/bin`, `/sbin`, `/dev`, `/home`, `/srv`, `/media`, `/mnt`, `/proc`, `/root`, `/selinux`, `/sys`, `/tmp`, `/var/tmp`, `/run`
-
-## Licensing
-
-### PKGBUILD license field
-**Always use SPDX license identifiers** from the official SPDX License List.
-
-```bash
-license=('GPL-3.0-or-later')           # Single license (SPDX)
-license=('GPL-3.0-or-later OR MIT')     # Multiple licenses: one SPDX expression string, not separate array elements
-license=('custom:NAME')                # Custom license - requires license file
-license=('BSD-3-Clause')              # BSD variants need license file
-```
-Combining licenses (dual-licensed code, exceptions) must be a single SPDX
-expression inside one array element - `'A OR B'`, `'A AND B'`, or
-`'Apache-2.0 WITH LLVM-exception'` - not separate elements like
-`license=('A' 'B')`, which is the older, ambiguous style.
-
-### License file installation
-For custom licenses or license families (MIT, BSD), you must provide the license text:
-```bash
-package() {
-    # ... build commands ...
-    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-}
-```
-
-### AUR Repository License
-The PKGBUILD and helper files in your AUR submission should be licensed under **0BSD**:
-- Include a LICENSE file in the repository root
-- This is separate from the upstream software's license
-
-## Common Patterns
-
-### Simple autotools package
-```bash
-# Maintainer: Your Name <you at example dot com>
-
+# Maintainer: Name <name at example dot org>
 pkgname=example
-pkgver=1.0.0
+pkgver=1.2.3
 pkgrel=1
-pkgdesc="An example package"
+pkgdesc='Short package description'
 arch=('x86_64')
-url="https://example.com"
+url='https://example.org/project'
 license=('MIT')
-depends=('glibc' 'gtk3')
-makedepends=()  # Don't list base-devel packages (gcc, make, etc.)
-source=("${pkgname}-${pkgver}.tar.gz::https://example.com/download")
-sha256sums=('REPLACEME')
+depends=('runtime-dependency')
+makedepends=('build-tool')
+checkdepends=('test-tool')
+optdepends=('optional-tool: enables optional feature')
+source=("$pkgname-$pkgver.tar.gz::https://example.org/releases/$pkgname-$pkgver.tar.gz")
+sha256sums=('REPLACE_WITH_VERIFIED_CHECKSUM')
 
 build() {
-    cd "$srcdir/${pkgname}-${pkgver}"
-    ./configure --prefix=/usr
-    make
+  cd "$srcdir/$pkgname-$pkgver"
+  ./configure --prefix=/usr
+  make
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  make check
 }
 
 package() {
-    cd "$srcdir/${pkgname}-${pkgver}"
-    make DESTDIR="$pkgdir" install
+  cd "$srcdir/$pkgname-$pkgver"
+  make DESTDIR="$pkgdir" install
 }
 ```
 
-### CMake package
-```bash
-makedepends=('cmake' 'ninja')
+The checksum above is a placeholder, not a valid value. Replace it with a checksum verified for the exact source archive before building.
 
-build() {
-    cmake -B build -S "$pkgname-$pkgver" \
-        -DCMAKE_INSTALL_PREFIX=/usr \
-        -DBUILD_SHARED_LIBS=ON
-    cmake --build build
-}
+## Metadata fields
 
-package() {
-    DESTDIR="$pkgdir" cmake --install build
-}
-```
+- `pkgname`: lowercase package identifier. Follow Arch naming rules and use a suffix such as `-git` for development snapshots when appropriate.
+- `pkgver`: upstream version in a makepkg-compatible form. It must not contain a hyphen; convert upstream separators as necessary without losing ordering.
+- `pkgrel`: start at 1 for a new upstream version. Increment for packaging-only changes when the package version is unchanged. Reset to 1 for a new upstream version.
+- `epoch`: use only when version comparison cannot otherwise order a package correctly.
+- `pkgdesc`: concise description; avoid repeating the package name.
+- `arch`: use `any` only for architecture-independent content; otherwise list supported architectures. AUR packages must support x86_64.
+- `url`: authoritative upstream project URL.
+- `license`: upstream software license identifier(s), not the license chosen for this repository's PKGBUILD.
+- `groups`, `backup`, `options`, `install`, `provides`, `conflicts`, `replaces`: include only when needed and justify non-obvious choices.
 
-### Python package (PEP 517, preferred)
-```bash
-pkgname=python-example
-_name=${pkgname#python-}
-makedepends=('python-build' 'python-installer' 'python-wheel')
-depends=('python')
+## Dependencies and package relations
 
-build() {
-    cd "$_name-$pkgver"
-    python -m build --wheel --no-isolation
-}
+- `depends`: runtime requirements not guaranteed by the base system.
+- `makedepends`: build-time requirements.
+- `checkdepends`: test-only requirements.
+- `optdepends`: optional runtime integrations, each with a useful explanation.
+- `provides`: virtual or alternate package name; add a version only when consumers need versioned dependency satisfaction.
+- `conflicts`: packages that cannot be installed alongside this package.
+- `replaces`: reserve for package renames, not as a generic substitute for conflicts.
 
-package() {
-    cd "$_name-$pkgver"
-    python -m installer --destdir="$pkgdir" dist/*.whl
-}
-```
+Do not list every build tool as a runtime dependency. Do not redundantly list packages supplied by base-devel. List every direct first-level runtime dependency even if it is currently pulled in transitively by another dependency. Verify dependency names against the official package database and inspect the resulting package with namcap.
 
-### Python package (setup.py, deprecated fallback)
-Only use this when the project has no `pyproject.toml`/build backend and
-the PEP 517 method above doesn't apply. `setup.py install` is officially
-deprecated upstream and emits a `SetuptoolsDeprecationWarning` at build
-time, and Python 3.12+ dropped `distutils` from the standard library, so
-`python-setuptools` must be in `makedepends` to supply it.
-```bash
-makedepends=('python-setuptools')
-depends=('python')
+## Sources and integrity
 
-build() {
-    cd "$srcdir/$pkgname-$pkgver"
-    python setup.py build
-}
+- Use HTTPS where upstream supports it.
+- Name ambiguous download files with `name::URL` to avoid collisions in SRCDEST.
+- Keep parallel arrays aligned: each source needs a corresponding checksum entry.
+- Use `sha256sums`, `sha512sums`, or BLAKE2 checksums as appropriate; prefer upstream-published verification data.
+- Use `validpgpkeys` only with verified full fingerprints.
+- Use `SKIP` only when justified, such as mutable VCS checkouts or a source whose integrity is verified through another explicit mechanism.
+- Use URL fragments for VCS selectors, for example `#branch=main`, `#tag=v1.2.3`, or `#commit=abcdef...`.
 
-package() {
-    cd "$srcdir/$pkgname-$pkgver"
-    python setup.py install --root="$pkgdir" --optimize=1
-}
-```
+After reviewing the PKGBUILD and its referenced files, generate and review checksum candidates with `makepkg -g` or `updpkgsums`. These tools evaluate PKGBUILD content and fetch sources; never use them to inspect an unreviewed recipe or blindly trust the resulting checksum.
 
-## Validation
+## Build functions
 
-### Using namcap
-```bash
-namcap PKGBUILD           # Check PKGBUILD
-namcap package.pkg.tar.zst # Check built package
-```
+- `prepare()`: apply patches, configure submodules, or perform source-tree preparation.
+- `build()`: compile or build artifacts. Do not install files into the live system.
+- `check()`: run the upstream test suite when meaningful. If tests cannot run, document why rather than silently pretending they passed.
+- `package()`: stage the final filesystem under `$pkgdir`. Do not use sudo, write outside the package root, start services, or make network requests.
 
-### Using shellcheck
-```bash
-shellcheck --shell=bash --exclude=SC2034,SC2154,SC2164 PKGBUILD
-```
+Use `"$srcdir"` and `"$pkgdir"` consistently. Quote variable expansions and paths. Prefer upstream build-system install targets over manually copying large trees.
 
-## Best Practices Summary
+### Common build systems
 
-1. **Use HTTPS** for all source URLs
-2. **List ALL direct dependencies** - never transitive; exclude base-devel packages from makedepends
-3. **Use b2 or sha512** for checksums
-4. **Add PGP signatures** when available
-5. **Use lowercase** package names
-6. **No hyphens in pkgver** - use underscore
-7. **Reset pkgrel to 1** on new upstream version
-8. **Include LICENSE file** in package (0BSD for AUR repo)
-9. **Use namcap** before submission
-10. **Keep functions simple** and readable
-11. **Always quote** "$pkgdir" and "$srcdir" to prevent path-related build failures
-12. **Regenerate .SRCINFO** after every metadata change before pushing to AUR
-13. **Use :: syntax** in source array if upstream filename is generic (e.g., v1.0.tar.gz)
-14. **Prefix custom variables/functions** with underscore (_) to avoid conflicts with makepkg
-15. **Never use $pkgdir or $srcdir** in .install scripts - they run on target system
-16. **Use SPDX license identifiers** (e.g., GPL-3.0-or-later, MIT, BSD-3-Clause)
+- Autotools: `./configure --prefix=/usr`, `make`, then `make DESTDIR="$pkgdir" install`.
+- CMake: configure with `-DCMAKE_INSTALL_PREFIX=/usr`; build separately; use `DESTDIR="$pkgdir" cmake --install build`.
+- Meson: `meson setup build --prefix=/usr`; `meson compile -C build`; `DESTDIR="$pkgdir" meson install -C build`.
+- Python: prefer PEP 517 with `python-build` and `python-installer`; install the wheel into `$pkgdir` with the correct prefix. Match the backend and dependencies to the upstream pyproject.toml.
+- Node.js: prefer upstream-supported offline/bundled workflows. Never allow a package() function to download packages or reach the network.
+- Rust: use `cargo fetch --locked` during source preparation where supported, then build with `--offline --frozen`; make sure all crates are available in the source cache or vendored tree.
+- Go: use module vendoring or an explicit module cache prepared before the build; do not access the network from package().
 
-## Related Skills
+These are patterns, not copy-paste recipes. Confirm upstream paths, options, build directories, and install targets.
 
-- **aur-guides** - Main dispatcher
-- **aur-package-guidelines** - General standards
-- **aur-audit** - Validation tools
-- **aur-makepkg** - Build process
-- **aur-vcs-packages** - VCS-specific packages
-- **aur-submission** - AUR submission
+## Split packages
+
+Use `pkgbase` and an array-valued `pkgname` only when multiple outputs are built from the same source tree. Each `package_<name>()` function must install only the files belonging to that output. Define shared dependencies at the base level and package-specific dependencies with the appropriate split-package syntax. Regenerate .SRCINFO and inspect every produced archive.
+
+## Install scripts
+
+A `.install` file is executed on the target system during package transactions. It is not a build-time script or a sandbox. Keep hooks minimal and idempotent. Never use it to download software, overwrite user data, create users without a clear need, or enable/start services automatically.
+
+## Standard filesystem layout
+
+- Binaries: `/usr/bin`
+- Libraries: `/usr/lib`
+- Architecture-independent data: `/usr/share`
+- Documentation: `/usr/share/doc/$pkgname`
+- Configuration: `/etc` only for genuine system-wide defaults
+- User data/configuration: let the application follow XDG conventions
+
+Do not install files under `/usr/local`, `/opt` without a specific reason, or arbitrary top-level directories. Avoid bundled duplicate shared libraries when the system library is appropriate.
+
+## Before handing off
+
+1. Run `bash -n PKGBUILD`.
+2. Run ShellCheck with packaging-aware exclusions where needed; explain each suppression.
+3. After reviewing the PKGBUILD and its referenced files, run `makepkg --printsrcinfo > .SRCINFO`. This command evaluates the PKGBUILD; it is not a safe inspection tool for unreviewed code.
+4. Build as a normal user.
+5. Inspect the package with `namcap` and archive listing tools.
+6. Follow [aur-package-standards](../aur-package-standards/SKILL.md) and [aur-quality](../aur-quality/SKILL.md). Consult [references/build-systems.md](references/build-systems.md) for language/framework patterns and [references/specialized-packages.md](references/specialized-packages.md) for Electron, .NET, DKMS, kernel modules, fonts, web apps, and proprietary packages.
+
+## Primary references
+
+- [PKGBUILD](https://wiki.archlinux.org/title/PKGBUILD)
+- [Creating packages](https://wiki.archlinux.org/title/Creating_packages)
+- [PKGBUILD(5)](https://man.archlinux.org/man/PKGBUILD.5)

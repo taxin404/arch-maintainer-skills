@@ -1,0 +1,59 @@
+name: Validate skills
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate skill metadata and local links
+        run: python3 scripts/validate-skills.py
+
+      - name: Test validator
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Check shell syntax
+        run: |
+          bash -n install.sh
+          bash -n tests/test-installer.sh
+
+      - name: Test installer behavior
+        run: bash tests/test-installer.sh
+
+      - name: Set up Node.js for Skills CLI smoke test
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.20.0"
+
+      - name: Test Skills CLI installation for Claude Code and OpenCode
+        run: |
+          npx --yes skills add . --skill '*' --agent claude-code --agent opencode --copy --yes --no-gitignore
+          python3 - <<'PY'
+          from pathlib import Path
+
+          checks = {
+              ".claude/skills/arch-maintainer/SKILL.md": "arch-maintainer",
+              ".agents/skills/arch-maintainer/SKILL.md": "arch-maintainer",
+              ".agents/skills/aur-pkgbuild/SKILL.md": "aur-pkgbuild",
+          }
+          for filename, skill_name in checks.items():
+              text = Path(filename).read_text(encoding="utf-8")
+              first_lines = text.splitlines()[:3]
+              assert first_lines[0] == "---", f"{filename}: missing frontmatter"
+              assert first_lines[1] == f"name: {skill_name}", f"{filename}: wrong skill name"
+          assert Path(".agents/skills/aur-pkgbuild/references/worked-examples.md").is_file()
+          PY

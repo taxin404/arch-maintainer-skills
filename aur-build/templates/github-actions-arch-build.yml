@@ -1,0 +1,130 @@
+# Copy this file to .github/workflows/arch-package-build.yml in a GitHub
+# repository containing the reviewed PKGBUILD and related package files.
+# The AUR Git host itself does not execute GitHub Actions.
+name: Arch package build
+
+on:
+  push:
+    paths:
+      - "PKGBUILD"
+      - ".SRCINFO"
+      - "*.install"
+      - "*.patch"
+      - "**/*.patch"
+      - ".github/workflows/arch-package-build.yml"
+  pull_request:
+    paths:
+      - "PKGBUILD"
+      - ".SRCINFO"
+      - "*.install"
+      - "*.patch"
+      - "**/*.patch"
+      - ".github/workflows/arch-package-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arch-package-build-${${ github.workflow }}-${${ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build in a disposable Arch Linux container (x86_64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out the package recipe
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build and audit package in Arch Linux
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test -f PKGBUILD
+          test -f .SRCINFO
+          docker pull archlinux:base-devel
+          docker run --rm -i \
+            --volume "$GITHUB_WORKSPACE:/workspace" \
+            --workdir /workspace \
+            archlinux:base-devel \
+            bash -Eeuo pipefail -s <<'ARCH_BUILD'
+          pacman -Syu --noconfirm --needed sudo namcap git
+
+          builder_uid=1000
+          while getent passwd "$builder_uid" >/dev/null || getent group "$builder_uid" >/dev/null; do
+            builder_uid=$((builder_uid + 1))
+          done
+          useradd --create-home --user-group --uid "$builder_uid" builder
+          install -d -m 0750 /etc/sudoers.d
+          printf '%s\n' 'builder ALL=(root) NOPASSWD: /usr/bin/pacman' \
+            > /etc/sudoers.d/builder
+          chmod 0440 /etc/sudoers.d/builder
+          visudo -cf /etc/sudoers.d/builder
+          chown -R builder:builder /workspace
+
+          runuser -u builder -- bash -Eeuo pipefail -s <<'BUILD_AS_UNPRIVILEGED_USER'
+          cd /workspace
+          {
+            date -u '+Build time (UTC): %Y-%m-%dT%H:%M:%SZ'
+            printf 'Architecture: '
+            uname -m
+            printf '\nTool versions:\n'
+            pacman -Q pacman sudo namcap git
+            makepkg --version
+          } > remote-build-environment.txt
+
+          bash -n PKGBUILD
+          namcap PKGBUILD
+
+          generated_srcinfo="$(mktemp)"
+          trap 'rm -f "$generated_srcinfo"' EXIT
+          makepkg --printsrcinfo > "$generated_srcinfo"
+          diff -u .SRCINFO "$generated_srcinfo"
+
+          makepkg --verifysource
+          makepkg --cleanbuild --syncdeps --noconfirm 2>&1 | tee build.log
+
+          : > package-audit.txt
+          found_package=0
+          for package in *.pkg.tar.*; do
+            [[ -f "$package" ]] || continue
+            found_package=1
+            printf '\n===== %s =====\n' "$package" >> package-audit.txt
+            bsdtar -tf "$package" > "$package.contents.txt"
+            pacman -Qip "$package" >> package-audit.txt
+            namcap "$package" 2>&1 | tee -a package-audit.txt
+          done
+          [[ "$found_package" -eq 1 ]] || {
+            echo "makepkg completed but no package archive was found." >&2
+            exit 1
+          }
+          BUILD_AS_UNPRIVILEGED_USER
+          ARCH_BUILD
+
+      - name: Upload package archives and static audit reports
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-package-${${ github.run_id }}-${${ github.run_attempt }}
+          path: |
+            *.pkg.tar.*
+            *.pkg.tar.*.contents.txt
+            package-audit.txt
+            remote-build-environment.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build log and environment record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-build-log-${${ github.run_id }}-${${ github.run_attempt }}
+          path: |
+            build.log
+            remote-build-environment.txt
+          if-no-files-found: ignore
+          retention-days: 7
