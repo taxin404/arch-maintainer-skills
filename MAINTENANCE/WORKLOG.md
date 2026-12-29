@@ -2,6 +2,29 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Make official promotion and retirement role gates repository-specific
+
+**Changes made:**
+- Clarified that Package Maintainers maintain `extra` and Developers maintain `core`; the required role and actual GitLab project permission must match the package's source/target repository.
+- Added the current documented `extra` promotion criteria: no official duplicate or competing promotion, popularity of at least 1% pkgstats or 10 AUR votes, named automatic exception classes, and the requirement for three other Package Maintainer approvals after an `aur-general` proposal for other exceptions.
+- Clarified that popularity is an eligibility threshold, not a right to promotion; Package Maintainers are not obligated to promote a popular AUR package.
+- Added the current recommendation to increment `pkgrel` by one when promoting an AUR package into `extra`.
+- Tightened `pkgctl aur drop-from-repo` authorization: Package Maintainer for `extra`, Developer for `core`, plus explicit AUR write authority and actual GitLab project permissions.
+
+**Primary sources checked:**
+- https://wiki.archlinux.org/title/Package_Maintainers
+- https://wiki.archlinux.org/title/Package_Maintainer_guidelines
+- https://wiki.archlinux.org/title/Arch_User_Repository
+- https://wiki.archlinux.org/title/Arch_terminology
+- https://man.archlinux.org/man/pkgctl-aur-drop-from-repo.1
+
+**Validation:**
+- This is a documentation correction based on current Arch role/promotion policy and devtools documentation. CI has not yet run for these latest edits.
+- No official repository, AUR package, or GitLab project was changed.
+
+**Next action:** Verify CI on the final branch commit, then continue the remaining complete-content audit and multi-client validation.
+
+
 ## 2026-12-29 — Correct archive audit ordering around namcap and ldd
 
 **Changes made:**
