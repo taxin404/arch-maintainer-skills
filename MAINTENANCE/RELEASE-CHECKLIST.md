@@ -59,6 +59,8 @@ Use the current CLI documentation for agent-specific targeting and exact options
 - [ ] Obtain the repository owner's explicit approval before merging PR #1.
 - [ ] Confirm the merge target and chosen merge method; do not change the default branch or rewrite history unexpectedly.
 
+Historical note for PR #1: it was merged on 2026-12-29 at the repository owner's explicit request before an independent Arch packager/Package Maintainer review had been obtained. That review remains outstanding; this merge decision does not satisfy the independent-review checklist item or authorize operational use of privileged official-repository procedures.
+
 ## 6. Tag and publish after merge approval
 
 - [ ] Confirm the approved changes are on the intended release branch/default branch.

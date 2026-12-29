@@ -55,6 +55,30 @@ class RemoteBuildTemplateTests(unittest.TestCase):
                 self.assertIn(command, self.workflow)
         self.assertNotIn("namcap -e depends", self.workflow)
 
+    def test_template_uses_valid_github_expression_syntax(self) -> None:
+        self.assertNotIn("${${", self.workflow)
+        for expression in (
+            "arch-package-build-${{ github.workflow }}-${{ github.ref }}",
+            "arch-package-${{ github.run_id }}-${{ github.run_attempt }}",
+            "arch-build-log-${{ github.run_id }}-${{ github.run_attempt }}",
+        ):
+            with self.subTest(expression=expression):
+                self.assertIn(expression, self.workflow)
+
+    def test_template_triggers_for_all_package_repository_changes(self) -> None:
+        self.assertIn("  pull_request:\n  workflow_dispatch:", self.workflow)
+        self.assertNotIn("    paths:", self.workflow)
+
+    def test_template_fails_on_namcap_error_findings(self) -> None:
+        self.assertIn('namcap_output="$(namcap "$package" 2>&1)"', self.workflow)
+        self.assertIn("grep -Eq '(^|[[:space:]])E:' <<< \"$namcap_output\"", self.workflow)
+        self.assertIn("namcap_errors=1", self.workflow)
+        self.assertIn('if [[ "$namcap_errors" -ne 0 ]]', self.workflow)
+        self.assertIn("Namcap reported one or more errors", self.workflow)
+        error_pattern = r"(^|\s)E:"
+        self.assertRegex("package E: missing license", error_pattern)
+        self.assertNotRegex("package W: optional cleanup", error_pattern)
+
     def test_template_preserves_logs_and_limits_artifact_retention(self) -> None:
         self.assertIn("build.log", self.workflow)
         self.assertIn("remote-build-environment.txt", self.workflow)

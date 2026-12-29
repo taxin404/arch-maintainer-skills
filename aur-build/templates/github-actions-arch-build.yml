@@ -4,29 +4,17 @@
 name: Arch package build
 
 on:
+  # Build on every package-repository change so local sources and helper files
+  # (.service, .sh, .desktop, and similar) cannot be missed by path filters.
   push:
-    paths:
-      - "PKGBUILD"
-      - ".SRCINFO"
-      - "*.install"
-      - "*.patch"
-      - "**/*.patch"
-      - ".github/workflows/arch-package-build.yml"
   pull_request:
-    paths:
-      - "PKGBUILD"
-      - ".SRCINFO"
-      - "*.install"
-      - "*.patch"
-      - "**/*.patch"
-      - ".github/workflows/arch-package-build.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: arch-package-build-${${ github.workflow }}-${${ github.ref }}
+  group: arch-package-build-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -90,18 +78,27 @@ jobs:
 
           : > package-audit.txt
           found_package=0
+          namcap_errors=0
           for package in *.pkg.tar.*; do
             [[ -f "$package" ]] || continue
             found_package=1
             printf '\n===== %s =====\n' "$package" >> package-audit.txt
             bsdtar -tf "$package" > "$package.contents.txt"
             pacman -Qip "$package" >> package-audit.txt
-            namcap "$package" 2>&1 | tee -a package-audit.txt
+            namcap_output="$(namcap "$package" 2>&1)"
+            printf '%s\n' "$namcap_output" | tee -a package-audit.txt
+            if grep -Eq '(^|[[:space:]])E:' <<< "$namcap_output"; then
+              namcap_errors=1
+            fi
           done
           [[ "$found_package" -eq 1 ]] || {
             echo "makepkg completed but no package archive was found." >&2
             exit 1
           }
+          if [[ "$namcap_errors" -ne 0 ]]; then
+            echo "Namcap reported one or more errors; review package-audit.txt." >&2
+            exit 1
+          fi
           BUILD_AS_UNPRIVILEGED_USER
           ARCH_BUILD
 
@@ -109,7 +106,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: arch-package-${${ github.run_id }}-${${ github.run_attempt }}
+          name: arch-package-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             *.pkg.tar.*
             *.pkg.tar.*.contents.txt
@@ -122,7 +119,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: arch-build-log-${${ github.run_id }}-${${ github.run_attempt }}
+          name: arch-build-log-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build.log
             remote-build-environment.txt
