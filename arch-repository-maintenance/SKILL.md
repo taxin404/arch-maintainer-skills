@@ -23,7 +23,7 @@ An installed official package is not the same as its packaging Git repository. D
 
 ### Access and authorization
 
-Official packaging repositories are hosted in the Arch Linux GitLab namespace. Public read access and write/release access are separate. A public HTTPS clone does not grant permission to push or release.
+Official packaging repositories are hosted in the Arch Linux GitLab namespace. Each package has its own Git repository containing its PKGBUILD and packaging files; official binary packages are released separately to the binary repositories. Public read access and write/release access are separate. A public HTTPS clone does not grant permission to push or release. Maintaining an official package requires the relevant Arch project role (Package Maintainer or Developer, depending on the repository and package); having an AUR account or a GitLab login alone is not enough.
 
 Check the installed devtools version and command help before relying on options:
 
@@ -168,11 +168,13 @@ Only claim continuous monitoring when a scheduled job, CI pipeline, or monitorin
 - [Arch build system](https://wiki.archlinux.org/title/Arch_Build_System)
 - [Arch package guidelines](https://wiki.archlinux.org/title/Arch_package_guidelines)
 - [Package maintainers](https://wiki.archlinux.org/title/Package_Maintainers)
+- [Arch build system](https://wiki.archlinux.org/title/Arch_build_system)
 - [Building in a clean chroot](https://wiki.archlinux.org/title/DeveloperWiki:Building_in_a_clean_chroot)
 - [devtools(7)](https://man.archlinux.org/man/devtools.7)
 - [pkgctl(1)](https://man.archlinux.org/man/pkgctl.1)
 - [pkgctl-repo(1)](https://man.archlinux.org/man/pkgctl-repo.1)
 - [pkgctl-repo-clone(1)](https://man.archlinux.org/man/pkgctl-repo-clone.1)
+- [pkgctl-repo-create(1)](https://man.archlinux.org/man/pkgctl-repo-create.1)
 - [pkgctl-repo-configure(1)](https://man.archlinux.org/man/pkgctl-repo-configure.1)
 - [pkgctl-auth(1)](https://man.archlinux.org/man/pkgctl-auth.1)
 - [pkgctl-build(1)](https://man.archlinux.org/man/pkgctl-build.1)
