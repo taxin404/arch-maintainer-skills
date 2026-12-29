@@ -86,7 +86,7 @@ cd arch-maintainer-skills
 ./install.sh --update ~/.agents/skills
 ~~~
 
-The installer discovers every direct child directory containing SKILL.md. It creates symlinks and does not replace real files or directories. --update only retargets existing symlinks; it does not delete stale links or files.
+The installer discovers every direct child directory containing SKILL.md. It creates symlinks and does not replace real files or directories. By default, it also leaves unrelated symlinks untouched. **Use `--update` carefully:** it retargets any existing symlink whose name matches a skill in this repository, even if another project created that symlink. Inspect those links before using `--update`. It does not delete real files, directories, or stale links.
 
 ### Compatibility
 
