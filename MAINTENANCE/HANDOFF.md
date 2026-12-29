@@ -16,37 +16,44 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 
 ## Read first
 
-1. MAINTENANCE/NEW-AGENT-PROMPT.md (especially when switching providers)
+1. MAINTENANCE/NEW-AGENT-PROMPT.md when switching providers or sessions.
 2. AGENTS.md
-2. MAINTENANCE/STATUS.md
-3. MAINTENANCE/DECISIONS.md
-4. MAINTENANCE/BACKLOG.md
-5. Latest entry in MAINTENANCE/WORKLOG.md
-6. Relevant SKILL.md files
+3. MAINTENANCE/STATUS.md
+4. MAINTENANCE/DECISIONS.md
+5. MAINTENANCE/BACKLOG.md
+6. Newest MAINTENANCE/WORKLOG.md entry
+7. Relevant SKILL.md files
 
 ## Current architecture additions
 
 - arch-maintainer/SKILL.md: broad end-to-end coordinator.
 - arch-repository-maintenance/SKILL.md: official Arch and custom repository workflows.
 - arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
-- AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, handoff, and copy-paste new-agent prompt.
+- AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, handoff, and bootstrap prompt.
 - README.md, CONTRIBUTING.md, and CHANGELOG.md updated for broad scope and agent portability.
 - aur-workflow is explicitly AUR/local-PKGBUILD scoped, subordinate to arch-maintainer.
+- scripts/validate-skills.py now rejects invalid non-string metadata values; regression tests cover integer, float, null, quoted-number, and mapping cases.
 
-## Validation
+## Validation baseline
 
-- Both Actions runs for commit aa5ea17b794dcae5a372e5fbc51f7151dce6a211 passed. Their four main steps succeeded: skill metadata/local links, Python tests, shell syntax, and installer behavior.
-- Commits after aa5ea17 must be checked separately. Fetch the current branch head and latest Actions runs before making any validation claim.
-- No real package build, install, runtime test, or publication occurred in this documentation pass.
+Both GitHub Actions runs for commit 0d51f6831aa1fcf4b0e0f269de8d76282ca277ea passed:
+- Skill metadata and repository-local link validation.
+- Python validator tests.
+- Shell syntax checks.
+- Installer behavior tests.
+
+Commits made after this baseline must be checked separately. Fetch the current branch head and latest Actions runs before making any validation claim. The constrained YAML parser is not a complete YAML parser and intentionally rejects unsupported forms.
+
+No real package build, installation, runtime test, or publication occurred in this skill-authoring pass.
 
 ## Immediate next actions
 
-1. Fetch the current branch head and check Actions for that exact SHA.
-2. Inspect any failed job details and fix the failure before content expansion.
-3. Continue the audit of every SKILL.md and reference for factual accuracy, unsafe instructions, stale policy, and internal contradictions.
-4. Review the remaining build-system examples against current Arch specialist guidelines.
-5. Test skill installation/discovery in more than one compatible client.
-6. Update STATUS, BACKLOG, WORKLOG, and this HANDOFF after substantive work.
+1. Fetch the actual branch head and Actions results.
+2. Continue the factual/security audit of every skill and reference.
+3. Review the remaining build-system examples against current Arch specialist guidelines.
+4. Test Agent Skills discovery/install in more than one compatible client.
+5. Complete remaining P0/P1/P2 backlog items.
+6. Update STATUS, BACKLOG, WORKLOG, and HANDOFF after substantive work.
 
 ## Safety
 
