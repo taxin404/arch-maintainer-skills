@@ -26,7 +26,7 @@ Do not use `replaces` as a generic conflict declaration; reserve it for package 
 - Use lowercase package names with allowed package-name characters.
 - Keep names concise and recognizable.
 - Use suffixes such as `-git`, `-svn`, or `-hg` for development snapshots where appropriate.
-- Use `-bin` when the package installs upstream-provided prebuilt binaries and the naming convention is appropriate.
+- Use `-bin` when the package installs upstream-provided prebuilt binaries and the naming convention is appropriate. For non-free applications whose source is unavailable, follow the Arch nonfree guideline, which says not to use `-bin`.
 - Do not append upstream version numbers to package names without a compelling parallel-installability or compatibility reason.
 - `pkgver` must be compatible with makepkg version parsing and pacman version comparison.
 - `pkgrel` starts at 1 for a new upstream version and increments for packaging-only changes to that version.
@@ -114,7 +114,8 @@ The main Arch package-guidelines index links dedicated rules for 32-bit/multilib
 - [ ] Files are installed into standard paths.
 - [ ] Configuration and services are handled safely.
 - [ ] PKGBUILD and .SRCINFO agree.
-- [ ] AUR packaging-source license and REUSE metadata are present and third-party files are correctly attributed.
+- [ ] AUR package-source licensing is present (LICENSE and/or REUSE.toml) and third-party files are correctly attributed.
+- [ ] If preparing for possible official-repository promotion, include the exact Arch 0BSD LICENSE and REUSE.toml, then pass pkgctl license check.
 
 ## Primary references
 
