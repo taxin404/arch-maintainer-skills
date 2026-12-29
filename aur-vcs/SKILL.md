@@ -80,6 +80,8 @@ makepkg's VCS handling does not provide a general supported shallow-clone switch
 
 ## Verification
 
+Review the PKGBUILD and all referenced files before running makepkg commands. These commands parse/evaluate PKGBUILD content; they are validation/build operations, not safe metadata inspection for untrusted recipes.
+
 ```sh
 makepkg --verifysource
 makepkg --nobuild
