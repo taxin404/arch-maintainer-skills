@@ -58,6 +58,6 @@ Files changed so far:
 1. Inspect the follow-up branch diff and the current contents of all changed files.
 2. Run repository validator, Python tests, shell syntax, and installer checks through GitHub Actions on the exact final PR head.
 3. Confirm both push and pull-request CI pass.
-4. Open a PR for this focused follow-up; do not merge without a fresh owner decision.
+4. Review PR #2 and verify both CI events on its exact latest head; do not merge without a fresh owner decision.
 5. Obtain the independent Arch review before the privileged procedures are used operationally.
 6. Later, add the bounded agent-behavior scenario suite described in `MAINTENANCE/BACKLOG.md`.
