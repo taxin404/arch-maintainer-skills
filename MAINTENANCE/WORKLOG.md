@@ -2,6 +2,55 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Audit build-system recipes and official repository workflows
+
+**Scope reviewed:**
+- Build-system examples in aur-pkgbuild/references/build-systems.md: CMake, Meson, PEP 517 Python, Go modules, Rust/Cargo, Node.js/npm, and Java.
+- Official Arch packaging repository workflows in arch-repository-maintenance/SKILL.md.
+- Custom pacman repository database/signing workflow in the same skill.
+
+**Changes made:**
+- CMake: added the CTest registration caveat and concrete guidance for staging FetchContent inputs and preventing undeclared configure/build downloads.
+- Meson: clarified source/build directory order, used the canonical source-first arch-meson form, added the controlled subproject download step, and used the documented DESTDIR install option.
+- Go: added optional module test handling and a package staging example; clarified that the command path and produced executable must match upstream.
+- Rust: made the stable toolchain conditional so upstream toolchain files are respected; derived the Cargo fetch target from the active rustc; documented Cargo.lock requirements, cross-compilation, offline fetch/build behavior, tests, and a single-binary packaging example.
+- Node.js: documented the official npm tarball/noextract pattern, isolated npm cache guidance, and the caveat that npm may fetch transitive dependencies or execute lifecycle scripts.
+- Python and Java guidance were checked against the current Arch specialist pages; existing PEP 517 and Java filesystem guidance retained with clarifications.
+- Official repository workflow: corrected clone/configure behavior, documented pkgctl version setup/check/upgrade and .nvchecker.toml requirements, clarified the --install-to-host MODE argument, and made the --db-update release behavior explicit.
+- Custom repository workflow: distinguished signing package archives from signing the database and documented repo-add sidecar signature embedding/verification behavior.
+
+**Primary sources checked:**
+- https://wiki.archlinux.org/title/CMake_package_guidelines
+- https://wiki.archlinux.org/title/Meson_package_guidelines
+- https://wiki.archlinux.org/title/Python_package_guidelines
+- https://wiki.archlinux.org/title/Go_package_guidelines
+- https://wiki.archlinux.org/title/Rust_package_guidelines
+- https://wiki.archlinux.org/title/Node.js_package_guidelines
+- https://wiki.archlinux.org/title/Java_Package_Guidelines
+- https://man.archlinux.org/man/pkgctl-repo-clone.1
+- https://man.archlinux.org/man/pkgctl-repo-configure.1
+- https://man.archlinux.org/man/pkgctl-build.1
+- https://man.archlinux.org/man/pkgctl-release.1
+- https://man.archlinux.org/man/pkgctl-version.1
+- https://man.archlinux.org/man/pkgctl-version-check.1
+- https://man.archlinux.org/man/pkgctl-version-setup.1
+- https://man.archlinux.org/man/pkgctl-version-upgrade.1
+- https://man.archlinux.org/man/makepkg.8
+- https://man.archlinux.org/man/repo-add.8
+
+**Validation:**
+- GitHub Actions for commits 87a10f7a14984382157b77116bedb91f97273868, a6003612089afb2c51f5eeeaa887828f63230b44, and f0b7def85bf204077c8cc3c48d86d48c8189cfd9 completed successfully.
+- The official repository skill update at 6c4f28c81254461b99a8527a731307f7c0ebac86 also had both workflow runs complete successfully.
+- The latest Go package example and subsequent continuity updates have their own latest-commit Actions run pending at the time this entry was written.
+- No actual PKGBUILD was built, installed, runtime-tested, or published in this documentation audit.
+
+**Remaining work:**
+- Audit the remaining skills and reference files for stale policy, unsafe examples, incorrect commands, and contradictions.
+- Check the remaining specialized package topics, especially Electron, .NET, DKMS, kernel modules, web applications, fonts, and proprietary software.
+- Verify skill discovery/install behavior in more than one compatible agent/client.
+
+**Next action:** Confirm CI for the exact current branch head, then continue with the remaining specialist topics and the AUR/pacman/quality/maintenance skill audits.
+
 ## 2026-12-29 — Harden Agent Skills metadata validation
 
 **Changes made:**
