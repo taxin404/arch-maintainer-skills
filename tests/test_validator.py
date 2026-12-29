@@ -93,6 +93,23 @@ class SkillValidatorTests(unittest.TestCase):
         validator.validate_skill(self.root / "example-skill" / "SKILL.md")
         self.assertTrue(any("plain YAML boolean/number is not a string" in e for e in validator.ERRORS))
 
+
+    def test_metadata_float_values_are_rejected(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\nname: example-skill\ndescription: 'Valid description'\n"
+            "metadata:\n  version: 1.25\n---\n"
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertTrue(any("plain YAML boolean/number is not a string" in e for e in validator.ERRORS))
+
+    def test_quoted_numeric_metadata_value_is_accepted(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\nname: example-skill\ndescription: 'Valid description'\n"
+            'metadata:\n  version: "2"\n---\n'
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertEqual(validator.ERRORS, [])
+
     def test_metadata_null_values_are_rejected(self) -> None:
         self.make_skill(frontmatter=(
             "---\nname: example-skill\ndescription: 'Valid description'\n"
