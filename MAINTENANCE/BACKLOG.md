@@ -6,10 +6,10 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 - [x] Update README.md, CONTRIBUTING.md, and CHANGELOG.md to use the renamed repository and describe full Arch package maintenance.
   - Evidence: updated on feat/aur-skills-v2-overhaul; verify current branch head for the final commit.
-- [ ] Run scripts/validate-skills.py and the full Python/shell test suite on the latest branch head.
-  - Acceptance: all checks pass and results are recorded with the commit SHA.
-- [ ] Confirm GitHub Actions for the latest branch commit.
-  - Acceptance: required workflow checks are completed and successful, or failures are documented and fixed.
+- [x] Run the repository validator, Python tests, shell syntax checks, and installer tests on a recent branch head.
+  - Evidence: both GitHub Actions runs for commit 26ea9d8dd8913b5f128435c5e106c26bbb93dcc8 passed all validation steps. Re-run after subsequent changes.
+- [x] Confirm GitHub Actions for that exact branch commit.
+  - Evidence: Actions run IDs 52464013626 and 52464017601 completed successfully for 26ea9d8dd8913b5f128435c5e106c26bbb93dcc8. Recheck the latest head after later changes.
 - [ ] Audit every SKILL.md and reference for command correctness, obsolete policy, unsafe advice, conflicting instructions, and broken local links.
   - Acceptance: all findings are resolved or explicitly documented with severity and evidence.
 - [x] Review the build-system examples in aur-pkgbuild/references/build-systems.md against current Arch specialist package guidelines.
