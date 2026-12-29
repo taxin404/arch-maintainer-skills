@@ -36,6 +36,12 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - Official Arch workflow covers repository creation, promotion decision gates, and official-to-AUR retirement; all public transitions require role/permission checks and explicit approval.
 - Provider-neutral continuity files and new-agent bootstrap prompt are maintained in Git.
 
+## Latest documentation update
+
+- README.md now documents `sudo pacman -Syu devtools` for Arch workflows that use `pkgctl` or clean chroots.
+- This prerequisite is optional for installing/reading the skills and for simpler direct `makepkg` workflows.
+- The update is based on `devtools(7)` and `pkgctl(1)`. The parent commit before this documentation update was `40e7ac4a6ea863519e3986f273ae34bab7e6900b`; verify the final branch head and its Actions result before relying on a green-CI claim.
+
 ## Validation baseline
 
 GitHub Actions for commit 3a23c0db5f201727caf4ffc9595645633ee94f3b completed successfully:
