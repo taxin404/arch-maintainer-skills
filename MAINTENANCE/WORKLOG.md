@@ -2,6 +2,21 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Move devtools prerequisite to the top of the README
+
+**Changes made:**
+- Moved the Arch `devtools` installation command directly below the README's project scope so package-building prerequisites are visible before the skill catalog and installation instructions.
+- Kept the scope precise: `devtools` is needed for the documented `pkgctl`/clean-chroot workflows, not for installing or reading skills or for simpler direct `makepkg` builds.
+- Kept the full-upgrade-safe command: `sudo pacman -Syu devtools`.
+
+**Validation:**
+- The previous documentation commit `ed25f7436861a59f335a9854d23ccf0ad5bf0e0d` passed both push and pull-request GitHub Actions runs.
+- The updated README and continuity files require fresh Actions runs on the final commit; do not claim those checks passed until confirmed.
+- No package was built, installed, or published.
+
+**Next action:** Verify both CI runs for the final documentation commit.
+
+
 ## 2026-12-29 — Document the devtools build prerequisite
 
 **Changes made:**
