@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 YAML_NUMBER_RE = re.compile(r"^[+-]?(?:[0-9][0-9_]*(?:\.[0-9_]*)?(?:[eE][+-]?[0-9][0-9_]*)?|0[xX][0-9a-fA-F_]+|0[oO][0-7_]+|0[bB][01_]+|\.[0-9][0-9_]*(?:[eE][+-]?[0-9][0-9_]*)?)$")
 KEY_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):(?:[ \t]*(.*))?$")
-LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\s*\)")
+REFERENCE_DEFINITION_RE = re.compile(r"^[ \t]{0,3}\[[^\]\n]+\]:[ \t]*(.*)$")
 ERRORS: list[str] = []
 
 
@@ -179,6 +179,81 @@ def validate_skill(skill_file: Path) -> None:
         fail(f"{relative}: Markdown body is empty")
 
 
+def read_markdown_destination(text: str, start: int = 0) -> tuple[str, int]:
+    """Read a Markdown link destination, including angle and balanced-paren forms."""
+    index = start
+    while index < len(text) and text[index].isspace():
+        index += 1
+    if index >= len(text):
+        return "", index
+
+    if text[index] == "<":
+        end = index + 1
+        while end < len(text) and text[end] not in ">\r\n":
+            if text[end] == "\\" and end + 1 < len(text):
+                end += 2
+            else:
+                end += 1
+        if end >= len(text) or text[end] != ">":
+            return "", end
+        return text[index + 1 : end], end + 1
+
+    destination_start = index
+    parentheses = 0
+    while index < len(text):
+        char = text[index]
+        if char == "\\" and index + 1 < len(text):
+            index += 2
+            continue
+        if char == "(":
+            parentheses += 1
+        elif char == ")":
+            if parentheses == 0:
+                break
+            parentheses -= 1
+        elif char.isspace() and parentheses == 0:
+            break
+        index += 1
+
+    return text[destination_start:index], index
+
+
+def markdown_link_targets(content: str) -> list[str]:
+    """Extract inline/image destinations and reference-definition destinations.
+
+    This is a deliberately small link scanner, not a complete CommonMark parser.
+    Local fragment identifiers are preserved but not validated because heading
+    slug rules differ among Markdown renderers.
+    """
+    targets: list[str] = []
+
+    # Inline links and images. Balanced parentheses allow destinations such as
+    # docs/guide_(advanced).md; angle-bracket destinations may contain spaces.
+    index = 0
+    while index < len(content) - 1:
+        if content[index] == "\\":
+            index += 2
+            continue
+        if content.startswith("](", index):
+            destination, end = read_markdown_destination(content, index + 2)
+            if destination:
+                targets.append(destination)
+            index = max(end, index + 2)
+        else:
+            index += 1
+
+    # Reference-style definitions: [guide]: references/guide.md "Optional title"
+    for line in content.splitlines():
+        match = REFERENCE_DEFINITION_RE.match(line)
+        if not match:
+            continue
+        destination, _ = read_markdown_destination(match.group(1))
+        if destination:
+            targets.append(destination)
+
+    return targets
+
+
 def validate_links(markdown_file: Path) -> None:
     try:
         content = markdown_file.read_text(encoding="utf-8")
@@ -187,9 +262,8 @@ def validate_links(markdown_file: Path) -> None:
         return
 
     # Ignore fenced code examples; links inside them are not navigational links.
-    content = re.sub(r"(?ms)^\s*(```+|~~~+).*?^\s*\1\s*$", "", content)
-    for angle_target, plain_target in LINK_RE.findall(content):
-        raw_target = angle_target or plain_target
+    content = re.sub(r"(?ms)^\s*(\x60{3,}|~~~+).*?^\s*\1\s*$", "", content)
+    for raw_target in markdown_link_targets(content):
         target = unquote(raw_target.strip())
         parsed = urlsplit(target)
         if parsed.scheme or parsed.netloc or not parsed.path:
@@ -202,7 +276,6 @@ def validate_links(markdown_file: Path) -> None:
             continue
         if not resolved.exists():
             fail(f"{markdown_file.relative_to(ROOT)}: broken local link {raw_target!r}")
-
 
 def main() -> int:
     skill_files = sorted(ROOT.glob("*/SKILL.md"))
