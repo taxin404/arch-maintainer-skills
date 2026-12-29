@@ -24,28 +24,26 @@ Never use `sudo makepkg`. Do not run a build copied from an unknown source witho
 # Verify that sources can be retrieved and integrity checks pass
 makepkg --verifysource
 
-# Download and extract sources without building
+# Download and extract sources, then run prepare() without building
 makepkg --nobuild
 
 # Build, installing missing dependencies through pacman when configured
 makepkg --syncdeps
 
-# Clean package files after a successful build
+# Remove leftover work files and directories after a successful build
 makepkg --clean
 
 # Clean build directories before the build
 makepkg --cleanbuild --syncdeps
 
-# Regenerate repository metadata
+# Generate AUR .SRCINFO metadata after reviewing the PKGBUILD
 makepkg --printsrcinfo > .SRCINFO
 
-# Build without cleaning the working tree
-makepkg --syncdeps
 ```
 
 All makepkg commands in this section parse or evaluate the PKGBUILD and may retrieve/prepare sources. Review the PKGBUILD and every referenced file before running any of them; they are not safe inspection commands for untrusted recipes. `makepkg --syncdeps` can invoke pacman to install missing dependencies on the host. That changes system state; an agent must obtain user approval before running it if dependency installation has not already been authorized. Prefer a clean chroot for untrusted or reproducible builds.
 
-Check `makepkg --help` and `makepkg(8)` for current flags. Flags are easy to misremember; do not invent options such as a separate --noprepare switch.
+Check `makepkg --help` and `makepkg(8)` for current flags and semantics. For example, current makepkg provides `--noprepare` to skip the PKGBUILD's `prepare()` function; use it only when that function is not required. Do not confuse it with `--nobuild`, which still runs `prepare()` and stops before `build()`.
 
 ## Keep the workflow manageable for the user
 
