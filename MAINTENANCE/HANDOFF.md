@@ -7,73 +7,71 @@ Last updated: 2026-12-29
 - Repository: https://github.com/taxin404/arch-maintainer-skills
 - Active branch: feat/aur-skills-v2-overhaul
 - Pull request: https://github.com/taxin404/arch-maintainer-skills/pull/1
-- PR #1 remains open as a draft and is not merged.
-- Work on the feature branch only. Do not merge or modify main without explicit user authorization.
+- PR #1 is open as a draft and is not merged.
+- \`main\` has not been modified by this work.
+- Work on the feature branch only. Do not merge, tag, release, or publish without the repository owner's explicit approval.
 
-## Objective
+## Objective and architecture
 
-Build a provider-neutral Agent Skills toolkit for maintaining packages across local PKGBUILDs, AUR, official Arch packaging repositories, and custom pacman repositories. The Git repository and its continuity files are the durable source of truth; do not depend on prior chat or model memory.
+This is a provider-neutral Agent Skills toolkit for end-to-end Arch Linux package maintenance: local PKGBUILDs, AUR, official Arch packaging Git repositories, and custom pacman binary repositories.
 
-## Read first
+- \`arch-maintainer/SKILL.md\` is the sole full-lifecycle orchestrator.
+- \`arch-repository-maintenance/SKILL.md\` covers official Arch and custom binary repositories.
+- \`aur-workflow/SKILL.md\` is a subordinate AUR/local-PKGBUILD router.
+- Specialist skills own focused procedures; longer detail belongs in each skill's \`references/\` directory.
+- \`MAINTENANCE/\` is the durable project continuity record, not chat memory.
 
-1. MAINTENANCE/NEW-AGENT-PROMPT.md when switching providers or sessions.
-2. AGENTS.md
-3. MAINTENANCE/STATUS.md
-4. MAINTENANCE/DECISIONS.md
-5. MAINTENANCE/BACKLOG.md
-6. Newest MAINTENANCE/WORKLOG.md entry
-7. Relevant SKILL.md files
+## Work completed in the current pass
 
-## Current architecture additions
+- Reviewed all skill and reference documents for unsafe guidance, command semantics, routing, policy scope, and contradictions.
+- Rechecked current Arch package/AUR policy, Node.js package guidance, PKGBUILD(5), pkgctl repo creation, pkgctl AUR retirement, pkgctl licensing, Agent Skills format, and Skills CLI command behavior.
+- Added worked examples for stable source, VCS, prebuilt binary, split, and service packages in \`aur-pkgbuild/references/worked-examples.md\`. These are deliberately non-buildable until project-specific facts are verified.
+- Added \`MAINTENANCE/MONITORING.md\` for manual review cadence. No automated scheduler or monitoring service is configured.
+- Added \`MAINTENANCE/RELEASE-CHECKLIST.md\`.
+- Tightened Node.js package guidance so the simple npm package-stage example uses offline mode; dependency graphs must be staged in a reviewed earlier phase.
+- Clarified \`pkgctl repo create\` requires GitLab API authentication and creates a Git packaging project; it does not approve a binary-repository promotion or grant maintainer authority.
+- Clarified Skills CLI \`--all\`, \`-a/--agent\`, and the difference between installing skill files and verifying client loading.
+- Documented progressive-disclosure boundaries in \`MAINTENANCE/DECISIONS.md\`.
+- Updated README, CHANGELOG, BACKLOG, WORKLOG, and STATUS.
 
-- arch-maintainer/SKILL.md: broad end-to-end coordinator.
-- arch-repository-maintenance/SKILL.md: official Arch and custom repository workflows.
-- arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
-- aur-pkgbuild/references/build-systems.md: common build systems and offline/dependency staging cautions.
-- aur-pkgbuild/references/specialized-packages.md: Electron, modern .NET vs Mono, DKMS, kernel modules, fonts, web apps, non-free software, security-sensitive package types.
-- aur-vcs/SKILL.md and references distinguish native makepkg VCS handlers from manual VCS retrieval; Git selectors are mutually exclusive and pinned inputs prefer content checksums when supported.
-- Node.js/npm example defines the upstream package filename consistently and keeps cache state under $srcdir.
-- Official Arch workflow covers repository creation, promotion decision gates, and official-to-AUR retirement; all public transitions require role/permission checks and explicit approval.
-- Provider-neutral continuity files and new-agent bootstrap prompt are maintained in Git.
+## Latest known repository state
 
-## Latest audit update
+At handoff preparation:
+- Feature branch head: \`454620abd34d8bba3361b01d75ab80246871fe0f\`.
+- PR #1 head matches that SHA; base is \`main\`; PR state is open, draft=true, merged=false.
+- Push Actions run \`52472614320\` was queued for commit \`9dfa1412558eee99d6c21359760faa7f96200920\`.
+- Push and pull-request Actions runs both completed successfully for commit \`7a01ca77a2f7aab7f8b7d9414372cfc072b11821\` (runs \`52472549172\` and \`52472555614\`).
+- Earlier successful runs also covered the Node.js offline guidance and repo-boundary/CLI documentation commits.
+- The handoff/status writes may themselves advance the branch. **Always query the live branch head and confirm both push and PR Actions for that exact SHA before claiming final CI success.**
 
-- Completed a targeted fact/safety review of AUR maintenance, pacman operations, AUR helpers, source research, VCS guidance, troubleshooting, package quality, and build/clean-chroot instructions.
-- Corrected the README build prerequisites to include `base-devel` for `makepkg` and `devtools` for `pkgctl`/clean chroots.
-- Documented that `paccache` is supplied by `pacman-contrib` and that `paccache -d` is a dry run.
-- Archive-level `namcap` is now ordered after safe first-contact inspection because its dependency rule invokes `ldd`; unknown/adversarial archives can use `namcap -e depends` for the initial pass.
-- Official repository role gates are repository-specific: Package Maintainer for `extra`, Developer for `core`; the `extra` promotion popularity/exception rules and `pkgrel +1` recommendation are documented in `arch-repository-maintenance/SKILL.md`.
-- Corrected a false statement about `makepkg --noprepare`: current makepkg supports it to skip `prepare()`. Clarified that `--nobuild` still runs `prepare()`.
-- Relevant primary sources and exact changes are recorded in the newest WORKLOG entry. Both push and PR Actions runs passed for commit `046af1aed2678366cfd855a70e8a250e173ef430` (52469519733 and 52469523420). Check CI for any newer branch head before relying on validation claims.
+## Remaining external gates
 
-## Latest documentation update
+These are not documentation tasks that can be honestly marked complete from this environment:
 
-- README.md places `sudo pacman -Syu devtools` directly below the project scope, before the skill catalog and install instructions.
-- This is a prerequisite for the Arch workflows using `pkgctl` or clean chroots, not for installing/reading the skills or simpler direct `makepkg` workflows.
-- The update is based on `devtools(7)` and `pkgctl(1)`. The parent commit before this documentation update was `40e7ac4a6ea863519e3986f273ae34bab7e6900b`; verify the final branch head and its Actions result before relying on a green-CI claim.
+1. **Two-client compatibility test:** install the collection and verify actual loading of \`arch-maintainer\` plus a specialist skill in two real compatible AI clients. This environment has no client binaries and only Node.js 22.16; current Skills CLI requires Node.js 22.20 or newer. Record client/CLI versions and observed results. File installation alone is not proof of loading.
+2. **Independent official-workflow review:** obtain an Arch packager/Package Maintainer review of \`pkgctl repo create\`, AUR-to-official promotion, and \`pkgctl aur drop-from-repo\`. The repo's own manual/source audit is not independent review.
+3. **GitHub repository metadata:** manually update Settings → General:
+   - Description: \`Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories.\`
+   - Topics: \`agent-skills\`, \`arch-linux\`, \`package-maintenance\`, \`aur\`, \`pkgbuild\`, \`ai-agents\`.
+   The connected GitHub tool available in this environment can read repository metadata but does not expose a repository-description/topics write operation.
 
-## Validation baseline
+See \`MAINTENANCE/BACKLOG.md\` for acceptance criteria and \`MAINTENANCE/RELEASE-CHECKLIST.md\` for the complete collection release path.
 
-GitHub Actions for commit `046af1aed2678366cfd855a70e8a250e173ef430` completed successfully:
-- Push run: 52469519733.
-- Pull-request run: 52469523420.
-- Checks: Agent Skills metadata/local links, Python regression tests, shell syntax, and installer behavior.
+## Validation limits
 
-Check the exact current branch head before making a fresh green-CI claim.
+- CI checks metadata/local links, Python regression tests, shell syntax, and installer behavior. Verify the exact live head.
+- The validator intentionally supports a constrained YAML/Markdown subset, not the full YAML or CommonMark specifications.
+- No real Arch package was built, installed, runtime-tested, or published during this skills-authoring work.
+- No AUR package, official Arch repository, custom repository, Git tag, or GitHub release was changed.
+- No automated monitoring is configured.
 
-The validator is a constrained YAML/Markdown implementation, not full YAML/CommonMark; it does not validate renderer-specific heading IDs.
+## Next exact actions
 
-No real Arch package build, installation, runtime test, or publication occurred in this documentation audit.
-
-## Immediate next actions
-
-1. Continue the remaining factual/security audit: review aur-workflow/references/archwiki-coverage.md, arch-maintainer/SKILL.md, and consistency of orchestration/routing across the full skill set.
-2. Obtain an independent review of pkgctl repo creation, AUR-to-official promotion, and pkgctl aur drop-from-repo permissions/side effects before treating those workflows as ready for actual execution.
-3. Test skill discovery and loading in at least two compatible AI clients.
-4. Add worked examples for stable source, VCS, binary, split, and service packages.
-5. Update GitHub repository description/topics manually in Settings → General. Current description still says AUR-focused. Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
-6. Update STATUS, BACKLOG, WORKLOG, and HANDOFF after substantive work.
+1. Query the current branch and PR head; wait for the new push/PR Actions runs and inspect the exact-head conclusions.
+2. If CI passes, update the PR description to reflect the new files and current validation result; keep PR #1 draft until external gates and owner review are satisfied.
+3. Complete the two-client install/load test, independent Arch maintainer review, and manual GitHub metadata update.
+4. Only after those gates, review PR #1 and ask the owner to authorize merge/release.
 
 ## Safety
 
-Do not merge PR #1, modify main, push packages to AUR/official Arch/custom repositories, change package ownership, perform official package transitions, or publish releases without explicit authorization. Do not store tokens, private keys, passwords, or other secrets in continuity files.
+Never merge PR #1, change \`main\`, publish to AUR/official Arch/custom repositories, change package ownership, create a tag/release, or perform privileged official package transitions without explicit approval and verified permissions. Never store credentials, private keys, passwords, tokens, or signing keys in repository files.
