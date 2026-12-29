@@ -29,7 +29,7 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - Added arch-repository-maintenance/SKILL.md for official Arch and custom repository workflows.
 - Added provider-neutral repository instructions in AGENTS.md.
 - Added project state, decisions, backlog, worklog, and handoff files under MAINTENANCE/.
-- Added templates/PACKAGE-MAINTENANCE-RECORD.md for package-level continuity across agents.
+- Added arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md for package-level continuity across agents.
 - Updated README.md, CONTRIBUTING.md, CHANGELOG.md, and arch-maintainer/SKILL.md for the renamed project, broader scope, and continuity model.
 
 ## Current validation state
