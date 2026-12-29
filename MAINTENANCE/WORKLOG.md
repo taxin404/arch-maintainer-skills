@@ -2,6 +2,27 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Verify current baseline and synchronize PR/handoff
+
+**Changes made:**
+- Confirmed the current feature branch head and refreshed the draft PR title/body to include full Arch coverage, provider-neutral continuity, specialist package guidance, VCS handler correctness, and privileged official repository transitions.
+- Verified public-facing README/CONTRIBUTING/CHANGELOG/AGENTS files no longer refer to the previous repository URL. AUR-specific use of the term remains only where it accurately describes AUR-scoped skills.
+- Rechecked GitHub branch, PR and CI state.
+
+**Validation:**
+- GitHub Actions for commit 3a23c0db5f201727caf4ffc9595645633ee94f3b completed successfully.
+- The workflow passed metadata/local-link validation, Python regression tests, shell syntax checks, and installer behavior tests.
+- PR #1 remains open as a draft, points at the validated feature branch, and has not been merged.
+- No real Arch package was built, installed, runtime-tested, or published.
+
+**Outstanding work:**
+- Complete the line-by-line factual/security audit of every skill and reference.
+- Independently review the official repository creation/promotion/retirement instructions before any real use.
+- Test skill discovery/loading in at least two compatible AI clients.
+- Update GitHub repository description/topics manually; current description remains AUR-focused.
+
+**Next action:** Continue the full skill content audit, then test installation and skill discovery in another compatible AI client.
+
 ## 2026-12-29 — Clarify official promotion roles and finish build example edge cases
 
 **Changes made:**
