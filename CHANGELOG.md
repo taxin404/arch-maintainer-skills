@@ -1,21 +1,29 @@
 # Changelog
 
+## Unreleased — full Arch package maintenance and cross-agent continuity
+
+- Renamed the project identity from aur-skills to arch-maintainer-skills to reflect its broader scope.
+- Added arch-maintainer as the default end-to-end coordinator for local PKGBUILDs, AUR, official Arch packaging repositories, and custom pacman repositories.
+- Added arch-repository-maintenance for official Arch Git packaging workflows and independently operated custom binary repositories.
+- Added provider-neutral project instructions and durable continuity files so different AI agents can continue work without relying on conversation history or vendor memory.
+- Added a package-level maintenance record template for repeatable handoffs between sessions, agents, and human maintainers.
+- Rewrote the README and contribution guidance for the renamed project and broader scope.
+
 ## Unreleased — skills architecture refresh
 
-- Reorganized the original nine broad/overlapping skills into eleven focused, independently discoverable skills.
+- Reorganized the original broad/overlapping skills into focused, independently discoverable skills.
 - Added dedicated upstream source research and troubleshooting workflows.
 - Separated package standards from PKGBUILD authoring and build execution.
 - Clarified the difference between the upstream software license and the license for PKGBUILD/packaging-source files.
 - Replaced the installer's hard-coded skill list with automatic top-level SKILL.md discovery.
 - Added safe, opt-in symlink refresh behavior; existing real files and directories are never overwritten.
-- Corrected the repository installation URL to `taxin404/aur-skills`.
 - Added metadata/link validation, installer smoke tests, and GitHub Actions CI.
-- Updated guidance to emphasize current primary sources, non-root builds, source provenance, and explicit authorization for AUR publishing/ownership changes.
+- Updated guidance to emphasize primary sources, non-root builds, source provenance, and explicit authorization for remote publishing/ownership changes.
 
 ## Unreleased — ArchWiki research and packaging-depth pass
 
-- Added an ArchWiki coverage map covering the AUR core, makepkg/PKGBUILD lifecycle, metadata, clean chroots, helpers, pacman safety, signing, reproducibility, and the specialist topics linked by the Arch package-guidelines index.
+- Added an ArchWiki coverage map covering AUR policy, makepkg/PKGBUILD lifecycle, metadata, clean chroots, helpers, pacman safety, signing, reproducibility, and specialist package topics.
 - Added focused on-demand references for AUR policy/maintainer lifecycle, package-source licensing, clean chroot builds, build-system recipes, package auditing, VCS maintenance, and AUR helper safety.
 - Corrected AUR package-source licensing guidance to distinguish the upstream software license from the packaging-source license and document current 0BSD/REUSE practices.
-- Expanded AUR rules for -bin naming, maintainer/co-maintainer attribution, request cooldowns, adoption semantics, direct dependencies, and VCS commit policy.
+- Expanded AUR rules for binary package naming, maintainer/co-maintainer attribution, request semantics, adoption behavior, direct dependencies, and VCS commit policy.
 - Added cross-links from core skills to specialist references for progressive disclosure.
