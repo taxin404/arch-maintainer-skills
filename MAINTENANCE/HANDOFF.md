@@ -41,6 +41,7 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - Completed a targeted fact/safety review of AUR maintenance, pacman operations, AUR helpers, source research, VCS guidance, troubleshooting, package quality, and build/clean-chroot instructions.
 - Corrected the README build prerequisites to include `base-devel` for `makepkg` and `devtools` for `pkgctl`/clean chroots.
 - Documented that `paccache` is supplied by `pacman-contrib` and that `paccache -d` is a dry run.
+- Archive-level `namcap` is now ordered after safe first-contact inspection because its dependency rule invokes `ldd`; unknown/adversarial archives can use `namcap -e depends` for the initial pass.
 - Corrected a false statement about `makepkg --noprepare`: current makepkg supports it to skip `prepare()`. Clarified that `--nobuild` still runs `prepare()`.
 - Relevant primary sources and exact changes are recorded in the newest WORKLOG entry. Check CI for the final branch head before relying on validation claims.
 
