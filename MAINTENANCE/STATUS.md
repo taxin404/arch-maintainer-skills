@@ -69,11 +69,9 @@ Detailed references:
 
 ## Validation status
 
-- The README and continuity update at commit `9c53f1f3bad503fa8ec0d21b257fc9c96cf8c901` passed both GitHub Actions runs: push 52467299098 and pull request 52467294152.
-
-- Both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f completed successfully. Those runs covered metadata/local-link validation, Python regression tests (including inline-code link exclusion), shell syntax, and installer behavior.
-- Both runs for the official repository creation/retirement and AUR/VCS updates also completed successfully on their respective commits.
-- Any commits made after db48d5 must be checked against their exact Actions results before making a current green-CI claim.
+- Both GitHub Actions runs for commit `046af1aed2678366cfd855a70e8a250e173ef430` completed successfully: push run 52469519733 and pull-request run 52469523420.
+- The workflow checks Agent Skills metadata/local links, Python regression tests, shell syntax, and installer behavior.
+- Earlier CI runs for the validator, installer, build-system, and official repository changes also passed on their respective commits; see MAINTENANCE/WORKLOG.md for the evidence.
 - No real Arch package was built, installed, or runtime-tested during this documentation/skill-authoring work.
 - Cross-agent install/load behavior has not yet been demonstrated across multiple AI clients.
 
