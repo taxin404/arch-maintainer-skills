@@ -31,33 +31,33 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
 - aur-pkgbuild/references/build-systems.md: common build systems and offline/dependency staging cautions.
 - aur-pkgbuild/references/specialized-packages.md: Electron, modern .NET vs Mono, DKMS, kernel modules, fonts, web apps, non-free software, security-sensitive package types.
-- aur-vcs/SKILL.md and references: native makepkg VCS handlers vs manually fetched VCS sources.
-- AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, handoff, and bootstrap prompt.
-- AUR, pacman, helper, source, VCS, build and quality instructions received targeted safety/correctness changes.
-- Official Arch workflow includes public repository creation and official-to-AUR retirement flows, both with explicit authorization gates.
+- aur-vcs/SKILL.md and references distinguish native makepkg VCS handlers from manual VCS retrieval.
+- Node.js npm tarball example uses one consistent source filename and a cache under $srcdir.
+- Official Arch workflow includes repository creation and official-to-AUR retirement with explicit authorization gates.
+- Provider-neutral state, new-agent prompt and package-level maintenance record live in the repository.
 
 ## Validation baseline
 
-Both GitHub Actions runs for commit db48d5e32d0b1172124c03b7a12dee3e92ef200f passed:
-- Skill metadata and repository-local link validation.
-- Python regression tests, including inline-code link exclusion.
-- Shell syntax checks.
-- Installer behavior tests.
+Both GitHub Actions runs for commit 452274dce4860fcb4be7ffc4731f5b0fad041fcd passed the full workflow:
+- Skill metadata/local-link validation.
+- Python regression tests.
+- Shell syntax.
+- Installer behavior.
 
-Both runs for commits 4e96c1ace722bc36d8477f058e6204a74a6571a4 and dacd43ed4fa809976f166cb7337c8e36e140d02b also passed for official repository creation and retirement additions.
+Both runs for commit a815664d84ee4ab6938bb01dc9c921349dd3bd23 also passed after correcting VCS selector examples.
 
-Commits after db48d5 must be checked separately. Fetch the current branch head and Actions results before making a green-CI claim.
+The newest Node.js cache update is commit b99d8be054000986b7073dc7a5cc69be14208888. Its two Actions runs were queued at the last check. Fetch the current branch head and verify its exact run results before making a green-CI claim.
 
-The validator is a constrained YAML/Markdown implementation, not full YAML/CommonMark. It does not validate renderer-specific heading anchor IDs.
+The validator is a constrained YAML/Markdown implementation, not full YAML/CommonMark; it does not validate renderer-specific heading IDs.
 
-No real Arch package build, installation, runtime test, or package publication occurred in this documentation audit.
+No real Arch package build, installation, runtime test, or publication occurred in this documentation audit.
 
 ## Immediate next actions
 
-1. Fetch the current branch head and verify the latest Actions runs for that exact SHA.
-2. Finish auditing every skill and reference for command accuracy, policy, safety, and contradictions.
-3. Re-check current Arch semantics and permissions for pkgctl repo creation and pkgctl aur drop-from-repo.
-4. Test skill discovery and loading in at least two compatible AI clients, not just CLI syntax.
+1. Fetch the current branch head and verify both Actions results for that exact SHA.
+2. Continue the full factual/security audit of all skills and references.
+3. Independently re-check current permissions/side-effects for pkgctl repo creation and pkgctl aur drop-from-repo before treating them as production-ready workflows.
+4. Test skill discovery and loading in at least two compatible AI clients.
 5. Add worked examples for stable-source, VCS, binary, split, and service packages.
 6. Update GitHub repository description/topics manually in Settings → General. Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
 7. Update STATUS, BACKLOG, WORKLOG, and HANDOFF after substantive work.
