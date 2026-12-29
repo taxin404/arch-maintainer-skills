@@ -16,7 +16,7 @@ The project must work across skills-compatible agents and must not depend on one
 
 - Repository: taxin404/arch-maintainer-skills
 - Active development branch: feat/aur-skills-v2-overhaul
-- Pull request: #1, open as a draft at the last GitHub check.
+- Pull request: #1, open as a draft at the last confirmed check.
 - Main branch: do not modify or merge without explicit authorization.
 - Current focus: full Arch package-maintenance architecture, cross-agent continuity, and technical validation.
 
@@ -35,32 +35,33 @@ Cross-agent continuity:
 - MAINTENANCE/BACKLOG.md: prioritized work and acceptance criteria.
 - MAINTENANCE/WORKLOG.md: append-only record of changes and evidence.
 - MAINTENANCE/HANDOFF.md: next-agent instructions.
-- arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: portable record for an individual package repository.
+- arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
 
 ## Completed in the current development pass
 
-- Renamed project/repository identity to arch-maintainer-skills (the package-maintenance skill names remain intentionally AUR-prefixed where they cover AUR-specific tasks).
+- Renamed project/repository identity to arch-maintainer-skills; AUR-prefixed skill names remain where they describe AUR-specific capabilities.
 - Added the arch-maintainer orchestrator.
 - Added official/custom repository maintenance guidance.
-- Added repository-level continuity files and a package-level continuity template.
-- Updated README.md, CONTRIBUTING.md, CHANGELOG.md, and the main skill for provider-neutral operation and package handoffs.
-- Cross-checked selected pkgctl/devtools commands against current Arch manual pages.
+- Added provider-neutral repository instructions and durable state files.
+- Bundled the package-level continuity template inside the arch-maintainer skill so it survives skill-only installation.
+- Updated README.md, CONTRIBUTING.md, CHANGELOG.md, and main skill handoff guidance.
+- Scoped aur-workflow as an AUR/local-PKGBUILD router below the broader arch-maintainer entry point.
+- Replaced the Rust cargo fetch placeholder target with a command that derives the installed rustc host triple.
+- Cross-checked selected pkgctl/devtools and Rust/Python packaging guidance against current Arch documentation.
 
 ## Validation status
 
-- Earlier individual GitHub Actions runs for the new skill and continuity files completed successfully.
-- Runs for branch commit 3271182a3522d5862353e6ec90228fb778073fb3 were in progress at the last check; re-check the exact latest branch head before making a green-CI claim.
-- The full validator/test suite still needs confirmation on the final, current branch head.
-- This work changes skill instructions and documentation; no real PKGBUILD was built, installed, or runtime-tested.
+- Both GitHub Actions runs for commit aa5ea17b794dcae5a372e5fbc51f7151dce6a211 completed successfully. The workflow reported success for skill metadata/local links, Python validator tests, shell syntax checks, and installer behavior.
+- Changes made after that commit trigger new checks. Always fetch the current branch head and verify its exact Actions conclusion before making a green-CI claim.
+- No real PKGBUILD was built, installed, or runtime-tested during this documentation/skill-authoring pass.
 
 ## Immediate next actions
 
-1. Confirm validator, Python tests, shell syntax checks, and installer tests on the latest branch head.
-2. Confirm GitHub Actions for the exact latest commit.
-3. Audit every SKILL.md and reference for command correctness, obsolete policy, unsafe advice, conflicting instructions, and broken links.
-4. Review all language/build-system examples against current Arch specialist package guidelines.
-5. Test skills discovery/installation with more than one compatible agent or CLI.
-6. Update this status, worklog, backlog, and handoff after each substantive task.
+1. Confirm GitHub Actions for the exact latest branch commit after the continuity updates.
+2. Audit every SKILL.md and reference for command correctness, obsolete policy, unsafe advice, conflicting instructions, and broken links.
+3. Review all language/build-system examples against current Arch specialist package guidelines.
+4. Test skill discovery/installation with more than one compatible agent or CLI.
+5. Update this status, worklog, backlog, and handoff after each substantive task.
 
 ## Rules for the next agent
 
