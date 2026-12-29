@@ -7,7 +7,7 @@ Last updated: 2026-12-29
 - Repository: https://github.com/taxin404/arch-maintainer-skills
 - Active branch: feat/aur-skills-v2-overhaul
 - Pull request: https://github.com/taxin404/arch-maintainer-skills/pull/1
-- PR #1 was open as a draft at the last confirmed check.
+- PR #1 is open as a draft and not merged at the last check.
 - Work on the feature branch only. Do not merge or modify main without explicit user authorization.
 
 ## Objective
@@ -31,34 +31,25 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md: package-level record bundled with the main skill.
 - aur-pkgbuild/references/build-systems.md: common build systems and offline/dependency staging cautions.
 - aur-pkgbuild/references/specialized-packages.md: Electron, modern .NET vs Mono, DKMS, kernel modules, fonts, web apps, non-free software, security-sensitive package types.
-- AGENTS.md and MAINTENANCE/: provider-neutral repo instructions, state, decisions, backlog, worklog, handoff, and bootstrap prompt.
-- README.md, CONTRIBUTING.md, CHANGELOG.md, and PR #1 updated for the full provider-neutral scope.
-- scripts/validate-skills.py validates the supported Agent Skills metadata subset and common inline/reference-style local Markdown links.
+- AUR/pacman/helper/source/VCS workflows received targeted safety and correctness fixes.
+- Package archive audit now documents safe, unprivileged bsdtar extraction.
+- makepkg --syncdeps and audit-tool installation now have explicit system-change approval gates.
+- Provider-neutral project continuity and new-agent bootstrap files are in MAINTENANCE/.
 
-## Validation baseline
+## Validation
 
-Both GitHub Actions runs for commit 26ea9d8dd8913b5f128435c5e106c26bbb93dcc8 passed:
-- Skill metadata and repository-local link validation.
-- Python validator tests, including new link parser regression tests.
-- Shell syntax checks.
-- Installer behavior tests.
-
-Commits after 26ea9 must be checked separately. Fetch the current branch head and latest Actions runs before making a validation claim.
-
-The validator is intentionally limited:
-- YAML frontmatter support is a constrained subset, not a complete YAML parser.
-- Markdown link checking covers common inline/image links and reference definitions, but not all CommonMark or raw HTML forms.
-- Local fragments are retained for path checks; heading slug IDs are not checked because renderers differ.
-
-No real package build, installation, runtime test, or publication occurred in this documentation/skills audit.
+- Both Actions runs for commit 155842a207402b7f84e2c23b8288ee94e456974d passed.
+- The latest code commit when this handoff was written was 6ecd6f418d1382ed36666c7af26caa8913ac3857. Two runs were in progress then; fetch the current branch head and exact Actions outcomes before making a green-CI claim.
+- The validator is a constrained YAML/Markdown subset, not a complete YAML or CommonMark implementation.
+- No real package build, installation, runtime test, or publication occurred in this documentation/skills audit.
 
 ## Immediate next actions
 
-1. Fetch the current branch head and confirm Actions for that exact SHA.
-2. Add malformed/unterminated frontmatter tests, then inspect the constrained YAML parser for any further false acceptance.
-3. Continue the full factual/security audit of every SKILL.md and reference, especially aur-quality, installer, source research, troubleshooting, pacman, AUR helper and maintainer workflows.
-4. Test Skills CLI discovery and loading in more than one compatible agent/client.
-5. Add worked examples for stable source packages, VCS packages, binary packages, split packages, and services.
+1. Fetch the actual branch head and Actions results for that exact SHA.
+2. Continue the full line-by-line audit of all skills and references.
+3. Test skill loading in at least two compatible AI clients.
+4. Update GitHub repository description/topics manually: Settings → General → Description. Current description still says AUR-focused. Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
+5. Add worked examples for stable source, VCS, binary, split, and service packages.
 6. Update STATUS, BACKLOG, WORKLOG, and HANDOFF after substantive work.
 
 ## Safety
