@@ -2,6 +2,43 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Complete internal content audit and add promotion-readiness materials
+
+**Changes made:**
+- Reviewed every repository skill and reference for routing consistency, command semantics, policy scope, safety gates, and local-link integrity.
+- Fixed an additional Node.js packaging contradiction: the simple npm tarball install now uses \`--offline\`; dependency graphs must be staged and reviewed before package() rather than fetched implicitly during packaging.
+- Added \`aur-pkgbuild/references/worked-examples.md\` with stable-source, VCS, prebuilt-binary, split-package, and service-package scenarios. Examples use reserved \`.invalid\` source hosts and explicit checksum placeholders so they cannot be mistaken for ready-to-run recipes.
+- Added \`MAINTENANCE/MONITORING.md\` for a manual, evidence-backed review cadence. No automated monitor or scheduler is claimed.
+- Added \`MAINTENANCE/RELEASE-CHECKLIST.md\` covering repository QA, CI, actual client loading, independent review, PR approval, tag/release, and post-release validation.
+- Clarified in \`arch-repository-maintenance/SKILL.md\` that \`pkgctl repo create\` creates a GitLab packaging repository, needs GitLab API authentication, can clone with \`--clone\`, and does not itself approve a binary-repository promotion or confer maintainer permissions.
+- Clarified Skills CLI installation behavior: \`--all\` targets all skills and all detected agents; \`-a/--agent\` targets selected clients; installation alone does not prove client loading.
+- Documented the router/specialist boundary and the use of references for longer procedures in MAINTENANCE/DECISIONS.md.
+- Reconciled MAINTENANCE/BACKLOG.md. Remaining gates are multi-client loading tests, an independent Arch packager review of privileged official transitions, the GitHub repository description/topics, and final CI on the exact release candidate.
+
+**Primary sources checked:**
+- https://wiki.archlinux.org/title/Arch_package_guidelines
+- https://wiki.archlinux.org/title/AUR_submission_guidelines
+- https://wiki.archlinux.org/title/Node.js_package_guidelines
+- https://wiki.archlinux.org/title/Package_Maintainer_guidelines
+- https://man.archlinux.org/man/PKGBUILD.5
+- https://man.archlinux.org/man/pkgctl-repo-create.1
+- https://man.archlinux.org/man/pkgctl-aur-drop-from-repo.1
+- https://man.archlinux.org/man/pkgctl-license-check.1
+- https://github.com/vercel-labs/skills/blob/main/docs/commands.md
+- https://agentskills.io/specification
+
+**Validation and limitations:**
+- GitHub Actions for the final commit of this work have not yet been checked; the exact branch head must be verified after the continuity-file updates.
+- Local test commands were not run in this environment because a repository checkout is not mounted and direct shell network access is unavailable. GitHub Actions is the required execution path for the validator, Python tests, shell checks, and installer tests.
+- The available shell does not have Node.js 22.20+ (it has 22.16) or installed AI clients, so actual install/load testing in two clients remains unverified.
+- No independent human Arch packager/Package Maintainer was available to review the privileged official repository workflows. Current documentation was checked, but this is not a substitute for that second review.
+- No Arch package was built, installed, runtime-tested, or published. No AUR, official Arch, custom repository, tag, or release was changed.
+
+**Next action:** Verify both GitHub Actions runs on the exact final branch head; then keep the external client, independent-review, and GitHub-metadata gates visible for the project owner.
+ 
+
+Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
+
 ## 2026-12-29 — Make official promotion and retirement role gates repository-specific
 
 **Changes made:**
