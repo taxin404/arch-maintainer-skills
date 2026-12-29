@@ -38,8 +38,8 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 
 ## Latest documentation update
 
-- README.md now documents `sudo pacman -Syu devtools` for Arch workflows that use `pkgctl` or clean chroots.
-- This prerequisite is optional for installing/reading the skills and for simpler direct `makepkg` workflows.
+- README.md places `sudo pacman -Syu devtools` directly below the project scope, before the skill catalog and install instructions.
+- This is a prerequisite for the Arch workflows using `pkgctl` or clean chroots, not for installing/reading the skills or simpler direct `makepkg` workflows.
 - The update is based on `devtools(7)` and `pkgctl(1)`. The parent commit before this documentation update was `40e7ac4a6ea863519e3986f273ae34bab7e6900b`; verify the final branch head and its Actions result before relying on a green-CI claim.
 
 ## Validation baseline
