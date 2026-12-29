@@ -88,6 +88,16 @@ cd arch-maintainer-skills
 
 The installer discovers every direct child directory containing SKILL.md. It creates symlinks and does not replace real files or directories. By default, it also leaves unrelated symlinks untouched. **Use `--update` carefully:** it retargets any existing symlink whose name matches a skill in this repository, even if another project created that symlink. Inspect those links before using `--update`. It does not delete real files, directories, or stale links.
 
+### Arch Linux build tools
+
+Installing the skills does not install package-building tools. For workflows that use `pkgctl` or build packages in a clean chroot, install Arch's `devtools` package:
+
+```sh
+sudo pacman -Syu devtools
+```
+
+The `devtools` package provides `pkgctl` and the clean-chroot build utilities. It is not required just to install or read these skills; simpler local/AUR builds can use `makepkg` directly.
+
 ### Compatibility
 
 The skills use the open Agent Skills format and plain Markdown. They are designed to be reusable across skills-compatible AI agents, including hosted, local, and API-based agents. This does not mean every model/API automatically loads skills: the host application must support the format or the caller must provide the skill files as context.
