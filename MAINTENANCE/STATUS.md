@@ -57,6 +57,8 @@ Detailed references:
 - Audited build-system examples and linked dedicated specialist package guidance.
 - Audited official Arch pkgctl clone/build/version/release behavior and custom repository signing instructions against current manuals.
 - Updated AUR, pacman, and helper guidance for partial upgrades, AUR initial-clone branch handling, PKGBUILD evaluation safety, package-source licensing distinctions, and Aura v4.
+- Updated package auditing to use safe, unprivileged bsdtar extraction defaults and added warnings against disabling libarchive path/symlink protections.
+- Added explicit approval gates for makepkg --syncdeps (host dependency installation) and installing ShellCheck/namcap audit tools.
 - Verified the Skills CLI command syntax and documented the current Node.js minimum requirement.
 
 ## Validation status
@@ -74,6 +76,7 @@ Detailed references:
 4. Test skill discovery/installation in at least two compatible agent clients or document the actual limitation.
 5. Add practical worked examples for stable source, VCS, binary, split, and service packages.
 6. Update this status, worklog, backlog, and handoff after each substantive task.
+7. Update the GitHub repository description/topics manually in Settings → General; the current description still says AUR-focused.
 
 ## Rules for the next agent
 
