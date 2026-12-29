@@ -36,6 +36,14 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - Official Arch workflow covers repository creation, promotion decision gates, and official-to-AUR retirement; all public transitions require role/permission checks and explicit approval.
 - Provider-neutral continuity files and new-agent bootstrap prompt are maintained in Git.
 
+## Latest audit update
+
+- Completed a targeted fact/safety review of AUR maintenance, pacman operations, AUR helpers, source research, VCS guidance, troubleshooting, package quality, and build/clean-chroot instructions.
+- Corrected the README build prerequisites to include `base-devel` for `makepkg` and `devtools` for `pkgctl`/clean chroots.
+- Documented that `paccache` is supplied by `pacman-contrib` and that `paccache -d` is a dry run.
+- Corrected a false statement about `makepkg --noprepare`: current makepkg supports it to skip `prepare()`. Clarified that `--nobuild` still runs `prepare()`.
+- Relevant primary sources and exact changes are recorded in the newest WORKLOG entry. Check CI for the final branch head before relying on validation claims.
+
 ## Latest documentation update
 
 - README.md places `sudo pacman -Syu devtools` directly below the project scope, before the skill catalog and install instructions.
@@ -58,7 +66,7 @@ No real Arch package build, installation, runtime test, or publication occurred 
 
 ## Immediate next actions
 
-1. Continue the complete factual/security audit of all skill and reference files.
+1. Continue the remaining factual/security audit: review aur-workflow/references/archwiki-coverage.md, arch-maintainer/SKILL.md, and consistency of orchestration/routing across the full skill set.
 2. Obtain an independent review of pkgctl repo creation, AUR-to-official promotion, and pkgctl aur drop-from-repo permissions/side effects before treating those workflows as ready for actual execution.
 3. Test skill discovery and loading in at least two compatible AI clients.
 4. Add worked examples for stable source, VCS, binary, split, and service packages.
