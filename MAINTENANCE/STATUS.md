@@ -56,7 +56,7 @@ Longer details live in each skill's \`references/\` directory:
 ## Validation status
 
 - CI includes Agent Skills metadata/local-link validation, Python regression tests, shell syntax checks, installer behavior tests, and a Skills CLI copy/install smoke test using Node.js 22.20.
-- The first Skills CLI smoke-test run successfully copied all 13 skills to Claude Code and shared-agent directories, but the test's grep assertion failed due to malformed quoting. The check was rewritten as a Python frontmatter assertion; final CI for the latest branch head is pending.
+- Push run 52473209322 and pull-request run 52473216074 both passed on commit `b811288cb6389352ffdb7d56bdd0be43ee728e93`, including the corrected Skills CLI smoke test. A subsequent continuity-file-only commit triggers fresh runs; verify those against the exact live branch head before promotion.
 - The CLI smoke test verifies Skills CLI installation to the documented directory layouts only. It does not launch Claude Code or OpenCode or prove their runtime skill discovery/behavior.
 - The local environment has Node.js 22.16 and no installed coding-agent clients, so actual client loading in two clients remains unverified.
 - The validator intentionally implements a constrained YAML/Markdown subset, not full YAML/CommonMark; renderer-specific heading fragment IDs are not validated.
@@ -66,7 +66,7 @@ Longer details live in each skill's \`references/\` directory:
 
 ## Next actions
 
-1. Verify push and pull-request CI against the exact final branch head, including the CLI smoke test.
+1. Verify push and pull-request CI against the exact latest branch head after this continuity update, including the CLI smoke test.
 2. Obtain actual client loading/invocation evidence from Claude Code and OpenCode or other compatible clients.
 3. Obtain independent review of pkgctl repository creation, AUR-to-official promotion, and official-to-AUR retirement.
 4. Update repository description/topics in GitHub Settings → General.

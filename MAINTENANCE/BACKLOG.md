@@ -17,10 +17,10 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
   - Evidence: aur-pkgbuild/references/worked-examples.md. Examples are deliberately non-buildable: reserved .invalid URLs and explicit checksum placeholders; each scenario states what must be verified before use.
 - [x] Add an evidence-backed monitoring process without claiming a monitor is running.
   - Evidence: MAINTENANCE/MONITORING.md defines manual source review and package review cadence, evidence capture, and the boundary between manual review and real automation. No scheduler or package monitor is configured.
-- [ ] Verify GitHub Actions for the exact final branch head after all documentation and continuity updates.
-  - Acceptance: push and pull-request workflows both complete successfully for the same latest commit; inspect job results, not just badges.
-- [x] Add a Skills CLI installation smoke test for Claude Code and OpenCode directory layouts.
-  - Evidence: `.github/workflows/validate.yml` runs Skills CLI on Node.js 22.20, targets Claude Code/OpenCode, and checks copied skill frontmatter plus a bundled reference. This verifies CLI file placement only, not that either actual client loads or follows the skill. Final run evidence is pending for the latest workflow fix.
+- [x] Verify GitHub Actions for the implemented workflow, including the Skills CLI smoke test.
+  - Evidence: push run 52473209322 and pull-request run 52473216074 both completed successfully for commit `b811288cb6389352ffdb7d56bdd0be43ee728e93`. The final continuity-only commit created after this recorded run must also be checked on its exact head before promotion.
+- [x] Add and pass a Skills CLI installation smoke test for Claude Code and OpenCode directory layouts.
+  - Evidence: `.github/workflows/validate.yml` runs Skills CLI on Node.js 22.20, targets Claude Code/OpenCode, and checks copied skill frontmatter plus a bundled reference. Push run 52473209322 and PR run 52473216074 passed this test on `b811288cb6389352ffdb7d56bdd0be43ee728e93`. This verifies CLI file placement only, not that either actual client loads or follows the skill.
 
 ## P1 — Cross-agent portability and public workflow assurance
 

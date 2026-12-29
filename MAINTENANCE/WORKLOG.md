@@ -2,6 +2,25 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Pass final Skills CLI installation smoke test
+
+**Changes made:**
+- Fixed the CI smoke-test assertions to parse installed skill frontmatter by lines, avoiding fragile shell quoting.
+- Kept the install test scoped to Claude Code and OpenCode with explicit \`--agent\` selections and \`--skill '*'\`; \`--all\` is intentionally not used because it targets every detected agent.
+- Updated the backlog to distinguish successful CLI file-copy validation from actual client runtime loading.
+
+**Validation:**
+- Push run 52473209322 passed for commit \`b811288cb6389352ffdb7d56bdd0be43ee728e93\`.
+- Pull-request run 52473216074 passed for the same commit.
+- Both runs passed: skill metadata/local-link validation, Python regression tests, shell syntax, installer behavior, Node.js 22.20 setup, and Skills CLI installation/copy checks for Claude Code and OpenCode skill paths.
+- The CLI smoke test proves that the CLI copies the expected files into both directory layouts and preserves frontmatter/references. It does not launch Claude Code or OpenCode or verify actual runtime discovery/invocation.
+- A later continuity-only commit will trigger new runs; verify both workflows again against the exact live head before promotion.
+- No Arch package, AUR entry, official/custom repository, tag, or GitHub release was changed.
+
+**Next action:** Verify push and pull-request Actions on the exact branch head after the final continuity-file sync, then update PR #1's description with the final run IDs.
+
+Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
+
 ## 2026-12-29 — Add Skills CLI installation smoke test
 
 **Changes made:**
