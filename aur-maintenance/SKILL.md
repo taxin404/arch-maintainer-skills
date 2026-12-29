@@ -42,10 +42,10 @@ makepkg --printsrcinfo > .SRCINFO
 The AUR uses Git over SSH for package pushes. Generate a dedicated key if needed:
 
 ```sh
-ssh-keygen -t ed25519 -f ~/.ssh/aur -C "your-identity"
+ssh-keygen -t ed25519 -f ~/.ssh/aur
 ```
 
-Configure the key in `~/.ssh/config`:
+Before running the command, check whether `~/.ssh/aur` or `~/.ssh/aur.pub` already exists; never overwrite an existing key. Choose another dedicated filename if either path is occupied. Configure the new key in `~/.ssh/config`:
 
 ```sshconfig
 Host aur.archlinux.org
