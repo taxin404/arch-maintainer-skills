@@ -2,6 +2,41 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Audit AUR, pacman, helper, VCS, and build guidance
+
+**Changes made:**
+- README.md now lists both `base-devel` and `devtools`: `base-devel` is the standard `makepkg` build prerequisite; `devtools` adds `pkgctl` and clean-chroot tooling.
+- arch-pacman/SKILL.md now explains that `paccache` comes from `pacman-contrib`, gives a full-upgrade-safe install command if it is missing, and states that `paccache -d` is a dry run before any removal.
+- aur-build/SKILL.md now accurately documents `makepkg --nobuild` (it runs `prepare()`), `--clean` (removes leftover work files after a successful build), and `--printsrcinfo` (generates .SRCINFO). Removed a duplicate `makepkg --syncdeps` example.
+- Corrected a factual error in aur-build/SKILL.md: current `makepkg(8)` does provide `--noprepare`; it skips `prepare()`. The previous guidance incorrectly said not to expect that option.
+- aur-vcs/SKILL.md now explicitly warns that `makepkg --nobuild` executes `prepare()`, so it must not be treated as a passive inspection command.
+- Reviewed AUR lifecycle/request rules, AUR source-license policy, pacman partial-upgrade/removal behavior, helper review capabilities, Aura 4 privilege handling and AUR commands, native VCS handlers/selectors, source integrity, makepkg stage semantics, archive audit steps, and clean-chroot dependency injection.
+
+**Primary sources checked:**
+- https://wiki.archlinux.org/title/AUR_submission_guidelines
+- https://wiki.archlinux.org/title/AUR_helpers
+- https://wiki.archlinux.org/title/VCS_package_guidelines
+- https://wiki.archlinux.org/title/Makepkg
+- https://wiki.archlinux.org/title/Creating_packages
+- https://man.archlinux.org/man/PKGBUILD.5
+- https://man.archlinux.org/man/makepkg.8
+- https://man.archlinux.org/man/pacman.8
+- https://man.archlinux.org/man/paccache.8
+- https://man.archlinux.org/man/pkgctl-build.1
+- https://fosskers.github.io/aura/aur.html
+- https://fosskers.github.io/aura/migration.html
+
+**Validation:**
+- Documentation was compared with the current primary sources above; the repository CI has not yet run against these edits.
+- No PKGBUILD was built, installed, or published as part of this documentation audit.
+
+**Remaining audit scope:**
+- The complete all-files audit remains open. Continue with aur-workflow/ArchWiki coverage, arch-maintainer orchestration and repository-safety routing, plus consistency checks across references.
+- Independent review of privileged official-repository creation/promotion/retirement workflows remains open.
+
+**Next action:** Run repository CI for the final commit, then continue the remaining orchestrator and coverage-map review.
+
+
 ## 2026-12-29 — Move devtools prerequisite to the top of the README
 
 **Changes made:**
