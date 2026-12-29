@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased — full Arch package maintenance and cross-agent continuity
+## v1.0.0 — 2026-12-29
+
+First public release: 13 provider-neutral Agent Skills for Arch Linux package maintenance across local PKGBUILDs, the AUR, official Arch packaging repositories, and custom pacman repositories.
+
+### Full Arch package maintenance and cross-agent continuity
 
 - Added low-resource maintenance guidance and an optional GitHub Actions template that builds reviewed PKGBUILDs in a disposable Arch Linux container, uploads logs/artifacts, and keeps publication credentials and AUR pushes out of CI. It distinguishes container builds from devtools clean chroots and explains the AUR/GitHub mirror boundary.
 
@@ -15,7 +19,7 @@
 - Added a package-level maintenance record template for repeatable handoffs between sessions, agents, and human maintainers.
 - Rewrote the README and contribution guidance for the renamed project and broader scope.
 
-## Unreleased — skills architecture refresh
+### Skills architecture refresh
 
 - Reorganized the original broad/overlapping skills into focused, independently discoverable skills.
 - Added dedicated upstream source research and troubleshooting workflows.
@@ -26,7 +30,7 @@
 - Added metadata/link validation, installer smoke tests, and GitHub Actions CI.
 - Updated guidance to emphasize primary sources, non-root builds, source provenance, and explicit authorization for remote publishing/ownership changes.
 
-## Unreleased — ArchWiki research and packaging-depth pass
+### ArchWiki research and packaging-depth pass
 
 - Added an ArchWiki coverage map covering AUR policy, makepkg/PKGBUILD lifecycle, metadata, clean chroots, helpers, pacman safety, signing, reproducibility, and specialist package topics.
 - Added focused on-demand references for AUR policy/maintainer lifecycle, package-source licensing, clean chroot builds, build-system recipes, package auditing, VCS maintenance, and AUR helper safety.
