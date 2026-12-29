@@ -45,6 +45,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 - [x] Verify Skills CLI command syntax and Node.js prerequisite against the current official CLI documentation.
   - Evidence: README.md records --all, --skill, -g/--global, list/update commands, and Node.js >=22.20; this verifies documented syntax, not installation in every agent client.
 - [ ] Review skill boundaries and progressive disclosure to avoid duplicated or conflicting rules.
+- [ ] Complete independent review of pkgctl repo creation and pkgctl aur drop-from-repo authorization/side-effects before treating these public transition workflows as production-ready.
 - [ ] Update GitHub repository description and topics to match the full Arch package-maintenance scope.
   - Manual GitHub action: Settings → General → Description. Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
   - Suggested topics: agent-skills, arch-linux, package-maintenance, aur, pkgbuild, ai-agents.
