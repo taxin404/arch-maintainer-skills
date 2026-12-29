@@ -43,10 +43,10 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 ## P2 — Future improvements, not promotion blockers
 
-- [ ] Complete low-resource/remote-build support with an end-to-end run.
-  - Implementation added: local-vs-remote build selection guidance, a trusted remote Arch host route, an optional GitHub Actions Arch-container template, artifact-evidence requirements, security boundaries, and regression tests.
-  - Partial evidence: separate mirror run 52488567547 fetched and checksum-verified the bclone Git source, completed compilation, and created `bclone 1.76.2-1`. It failed afterward at the legacy `namcap -e depends` invocation, so the archive artifact was not uploaded or inspected. The PR template and regression tests now use stdin forwarding, install Git, and invoke Namcap's configured default archive rules. The corrected template still needs a new mirror run and artifact inspection before this item is complete.
-  - Acceptance: repository CI passes the template safety tests; a fresh run from the separate GitHub package mirror succeeds through archive audit and artifact upload; the package archive, audit report, and environment record are inspected.
+- [x] Complete low-resource/remote-build support with an end-to-end run.
+  - Implementation: local-vs-remote build selection guidance, a trusted remote Arch host route, an optional GitHub Actions Arch-container template, artifact-evidence requirements, security boundaries, and regression tests.
+  - Evidence: separate mirror run [52492536529](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52492536529) successfully built `bclone 1.76.2-1` on x86_64, completed archive inspection and Namcap audit, and uploaded the package/audit/environment artifacts. Non-fatal Namcap warnings were reported.
+  - Scope: disposable Arch container only; not a devtools clean-chroot build. aarch64 and armv7h were not tested. The package was not installed or runtime-tested.
 - [ ] Expand the real-client compatibility matrix as additional clients are tested.
 - [ ] Add concrete package monitoring adapters only when a scheduler/source API is available, tested, and explicitly configured.
 - [ ] Add provider-specific adapters only when a real client requirement is demonstrated; keep the core skills provider-neutral.
