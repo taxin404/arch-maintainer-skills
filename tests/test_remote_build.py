@@ -36,6 +36,11 @@ class RemoteBuildTemplateTests(unittest.TestCase):
         self.assertNotIn("git push", self.workflow)
         self.assertNotIn("pkgctl release", self.workflow)
 
+    def test_template_forwards_script_input_and_installs_git(self) -> None:
+        self.assertIn("docker run --rm -i", self.workflow)
+        self.assertIn("pacman -Syu --noconfirm --needed sudo namcap git", self.workflow)
+        self.assertIn("pacman -Q pacman sudo namcap git", self.workflow)
+
     def test_template_runs_expected_package_checks(self) -> None:
         for command in (
             "bash -n PKGBUILD",
@@ -43,11 +48,12 @@ class RemoteBuildTemplateTests(unittest.TestCase):
             "makepkg --printsrcinfo",
             "makepkg --verifysource",
             "makepkg --cleanbuild --syncdeps --noconfirm",
-            "namcap -e depends",
+            'namcap "$package"',
             "bsdtar -tf",
         ):
             with self.subTest(command=command):
                 self.assertIn(command, self.workflow)
+        self.assertNotIn("namcap -e depends", self.workflow)
 
     def test_template_preserves_logs_and_limits_artifact_retention(self) -> None:
         self.assertIn("build.log", self.workflow)
