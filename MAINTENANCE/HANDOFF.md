@@ -47,39 +47,38 @@ This is a provider-neutral Agent Skills toolkit for end-to-end Arch Linux packag
 
 ## Latest known repository state
 
-The continuity updates and workflow test fix advance the branch. Always query the live branch head before relying on the values below:
-- Last confirmed feature head before the latest continuity updates: \`0ff719e90787bf717ffbef48844017d7c8ed8222\`.
-- PR #1 must point to the latest feature SHA, remain open/draft, and remain unmerged.
-- Both push and pull-request Actions must complete successfully for the exact same current head.
-- The workflow checks skill metadata/local links, Python tests, shell syntax, installer behavior, and Skills CLI copied-file smoke tests for Claude Code/OpenCode paths.
+- Feature branch: `feat/aur-skills-v2-overhaul`.
+- Latest confirmed feature head: `d7e5b34b5b188d7559728c14a11a9e2e445497fd`.
+- PR #1 is open, draft, and unmerged; `main` remains untouched.
+- The PR description was updated after the successful bclone mirror run to record the evidence and limitations.
 
 ## Latest validation and remaining gates
 
-- Current feature head: `a2124566e1a1a069acfee6bd1f94f42e5f370811`.
-- Push run 52490214238 and pull-request run 52490219629 both passed on that exact SHA.
+- Push run 52490547330 and pull-request run 52490553463 both passed on feature head `d7e5b34b5b188d7559728c14a11a9e2e445497fd`.
 - OpenCode runtime discovery was exercised: `arch-maintainer` loaded from `.agents/skills/` and routed a planning-only AUR review to the expected specialists.
-- The separate bclone mirror run 52488567547 passed source retrieval/checksum verification, compilation, and package creation for `bclone 1.76.2-1`, but failed at the old `namcap -e depends` command before archive-artifact upload.
-- The PR template now includes Docker stdin forwarding, installs Git, and uses `namcap "$package"`. The regression tests passed on the current feature head. The corrected template still needs a fresh real-package mirror run and artifact inspection.
+- Corrected real-package mirror run [52492536529](https://github.com/taxin404/bclone-remote-build-test/actions/runs/52492536529) passed source retrieval/checksum verification, compilation, package creation, archive inspection, Namcap audit, and artifact upload for `bclone 1.76.2-1`.
+- The real-package test used a disposable Arch Linux container on x86_64. It was not a devtools clean-chroot build; aarch64 and armv7h were not tested. Namcap reported non-fatal warnings.
+- No independent Arch packager/Package Maintainer review has been recorded.
 
 ## Remaining external gates
 
-1. **Remote-build artifact confirmation:** apply the corrected template to the bclone mirror, rerun it, and inspect the package archive, audit report, and environment record.
-2. **Independent Arch reviewer:** obtain an independent review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`, including roles, permissions, public side effects, disown semantics, and force-push risk.
+1. **Independent Arch reviewer:** obtain an independent review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`, including roles, permissions, public side effects, disown semantics, and force-push risk.
+2. **Owner review:** complete the final review and explicitly authorize any merge.
 
 ## Validation limits
 
 - Repository CI validates metadata/local links, Python tests, shell syntax, installer behavior, and Skills CLI file placement. It does not itself build Arch packages.
 - The separate mirror test was a disposable Arch container build, not a devtools clean-chroot build.
-- The bclone package was built but was not installed or runtime-tested, and its archive audit artifact has not yet been inspected.
+- The bclone package was built and audited but was not installed or runtime-tested.
 - OpenCode behavior was tested only for the recorded discovery/routing scenario; Claude Code runtime loading remains unverified.
 - The validator intentionally supports a constrained YAML/Markdown subset, not the full YAML or CommonMark specifications.
 - No automated monitoring is configured.
 
 ## Next exact actions
 
-1. Complete the corrected bclone mirror run and inspect the resulting artifacts.
-2. Obtain the independent Arch packager review.
-3. Keep PR #1 draft until those gates are complete; then re-check exact-head CI and request final owner authorization before any merge.
+1. Obtain the independent Arch packager/Package Maintainer review.
+2. Complete owner review; keep PR #1 draft until both gates are satisfied.
+3. Re-check exact-head CI before any merge decision.
 
 ## Safety
 
