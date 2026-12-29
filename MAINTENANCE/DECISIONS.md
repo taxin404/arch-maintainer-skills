@@ -27,6 +27,14 @@
 **Consequences:** Keep reusable skill resources inside the owning skill directory. Repository-level governance files remain at the root because they govern contributors working on this repository, not end users installing one skill.
 
 
+## 2026-12-29 — Support low-resource package maintenance without local compilation
+
+**Decision:** Separate package research/recipe maintenance from compilation. Keep static review and source verification possible on a low-resource workstation, and allow the build stage to run on a trusted remote Arch machine or an optional GitHub-hosted Arch container workflow.
+
+**Reason:** Maintainers should not need a powerful local computer merely to maintain a source-based PKGBUILD. Build evidence can be produced on a different machine without changing the AUR's source-recipe distribution model.
+
+**Consequences:** Remote builds are opt-in and must record the exact source commit, architecture, environment, logs, and artifacts. An Arch container build must not be described as a devtools clean-chroot build. GitHub Actions is an optional adapter, not a dependency. The workflow receives no publishing credentials and never pushes to the AUR. Arch's build.archlinux.org offload service is documented only for Developers/Package Maintainers with the required staff access. A successful remote build does not establish functional correctness or reproducibility.
+
 This file records durable project decisions. Add new entries; do not silently rewrite old decisions. If a decision is superseded, add a new entry that links to the previous one and explains why.
 
 ## 2026-12-29 — Project scope is full Arch package maintenance

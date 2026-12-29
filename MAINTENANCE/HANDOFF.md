@@ -24,6 +24,18 @@ This is a provider-neutral Agent Skills toolkit for end-to-end Arch Linux packag
 ## Work completed
 
 - Reviewed all skill and reference documents for unsafe guidance, command semantics, routing, policy scope, and contradictions.
+- Added worked examples for stable source, VCS, prebuilt binary, split, and service packages. These remain illustrative and not directly buildable.
+- Added a manual maintenance-monitoring cadence and a collection release/promotion-readiness checklist.
+- Tightened npm packaging to avoid implicit network access during the package stage.
+- Clarified `pkgctl repo create` authentication, Git repository creation effects, and its distinction from official binary-repository promotion/approval.
+- Updated Skills CLI documentation for Node.js >=22.20, `--all`, selected-agent targeting, and the distinction between installation and actual client loading.
+- Added a GitHub Actions CLI smoke test targeting Claude Code and OpenCode output directories. It checks skill frontmatter and a bundled reference.
+- Added low-resource build selection and a remote-build guide under aur-build/references/.
+- Added an optional GitHub Actions workflow template under aur-build/templates/. It builds inside a disposable Arch Linux container, uploads artifacts/logs, and contains no AUR publishing credentials or publication steps.
+- Added regression tests for read-only permissions, untrusted pull-request trigger safety, no secrets/publishing, Arch container usage, build commands, and artifact handling.
+- Clarified that an AUR-only Git remote cannot execute GitHub Actions without a separate GitHub mirror; container builds are not devtools clean-chroot builds.
+
+- Reviewed all skill and reference documents for unsafe guidance, command semantics, routing, policy scope, and contradictions.
 - Added worked examples for stable source, VCS, prebuilt binary, split, and service packages. These remain clearly illustrative and not directly buildable.
 - Added a manual maintenance monitoring cadence and a collection release/promotion-readiness checklist.
 - Tightened npm packaging to avoid implicit network access during the package stage.
@@ -43,14 +55,9 @@ The continuity updates and workflow test fix advance the branch. Always query th
 
 ## Remaining external gates
 
-1. **Actual client runtime loading:** CI verifies that the Skills CLI copies the files into Claude Code \`.claude/skills/\` and OpenCode \`.agents/skills/\`. It does not launch these apps. The current model environment has no client binaries and Node.js 22.16, below the CLI minimum 22.20. To close this gate, use actual Claude Code and OpenCode installations (or two other supported clients) and record versions plus observed discovery/invocation of \`arch-maintainer\` and a specialist skill.
-2. **Independent Arch reviewer:** obtain an Arch packager/Package Maintainer review of \`pkgctl repo create\`, AUR-to-official promotion, and \`pkgctl aur drop-from-repo\`, including roles, project/API permissions, public side effects, disown semantics, and force-push risk. Current manual/source review is not an independent second review.
-3. **GitHub repository metadata:** manually update Settings → General:
-   - Description: \`Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories.\`
-   - Topics: \`agent-skills\`, \`arch-linux\`, \`package-maintenance\`, \`aur\`, \`pkgbuild\`, \`ai-agents\`.
-   The available GitHub connector can read repo metadata but does not expose a repository description/topics write action.
-
-See \`MAINTENANCE/BACKLOG.md\`, \`MAINTENANCE/MONITORING.md\`, and \`MAINTENANCE/RELEASE-CHECKLIST.md\` for acceptance criteria and release workflow.
+1. **Actual OpenCode runtime loading:** install the skills into OpenCode and record a successful discovery/invocation of `arch-maintainer` and a relevant specialist. The CLI smoke test only verifies installation layout.
+2. **Independent Arch reviewer:** obtain review of `pkgctl repo create`, AUR-to-official promotion, and `pkgctl aur drop-from-repo`, including roles, permissions, public side effects, disown semantics, and force-push risk.
+3. **Remote-build end-to-end check:** repository CI can validate the template's safety properties but does not run a real package build. Copy the template into a separate GitHub repository/mirror containing a reviewed real PKGBUILD, run it, and inspect the artifacts.
 
 ## Validation limits
 
@@ -61,6 +68,11 @@ See \`MAINTENANCE/BACKLOG.md\`, \`MAINTENANCE/MONITORING.md\`, and \`MAINTENANCE
 - No automated monitoring is configured.
 
 ## Next exact actions
+
+1. Query the live feature branch head and verify push plus pull-request CI on that exact SHA, including the remote-build template tests.
+2. Exercise the GitHub Actions template from a separate GitHub package mirror and inspect the build logs and package artifact; this end-to-end test is not performed by the skills repository CI.
+3. Complete OpenCode runtime skill discovery/invocation and obtain the independent Arch packager review.
+4. Keep PR #1 draft until external gates and owner review are satisfied.
 
 1. Query live branch and PR state; confirm push and pull-request Actions both pass on that exact head.
 2. Update PR description with final CI run IDs and the scope of the CLI smoke test. Keep PR draft until external gates and owner review are satisfied.

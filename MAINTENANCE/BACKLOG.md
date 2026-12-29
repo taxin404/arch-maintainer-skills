@@ -24,7 +24,7 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 ## P1 — Cross-agent portability and public workflow assurance
 
-- [ ] Verify actual skill loading and invocation in at least two compatible AI clients.
+- [ ] Verify actual skill loading and invocation in OpenCode, the owner's active AI client.
   - Completed portion: GitHub Actions smoke test uses Skills CLI on Node.js 22.20 and copies skills to Claude Code `.claude/skills/` and OpenCode `.agents/skills/`; it validates the installed files and one bundled reference.
   - Remaining blocker: no Claude Code or OpenCode client is installed in this environment, so actual client discovery, prompt invocation, and behavior remain unverified.
 - [x] Add package-level maintenance record template and handoff instructions.
@@ -44,6 +44,9 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 
 ## P2 — Future improvements, not promotion blockers
 
+- [ ] Complete low-resource/remote-build support with an end-to-end run.
+  - Implementation added: local-vs-remote build selection guidance, a trusted remote Arch host route, an optional GitHub Actions Arch-container template, artifact-evidence requirements, security boundaries, and regression tests.
+  - Acceptance: repository CI passes the new template safety tests; a maintainer successfully runs the template from a separate GitHub package mirror and inspects the generated artifacts. The latter is a separate real-package workflow test and is not claimed complete by repository CI.
 - [ ] Expand the real-client compatibility matrix as additional clients are tested.
 - [ ] Add concrete package monitoring adapters only when a scheduler/source API is available, tested, and explicitly configured.
 - [ ] Add provider-specific adapters only when a real client requirement is demonstrated; keep the core skills provider-neutral.

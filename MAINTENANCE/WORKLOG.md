@@ -2,6 +2,26 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Add low-resource and remote build support
+
+**Changes made:**
+- Added guidance to separate package maintenance from local compilation, with resource inspection and no universal hardware cutoff.
+- Added routes for a trusted remote Arch host and an optional GitHub Actions workflow using a disposable Arch Linux container.
+- Added a copyable workflow template that checks PKGBUILD syntax, namcap findings, .SRCINFO consistency, source integrity, and package build output; it uploads logs and artifacts but never installs packages or publishes to AUR.
+- Added artifact-evidence, privacy, untrusted pull-request, architecture, and publication boundaries.
+- Documented that AUR itself does not run GitHub Actions and that a separate GitHub repository/mirror is required for that adapter.
+- Documented that pkgctl build --offload to build.archlinux.org is intended for Arch Developers/Package Maintainers with staff access, not general AUR maintainers.
+- Added standard-library regression tests for the remote workflow template.
+- Narrowed the actual runtime skill test gate to OpenCode, the owner's active client.
+
+**Validation:**
+- This commit adds repository tests; push and pull-request CI results must be checked against the exact new head before calling them passed.
+- No real package was built by this documentation/template change. End-to-end execution of the template against a real package repository remains a separate acceptance check.
+- No package repository, AUR entry, GitHub release, or tag was modified.
+
+**Next action:** Check exact-head CI, then run the template from a separate GitHub package mirror and inspect its build artifacts. Keep PR #1 draft until the external OpenCode and independent Arch-review gates are complete.
+
+
 ## 2026-12-29 — Verify GitHub About description and topics
 
 **Changes made:**
