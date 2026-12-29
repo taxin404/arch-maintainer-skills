@@ -43,7 +43,7 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 - Documented that `paccache` is supplied by `pacman-contrib` and that `paccache -d` is a dry run.
 - Archive-level `namcap` is now ordered after safe first-contact inspection because its dependency rule invokes `ldd`; unknown/adversarial archives can use `namcap -e depends` for the initial pass.
 - Corrected a false statement about `makepkg --noprepare`: current makepkg supports it to skip `prepare()`. Clarified that `--nobuild` still runs `prepare()`.
-- Relevant primary sources and exact changes are recorded in the newest WORKLOG entry. Check CI for the final branch head before relying on validation claims.
+- Relevant primary sources and exact changes are recorded in the newest WORKLOG entry. Both push and PR Actions runs passed for commit `046af1aed2678366cfd855a70e8a250e173ef430` (52469519733 and 52469523420). Check CI for any newer branch head before relying on validation claims.
 
 ## Latest documentation update
 
@@ -53,13 +53,12 @@ Build a provider-neutral Agent Skills toolkit for maintaining packages across lo
 
 ## Validation baseline
 
-GitHub Actions for commit 3a23c0db5f201727caf4ffc9595645633ee94f3b completed successfully:
-- Skill metadata and repository-local link validation.
-- Python regression tests.
-- Shell syntax checks.
-- Installer behavior tests.
+GitHub Actions for commit `046af1aed2678366cfd855a70e8a250e173ef430` completed successfully:
+- Push run: 52469519733.
+- Pull-request run: 52469523420.
+- Checks: Agent Skills metadata/local links, Python regression tests, shell syntax, and installer behavior.
 
-Any commits after 3a23c must be checked against their exact Actions results before making a green-CI claim.
+Check the exact current branch head before making a fresh green-CI claim.
 
 The validator is a constrained YAML/Markdown implementation, not full YAML/CommonMark; it does not validate renderer-specific heading IDs.
 
