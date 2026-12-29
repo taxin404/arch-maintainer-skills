@@ -53,6 +53,7 @@ Detailed references:
 - Updated README.md, CONTRIBUTING.md, CHANGELOG.md, the PR description, and main skill handoff guidance.
 - Scoped aur-workflow as an AUR/local-PKGBUILD router below the broader arch-maintainer entry point.
 - Hardened Agent Skills metadata validation to reject non-string YAML scalars; added regression tests. The parser remains a constrained YAML subset, not a full YAML parser.
+- Expanded local Markdown link validation for inline links with balanced parentheses, angle-bracket paths, reference definitions, local file fragments, path traversal, and symlink escapes. Renderer-specific heading IDs are intentionally not validated.
 - Audited build-system examples and linked dedicated specialist package guidance.
 - Audited official Arch pkgctl clone/build/version/release behavior and custom repository signing instructions against current manuals.
 - Updated AUR, pacman, and helper guidance for partial upgrades, AUR initial-clone branch handling, PKGBUILD evaluation safety, package-source licensing distinctions, and Aura v4.
@@ -60,8 +61,8 @@ Detailed references:
 
 ## Validation status
 
-- Both GitHub Actions runs for commit 46b62961f70bb3f55a2cb256c662d0d120aad8b1 completed successfully. Those runs covered skill metadata/local links, Python tests, shell syntax, and installer behavior.
-- More commits have been added since that commit. Confirm CI for the exact latest branch head before making a current green-CI claim.
+- Both GitHub Actions runs for commit 26ea9d8dd8913b5f128435c5e106c26bbb93dcc8 completed successfully. Those runs covered skill metadata/local links, Python tests (including the new Markdown-link cases), shell syntax, and installer behavior.
+- Any commits made after 26ea9 must be checked against their exact Actions results before making a current green-CI claim.
 - No real Arch package was built, installed, or runtime-tested during this documentation/skill-authoring work.
 - Cross-agent install/load behavior has not yet been demonstrated across multiple AI clients.
 
