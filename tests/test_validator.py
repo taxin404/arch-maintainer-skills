@@ -45,6 +45,22 @@ class SkillValidatorTests(unittest.TestCase):
         validator.validate_skill(self.make_skill())
         self.assertEqual(validator.ERRORS, [])
 
+
+    def test_unterminated_frontmatter_is_rejected(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\nname: example-skill\ndescription: 'Valid description'\n"
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertTrue(any("unterminated YAML frontmatter" in e for e in validator.ERRORS))
+
+    def test_malformed_frontmatter_line_is_rejected(self) -> None:
+        self.make_skill(frontmatter=(
+            "---\nname: example-skill\nnot a valid field\n"
+            "description: 'Valid description'\n---\n"
+        ))
+        validator.validate_skill(self.root / "example-skill" / "SKILL.md")
+        self.assertTrue(any("invalid frontmatter syntax" in e for e in validator.ERRORS))
+
     def test_single_quoted_description(self) -> None:
         frontmatter = (
             "---\nname: example-skill\n"
