@@ -1,5 +1,14 @@
 # Architecture and maintenance decisions
 
+## 2026-12-29 — Bundle operational templates with the skill that uses them
+
+**Decision:** Package-level continuity templates live under arch-maintainer/references/ instead of only in a repository-root templates directory.
+
+**Reason:** Skills CLIs commonly install skill directories rather than arbitrary repository-root folders. A template required by arch-maintainer must travel with that skill when it is installed independently.
+
+**Consequences:** Keep reusable skill resources inside the owning skill directory. Repository-level governance files remain at the root because they govern contributors working on this repository, not end users installing one skill.
+
+
 This file records durable project decisions. Add new entries; do not silently rewrite old decisions. If a decision is superseded, add a new entry that links to the previous one and explains why.
 
 ## 2026-12-29 — Project scope is full Arch package maintenance
