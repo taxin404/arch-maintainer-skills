@@ -1,5 +1,14 @@
 # Architecture and maintenance decisions
 
+## 2026-12-29 — Provide a provider-neutral agent bootstrap prompt
+
+**Decision:** Maintain a copy-paste bootstrap prompt in MAINTENANCE/NEW-AGENT-PROMPT.md.
+
+**Reason:** The user may move work between AI providers, models, local agents, or API-based agents. The next agent should be able to resume without a long manual explanation.
+
+**Consequences:** The prompt points to repository-owned state, but requires the receiving agent to verify the current branch, commit, PR, and CI instead of trusting stale state embedded in the prompt.
+
+
 ## 2026-12-29 — Bundle operational templates with the skill that uses them
 
 **Decision:** Package-level continuity templates live under arch-maintainer/references/ instead of only in a repository-root templates directory.
