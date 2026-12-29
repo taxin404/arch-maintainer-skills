@@ -9,8 +9,8 @@ Pacman changes the system package database and installed files. Prefer a full up
 
 ## Core safety rules
 
-- Do not use `pacman -Sy package` as a routine install command. Refreshing databases without upgrading the system can create a partial-upgrade state.
-- Use `pacman -Syu` for a full system upgrade.
+- Never use `pacman -Sy package` as a routine install command. Refreshing databases without upgrading the system creates an unsupported partial-upgrade state.
+- Use `pacman -Syu` for a full system upgrade, including when installing a repository package: `pacman -Syu package-name`.
 - Read the transaction summary before confirming.
 - Never delete /var/lib/pacman/db.lck while a package-manager process is active.
 - Do not disable package signature verification as a routine workaround.
@@ -25,17 +25,17 @@ sudo pacman -Syu
 # Install package while performing a full upgrade
 sudo pacman -Syu package-name
 
-# Reinstall a package
-sudo pacman -S package-name
+# Reinstall a package while completing a full system upgrade
+sudo pacman -Syu package-name
 
-# Install a local package archive
+# Install a local package archive (only after the system is fully upgraded)
 sudo pacman -U ./package.pkg.tar.zst
 
 # Download packages without installing
 sudo pacman -Sw package-name
 ```
 
-Do not use sync database refresh alone as a substitute for upgrading. If a user asks to install a package, prefer a normal sync transaction and review any proposed removal/replacement.
+Do not use sync database refresh alone as a substitute for upgrading. The `-n/--nosave` option in `-Rns` suppresses `.pacsave` preservation for files marked as package backups; copy any modified configuration files you need before using it. For a local archive with `-U`, first make sure the system is already fully upgraded; do not refresh sync databases separately and then install a single local archive into a partially upgraded system. Review every proposed removal/replacement before confirming.
 
 ## Remove packages
 
@@ -46,7 +46,7 @@ sudo pacman -R package-name
 # Remove package and dependencies no longer required by others
 sudo pacman -Rs package-name
 
-# Remove package, unneeded dependencies, and its saved configuration files
+# Remove package and unneeded dependencies; do not preserve modified backup files as .pacsave
 sudo pacman -Rns package-name
 
 # List orphan packages before deciding what to remove
@@ -81,7 +81,7 @@ pacman -Qo /path/to/file
 # List explicitly installed packages
 pacman -Qe
 
-# List foreign packages (often AUR or locally built)
+# List foreign packages not found in configured sync databases (often AUR or locally built; not AUR-only)
 pacman -Qm
 
 # List packages not required by others
@@ -116,7 +116,7 @@ Use current official mirror lists. When changing mirrors, back up the original f
 
 ## AUR distinction
 
-Pacman does not build AUR packages. AUR helpers wrap source retrieval, PKGBUILD review, makepkg building, and package installation. A manually built AUR package can be installed with `pacman -U`, but the build recipe and sources should be reviewed first.
+Pacman does not build AUR packages. AUR helpers wrap source retrieval, PKGBUILD review, makepkg building, and package installation. A manually built AUR package can be installed with `pacman -U` after the system is fully upgraded, but the build recipe and sources should be reviewed first.
 
 For AUR helpers, use [aur-helpers](../aur-helpers/SKILL.md). For AUR build failures, use [aur-troubleshooting](../aur-troubleshooting/SKILL.md).
 
