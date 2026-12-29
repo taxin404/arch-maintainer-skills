@@ -68,6 +68,7 @@ class RemoteBuildTemplateTests(unittest.TestCase):
     def test_template_triggers_for_all_package_repository_changes(self) -> None:
         self.assertIn("  pull_request:\n  workflow_dispatch:", self.workflow)
         self.assertNotIn("    paths:", self.workflow)
+
     def test_template_fails_on_namcap_error_findings(self) -> None:
         self.assertIn('namcap_output="$(namcap "$package" 2>&1)"', self.workflow)
         self.assertIn("grep -Eq '(^|[[:space:]])E:' <<< \"$namcap_output\"", self.workflow)
