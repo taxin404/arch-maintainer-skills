@@ -2,6 +2,22 @@
 
 Append new entries at the top. Keep previous entries intact. Each entry should distinguish changes made from checks actually run.
 
+## 2026-12-29 — Verify GitHub About description and topics
+
+**Changes made:**
+- Owner confirmed the repository About metadata update.
+- Verified the live GitHub repository API response. Description matches the approved full Arch package-maintenance scope.
+- Confirmed the prior \`omarchy\` topic is no longer present. Current topics are \`agent-skills\`, \`ai-agents\`, \`arch-linux\`, \`archlinux\`, \`aur\`, \`package-maintenance\`, and \`pkgbuild\`.
+- Marked the GitHub repository metadata task complete in BACKLOG.md.
+
+**Validation:**
+- Read-only GitHub repository API response confirmed the exact live description and topics.
+- No repository code, default branch, PR state, or publication state was changed by the metadata update.
+- Remaining external gates are actual skill discovery/invocation in real clients and independent review by an Arch packager/Package Maintainer.
+
+**Next action:** Complete the real-client runtime checks and obtain the independent official-workflow review before promoting PR #1.
+
+
 ## 2026-12-29 — Pass final Skills CLI installation smoke test
 
 **Changes made:**

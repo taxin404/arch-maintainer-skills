@@ -64,7 +64,7 @@ See \`MAINTENANCE/BACKLOG.md\`, \`MAINTENANCE/MONITORING.md\`, and \`MAINTENANCE
 
 1. Query live branch and PR state; confirm push and pull-request Actions both pass on that exact head.
 2. Update PR description with final CI run IDs and the scope of the CLI smoke test. Keep PR draft until external gates and owner review are satisfied.
-3. Complete actual client runtime loading, independent Arch maintainer review, and GitHub metadata update.
+3. Complete actual client runtime loading and independent Arch maintainer review.
 4. Only after those gates, review PR #1 and request owner authorization for merge/release.
 
 ## Safety

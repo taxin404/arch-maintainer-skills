@@ -34,10 +34,9 @@ Keep tasks actionable and ordered. Mark an item complete only when its acceptanc
 - [ ] Obtain an independent Arch packager/Package Maintainer review of privileged official-repository workflows.
   - Scope: pkgctl repo create, AUR-to-official promotion, and pkgctl aur drop-from-repo, including roles, GitLab permissions, API authentication, public side effects, AUR disown behavior, and force-push risk.
   - Current evidence: procedures were checked against current ArchWiki and devtools manuals and have explicit role/authorization gates. This repository's own review is not a substitute for a second independent reviewer.
-- [ ] Update GitHub repository description and topics.
-  - Manual GitHub action: repository Settings → General → Description and Topics; no repository-metadata write operation is available through the connected GitHub tool here.
-  - Suggested description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
-  - Suggested topics: agent-skills, arch-linux, package-maintenance, aur, pkgbuild, ai-agents.
+- [x] Update GitHub repository description and topics.
+  - Verified via GitHub repository API on 2026-12-29. Description: "Provider-neutral AI agent skills for full Arch Linux package maintenance: PKGBUILDs, AUR, official repositories, and custom pacman repositories."
+  - Current topics: agent-skills, ai-agents, arch-linux, archlinux, aur, package-maintenance, pkgbuild. The redundant archlinux topic was retained as configured by the owner.
 - [x] Review skill boundaries and progressive disclosure.
   - Evidence: arch-maintainer is the sole full-lifecycle entry point; aur-workflow is subordinate and AUR-scoped; detailed procedures live in specialist references. Decision recorded in MAINTENANCE/DECISIONS.md.
 - [x] Add a collection release/promotion-readiness checklist.

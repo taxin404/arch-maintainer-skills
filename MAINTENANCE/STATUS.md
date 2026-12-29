@@ -61,7 +61,7 @@ Longer details live in each skill's \`references/\` directory:
 - The local environment has Node.js 22.16 and no installed coding-agent clients, so actual client loading in two clients remains unverified.
 - The validator intentionally implements a constrained YAML/Markdown subset, not full YAML/CommonMark; renderer-specific heading fragment IDs are not validated.
 - An independent human Arch packager/Package Maintainer review of privileged official repository creation/promotion/retirement remains outstanding.
-- Repository description/topics still need a manual GitHub Settings update.
+- GitHub About description/topics are updated and verified through the GitHub API; the old `omarchy` topic is absent.
 - No Arch package was built, installed, runtime-tested, or published in this skills-authoring pass.
 
 ## Next actions
@@ -69,8 +69,7 @@ Longer details live in each skill's \`references/\` directory:
 1. Verify push and pull-request CI against the exact latest branch head after this continuity update, including the CLI smoke test.
 2. Obtain actual client loading/invocation evidence from Claude Code and OpenCode or other compatible clients.
 3. Obtain independent review of pkgctl repository creation, AUR-to-official promotion, and official-to-AUR retirement.
-4. Update repository description/topics in GitHub Settings → General.
-5. Only after the external gates and PR review are satisfied, decide whether to merge and publish a tagged collection release.
+4. Only after the external gates and PR review are satisfied, decide whether to merge and publish a tagged collection release.
 
 ## Safety and publication
 
