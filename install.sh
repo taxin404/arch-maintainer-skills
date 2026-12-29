@@ -4,8 +4,8 @@
 # Usage:
 #   ./install.sh [--update] <target-skills-directory>
 #
-# Existing real files/directories are never overwritten. --update only
-# retargets existing symlinks inside the target directory.
+# Existing real files/directories are never overwritten. --update retargets
+# any symlink at a skill name; inspect conflicting links before using it.
 
 set -euo pipefail
 
@@ -14,7 +14,8 @@ usage() {
 Usage: install.sh [--update] <target-skills-directory>
 
 Options:
-  --update  Retarget existing skill symlinks to this checkout.
+  --update  Retarget any existing symlink at a skill name to this checkout.
+            Inspect existing links first; unrelated symlinks can be replaced.
   -h, --help  Show this help.
 
 Examples:
