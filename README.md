@@ -104,7 +104,7 @@ When an AI agent works on this repository, it should read [AGENTS.md](AGENTS.md)
 - WORKLOG.md — append-only record of completed work and validation evidence.
 - HANDOFF.md — concise instructions for the next agent/session.
 
-When maintaining an individual package over multiple sessions or across different agents, copy [the package maintenance record template](templates/PACKAGE-MAINTENANCE-RECORD.md) into that package's repository and keep it updated with the packaging sources. Do not put secrets in maintenance records.
+When maintaining an individual package over multiple sessions or across different agents, copy [the package maintenance record template](arch-maintainer/references/PACKAGE-MAINTENANCE-RECORD.md) into that package's repository and keep it updated with the packaging sources. Do not put secrets in maintenance records.
 
 Git commits, reviewable diffs, issue links, and these files are the durable record. Any compatible agent should be able to continue from the repository without access to the previous conversation.
 
