@@ -52,7 +52,8 @@ jobs:
           }
           for filename, skill_name in checks.items():
               text = Path(filename).read_text(encoding="utf-8")
-              assert text.startswith("---\\n"), f"{filename}: missing frontmatter"
-              assert f"name: {skill_name}\\n" in text, f"{filename}: wrong skill name"
+              first_lines = text.splitlines()[:3]
+              assert first_lines[0] == "---", f"{filename}: missing frontmatter"
+              assert first_lines[1] == f"name: {skill_name}", f"{filename}: wrong skill name"
           assert Path(".agents/skills/aur-pkgbuild/references/worked-examples.md").is_file()
           PY
