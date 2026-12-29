@@ -22,6 +22,8 @@ Thanks for improving aur-skills. Contributions should make the guidance more acc
 - Never recommend disabling package integrity checks as a routine workaround.
 - Keep package licensing separate from the license applied to the PKGBUILD and other packaging-source files.
 - Avoid repeating long explanations across skills; link to the focused specialist skill instead.
+- Mark examples and placeholders clearly; never leave a plausible-looking fake checksum, fingerprint, package name, or source URL that an agent could mistake for verified data.
+- State what an action proves and what it does not prove. A successful build is not a security or functional guarantee.
 
 ## Required checks
 
@@ -29,7 +31,9 @@ Run locally:
 
 ```sh
 python3 scripts/validate-skills.py
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 bash -n install.sh
+bash -n tests/test-installer.sh
 bash tests/test-installer.sh
 ```
 
